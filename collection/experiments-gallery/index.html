@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VEKTOR LAB — Experiments Gallery</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.higgs.ai" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+  <style>
+    :root {
+      --txt: #e7e4ee;
+      --mute: rgba(231, 228, 238, 0.56);
+      --base: #0f0e14;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--base);
+      color: var(--txt);
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    #gl {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      touch-action: none;
+    }
+
+    .ui-small {
+      font-size: max(9px, 0.74vw);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .nav-link {
+      position: fixed;
+      z-index: 5;
+      color: var(--txt);
+    }
+
+    .nav-link::after,
+    .hover-line::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -3px;
+      height: 1px;
+      background: currentColor;
+      transform-origin: right;
+      transform: scaleX(0);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-link:hover::after,
+    .hover-line:hover::after {
+      transform-origin: left;
+      transform: scaleX(1);
+    }
+
+    .nav-lab { left: 31.1%; top: 1.7%; }
+    .nav-grid { left: 37.5%; top: 4.5%; }
+    .nav-about { left: 61.6%; top: 4.5%; }
+    .nav-talk { left: 66.4%; top: 1.7%; }
+
+    .logo-center {
+      position: fixed;
+      left: 50%;
+      top: 0.6%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .logo-center svg {
+      width: max(20px, 2.2vw);
+      height: auto;
+      display: block;
+    }
+
+    .logo-center span {
+      margin-top: 2px;
+      font-size: max(8px, 0.62vw);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* Card labels layer */
+    .labels-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .card-label {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: max(8.5px, 0.68vw);
+      letter-spacing: 0.04em;
+      color: rgba(231, 228, 238, 0.62);
+      white-space: nowrap;
+      transform-origin: 0 100%;
+      will-change: transform, opacity;
+      opacity: 0;
+    }
+
+    /* Cross video */
+    .cross-btn {
+      position: fixed;
+      left: 50%;
+      top: 76%;
+      transform: translate(-50%, -50%);
+      width: 16vw;
+      aspect-ratio: 1912 / 1080;
+      z-index: 4;
+      cursor: pointer;
+      mix-blend-mode: screen;
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cross-btn video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    /* Title & Rule */
+    .exp-title {
+      position: fixed;
+      left: 29%;
+      top: 85.7%;
+      transform: translateY(-50%);
+      margin: 0;
+      z-index: 4;
+      font-size: 4.5vw;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      white-space: pre;
+      pointer-events: none;
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .exp-rule {
+      position: fixed;
+      left: 57.1%;
+      top: 89.7%;
+      width: 13.8%;
+      height: 1px;
+      background: rgba(231, 228, 238, 0.5);
+      z-index: 4;
+      pointer-events: none;
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .exp-tick {
+      position: absolute;
+      top: -3px;
+      left: 0;
+      width: 1px;
+      height: 7px;
+      background: var(--txt);
+      transition: left 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .is-grid .exp-title,
+    .is-grid .exp-rule,
+    .is-grid .cross-btn {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Footer */
+    .foot-item {
+      position: fixed;
+      bottom: 2.1%;
+      z-index: 5;
+    }
+
+    .sfx-btn {
+      left: 1.1%;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sfx-btn svg {
+      width: 13px;
+      height: 13px;
+      display: block;
+    }
+
+    .sfx-btn .waves {
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .sfx-btn.on .waves {
+      opacity: 1;
+    }
+
+    .foot-hub { left: 29.1%; pointer-events: none; }
+    .foot-vektor { left: 50%; transform: translateX(-50%); pointer-events: none; }
+    .foot-copy { left: 68.8%; pointer-events: none; }
+
+    .palette-list {
+      position: fixed;
+      right: 1%;
+      bottom: 2.1%;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .palette-list button {
+      font-size: max(8px, 0.66vw);
+      line-height: 1.18;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--txt);
+      opacity: 0.6;
+      transition: opacity 0.25s;
+    }
+
+    .palette-list button.active {
+      opacity: 1;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 30;
+      padding: 10px 18px;
+      background: rgba(15, 14, 20, 0.9);
+      border: 1px solid rgba(231, 228, 238, 0.25);
+      color: var(--txt);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* Detail Overlay (Section 7) */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: rgba(15, 14, 20, 0.92);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4vw;
+      padding: 6vh 6vw;
+      clip-path: inset(50% 0 50% 0);
+      pointer-events: none;
+      transition: clip-path 0.7s cubic-bezier(0.77, 0, 0.18, 1);
+    }
+
+    .overlay.open {
+      clip-path: inset(0 0 0 0);
+      pointer-events: auto;
+    }
+
+    .overlay-close {
+      position: fixed;
+      right: 4vw;
+      top: 4vh;
+      z-index: 25;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .overlay.open .overlay-close {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .overlay-media {
+      justify-self: end;
+      height: 70vh;
+      aspect-ratio: 0.68;
+      max-width: 100%;
+      border-radius: 0.6vw;
+      overflow: hidden;
+      position: relative;
+      background: #0b0b0f;
+    }
+
+    .overlay-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .overlay-blocks {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(7, 1fr);
+      pointer-events: none;
+    }
+
+    .overlay-block {
+      background: rgb(11, 11, 15);
+      opacity: 1;
+      transition: opacity 0.18s ease;
+    }
+
+    .overlay-block.gone {
+      opacity: 0;
+    }
+
+    .overlay-info {
+      justify-self: start;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5vh;
+    }
+
+    .overlay-num {
+      color: var(--mute);
+    }
+
+    .overlay-title {
+      margin: 0;
+      font-size: 4.5vw;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+
+    .overlay-desc {
+      margin: 1vh 0 0;
+      max-width: 44ch;
+      font-size: max(12px, 0.95vw);
+      line-height: 1.7;
+      color: rgba(231, 228, 238, 0.85);
+    }
+
+    /* Section 8: Responsive < 760px */
+    @media (max-width: 759px) {
+      .nav-lab,
+      .nav-talk,
+      .foot-hub,
+      .foot-copy {
+        display: none;
+      }
+
+      .nav-grid {
+        left: 6%;
+        top: 4.5%;
+      }
+
+      .nav-about {
+        left: auto;
+        right: 6%;
+        top: 4.5%;
+      }
+
+      .exp-title {
+        left: 6%;
+        top: 82%;
+        font-size: 10vw;
+      }
+
+      .exp-rule {
+        left: 6%;
+        top: 89%;
+        width: 50%;
+      }
+
+      .cross-btn {
+        width: 46vw;
+        top: 70%;
+      }
+
+      .overlay {
+        grid-template-columns: 1fr;
+        gap: 3vh;
+        padding: 8vh 6vw;
+        overflow-y: auto;
+      }
+
+      .overlay-media {
+        justify-self: center;
+        height: 44vh;
+        border-radius: 2vw;
+      }
+
+      .overlay-info {
+        justify-self: start;
+      }
+
+      .overlay-title {
+        font-size: 9vw;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gl"></canvas>
+
+  <div class="labels-layer" id="labelsLayer" aria-hidden="true"></div>
+
+  <!-- Top nav -->
+  <button type="button" class="nav-link ui-small nav-lab" data-toast="LAB.EXP — 10 EXPERIMENTS">LAB.EXP</button>
+  <button type="button" class="nav-link ui-small nav-grid" id="gridToggle">LIST/GRID</button>
+
+  <div class="logo-center" aria-label="VEKTOR LAB">
+    <svg viewBox="0 0 40 46" fill="none" stroke="#e7e4ee" stroke-width="1.6" stroke-linecap="round">
+      <line x1="20" y1="3" x2="20" y2="33"/>
+      <line x1="11" y1="10" x2="29" y2="10"/>
+      <circle cx="20" cy="21" r="7"/>
+      <circle cx="20" cy="21" r="2.4" fill="#e7e4ee" stroke="none"/>
+      <line x1="6" y1="21" x2="10" y2="21"/>
+      <line x1="30" y1="21" x2="34" y2="21"/>
+      <line x1="16" y1="33" x2="13" y2="43"/>
+      <line x1="24" y1="33" x2="27" y2="43"/>
+    </svg>
+    <span>VZX</span>
+  </div>
+
+  <button type="button" class="nav-link ui-small nav-about" data-toast="VEKTOR LAB · CREATIVE CODE STUDIO">ABOUT</button>
+  <button type="button" class="nav-link ui-small nav-talk" data-toast="HELLO@VEKTOR.LAB">LET'S TALK</button>
+
+  <!-- Cross video -->
+  <button type="button" class="cross-btn" id="crossBtn" aria-label="Jump ahead">
+    <video id="crossVideo" muted loop playsinline autoplay crossorigin="anonymous"
+      src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261119_115952_fb332608-6f05-451c-9416-bbba87baffce.mp4"></video>
+  </button>
+
+  <!-- Title & Rule -->
+  <h1 class="exp-title" id="expTitle">GLT PRFL</h1>
+  <div class="exp-rule" id="expRule">
+    <span class="exp-tick" id="expTick"></span>
+  </div>
+
+  <!-- Footer -->
+  <button type="button" class="foot-item ui-small sfx-btn hover-line" id="sfxBtn" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+      <g class="waves">
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+      </g>
+    </svg>
+    <span>SFX</span>
+  </button>
+
+  <span class="foot-item ui-small foot-hub">EXPERIMENTS HUB</span>
+  <span class="foot-item ui-small foot-vektor">VEKTOR</span>
+  <span class="foot-item ui-small foot-copy">©2026</span>
+
+  <div class="palette-list" id="paletteList">
+    <button type="button" data-pal="BLACK">BLACK</button>
+    <button type="button" data-pal="RED">RED</button>
+    <button type="button" data-pal="GREEN" class="active">▪ GREEN</button>
+    <button type="button" data-pal="YELLOW">YELLOW</button>
+    <button type="button" data-pal="BLUE">BLUE</button>
+  </div>
+
+  <div class="toast ui-small" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Detail Overlay -->
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <button type="button" class="overlay-close ui-small hover-line" id="overlayClose">CLOSE</button>
+    <div class="overlay-media">
+      <img id="overlayImg" alt="" crossorigin="anonymous">
+      <div class="overlay-blocks" id="overlayBlocks"></div>
+    </div>
+    <div class="overlay-info">
+      <span class="overlay-num ui-small" id="overlayNum">EXPERIMENT 01</span>
+      <h2 class="overlay-title" id="overlayTitle">GLT PRFL</h2>
+      <p class="overlay-desc" id="overlayDesc"></p>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      // ─── Section 2: Experiments & Assets ──────────────────────────────────
+      const PNG_BASE = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261119_';
+      function proxyUrl(id, w) {
+        const raw = `${PNG_BASE}${id}.png`;
+        return `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(raw)}&w=${w}&q=85`;
+      }
+
+      const EXPERIMENTS = [
+        ['115951_dfbb63e2-69b4-466d-9ad7-f4f7de9cd24c', 'GLT PRFL', 'A portrait torn apart by its own compression artifacts.'],
+        ['115952_fa09b8fe-2f53-4d81-9284-5d78071532bd', 'NBL BLB', 'A liquid metaball that reshapes itself around a tiny nebula.'],
+        ['115951_23ecfa34-c7f3-4075-8dcb-d8e0e502fcba', 'DTH FRM', 'Portraits rebuilt from ordered dither blocks.'],
+        ['115844_f4f7427a-8b16-4e63-aa5c-b27873498709', 'PXL GLPH', 'An 8-bit glyph engine that turns sound into a pixel sigil.'],
+        ['115845_9e7421de-5902-47f8-81a3-d02392c56fb0', 'CHR KNOT', 'An endless chrome knot, tied and re-tied in real time.'],
+        ['115844_481db69e-e141-4bb7-869c-4d56cd1a609a', 'TYP ARC', 'Condensed type reprinted through a virtual xerox loop.'],
+        ['115845_d2d9b7b9-4f9b-417d-92f4-3cac1fc68881', 'MSC CUBE', 'A low-res voxel cube glowing in a field of tiles.'],
+        ['115844_68bb6bd9-4c0b-4fa9-b6ae-e521d48fabeb', 'MLT SPHR', 'A wireframe planet melting into a neon puddle.'],
+        ['115844_e3917370-94ca-4fde-b231-938c6630c739', 'HLO SILK', 'Iridescent fabric folding under a wind you steer.'],
+        ['115845_bc9dcc9e-09cd-4e45-9072-8d19420c45ac', 'HEX 7F', 'Hex numbers cut, glitched and halftoned.']
+      ];
+
+      const PALETTES = {
+        BLACK: [0.055, 0.055, 0.065],
+        RED: [0.085, 0.05, 0.06],
+        GREEN: [0.059, 0.055, 0.078],
+        YELLOW: [0.08, 0.075, 0.05],
+        BLUE: [0.05, 0.06, 0.09]
+      };
+
+      const CARD_W = 0.174;
+      const GAP = 0.0046;
+      const PITCH = 0.1786; // CARD_W + GAP
+      const TOTAL_CARDS = 30;
+      const SPAN = TOTAL_CARDS * PITCH;
+
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      const smoothstep = (a, b, x) => {
+        const t = clamp((x - a) / (b - a), 0, 1);
+        return t * t * (3 - 2 * t);
+      };
+
+      // ─── WebAudio SFX (Section 7) ─────────────────────────────────────────
+      let sfxOn = false;
+      let audioCtx = null;
+      const sfxBtn = document.getElementById('sfxBtn');
+
+      function blip(freq) {
+        if (!sfxOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'square';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.065);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.07);
+        } catch {}
+      }
+
+      sfxBtn.addEventListener('click', () => {
+        sfxOn = !sfxOn;
+        sfxBtn.classList.toggle('on', sfxOn);
+        sfxBtn.setAttribute('aria-pressed', String(sfxOn));
+        if (sfxOn) blip(660);
+      });
+
+      // ─── Toast & Palette UI ───────────────────────────────────────────────
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      document.querySelectorAll('[data-toast]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          toastEl.textContent = btn.getAttribute('data-toast');
+          toastEl.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+        });
+      });
+
+      let targetBase = [...PALETTES.GREEN];
+      let currentBase = [...PALETTES.GREEN];
+      const palButtons = Array.from(document.querySelectorAll('#paletteList button'));
+      palButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-pal');
+          targetBase = [...PALETTES[key]];
+          palButtons.forEach(b => {
+            const k = b.getAttribute('data-pal');
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.textContent = active ? `▪ ${k}` : k;
+          });
+        });
+      });
+
+      // ─── Three.js Setup (r128) ────────────────────────────────────────────
+      const canvas = document.getElementById('gl');
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: false,
+        powerPreference: 'high-performance'
+      });
+
+      let W = window.innerWidth;
+      let H = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      renderer.setPixelRatio(dpr);
+      renderer.setSize(W, H, false);
+
+      let rt = new THREE.WebGLRenderTarget(Math.round(W * dpr), Math.round(H * dpr), {
+        minFilter: THREE.LinearFilter,
+        magFilter: THREE.LinearFilter,
+        format: THREE.RGBAFormat
+      });
+
+      const scene = new THREE.Scene();
+      // Orthographic camera in CSS pixels: (0,0) top-left -> (W,H) bottom-right
+      const cam = new THREE.OrthographicCamera(0, W, 0, H, -100, 100);
+
+      // Background flat plane in scene
+      const bgMat = new THREE.ShaderMaterial({
+        depthTest: false,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        uniforms: {
+          uBase: { value: new THREE.Vector3(...currentBase) },
+          uRes: { value: new THREE.Vector2(W, H) },
+          uTime: { value: 0 }
+        },
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = vec4(position.xy * 2.0, 0.0, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uBase;
+          uniform vec2 uRes;
+          uniform float uTime;
+          varying vec2 vUv;
+          float hash12(vec2 p) {
+            vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+            p3 += dot(p3, p3.yzx + 33.33);
+            return fract((p3.x + p3.y) * p3.z);
+          }
+          void main() {
+            vec2 centered = (vUv - 0.5) * vec2(uRes.x / max(1.0, uRes.y), 1.0);
+            float rad = clamp(length(centered) * 1.15, 0.0, 1.0);
+            vec3 col = uBase * (1.0 + 0.25 * (1.0 - rad));
+            float grain = (hash12(gl_FragCoord.xy + fract(uTime) * 100.0) - 0.5) * 0.012;
+            gl_FragColor = vec4(col + grain, 1.0);
+          }
+        `
+      });
+      const bgQuad = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), bgMat);
+      bgQuad.frustumCulled = false;
+      bgQuad.renderOrder = -1;
+      scene.add(bgQuad);
+
+      // Load 10 textures
+      const texLoader = new THREE.TextureLoader();
+      texLoader.setCrossOrigin('anonymous');
+      const expTextures = EXPERIMENTS.map(([id], idx) => {
+        const tex = texLoader.load(proxyUrl(id, 800), () => {
+          cards.forEach(c => {
+            if (c.expIdx === idx) c.mesh.material.uniforms.uLoaded.value = 1.0;
+          });
+        });
+        tex.minFilter = THREE.LinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        return tex;
+      });
+
+      // Card ShaderMaterial
+      const cardVert = `
+        uniform float uX;
+        uniform vec2 uRes;
+        uniform float uS;
+        uniform float uGrid;
+        uniform vec4 uGR; // cx, cy, w, h
+
+        varying vec2 vUv;
+        varying vec2 vSize;
+
+        void main() {
+          float W = uRes.x;
+          float H = uRes.y;
+          float u = uv.x;
+          float v = 0.5 - position.y; // 0 at top, 1 at bottom
+
+          float mob = W < 760.0 ? 1.6 : 1.0;
+          float topBase = W < 760.0 ? 0.26 : 0.217;
+          float botBase = W < 760.0 ? 0.60 : 0.659;
+
+          float cardW = ${CARD_W.toFixed(4)} * W;
+          float xStripRaw = (0.5 + uX) * W + (u - 0.5) * cardW;
+          float dxn = (xStripRaw / W) - 0.5;
+
+          float topY = H * (topBase - 0.03 * smoothstep(0.30, 0.45, abs(dxn) * mob));
+          float botY = H * (botBase - 0.135 * smoothstep(0.12, 0.39, abs(uX) * mob));
+
+          float cy = 0.5 * (topY + botY);
+          float cx = (0.5 + uX) * W;
+          float yStrip = cy + ((mix(topY, botY, v)) - cy) * uS;
+          float xStrip = cx + (xStripRaw - cx) * uS;
+
+          float xGrid = uGR.x + (u - 0.5) * uGR.z * uS;
+          float yGrid = uGR.y + (v - 0.5) * uGR.w * uS;
+
+          vec2 pos = mix(vec2(xStrip, yStrip), vec2(xGrid, yGrid), uGrid);
+
+          float stripH = (botY - topY) * uS;
+          float stripW = cardW * uS;
+          vSize = mix(vec2(stripW, stripH), vec2(uGR.z * uS, uGR.w * uS), uGrid);
+          vUv = vec2(u, v);
+
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 0.0, 1.0);
+        }
+      `;
+
+      const cardFrag = `
+        uniform sampler2D uTex;
+        uniform float uLoaded;
+        uniform float uRev;
+        uniform float uHover;
+        uniform float uSeed;
+        varying vec2 vUv;
+        varying vec2 vSize;
+
+        float hash21(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+
+        float sdRoundedBox(vec2 p, vec2 b, float r) {
+          vec2 q = abs(p) - b + r;
+          return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+        }
+
+        void main() {
+          vec2 px = (vUv - 0.5) * vSize;
+          float rad = 0.048 * vSize.x;
+          float d = sdRoundedBox(px, vSize * 0.5, rad);
+          float alpha = 1.0 - smoothstep(-0.8, 0.8, d);
+          if (alpha <= 0.001) discard;
+
+          vec2 texUv = vec2(vUv.x, 1.0 - vUv.y);
+          vec3 col = uLoaded > 0.5 ? texture2D(uTex, texUv).rgb : vec3(0.05);
+          col *= (1.0 + 0.08 * uHover);
+
+          // 5x7 block-reveal glitch
+          vec2 cell = floor(vec2(vUv.x * 5.0, vUv.y * 7.0));
+          float r = hash21(cell + vec2(uSeed, uSeed * 1.7)) * 0.92 + 0.04;
+
+          if (r > uRev) {
+            col = vec3(0.043, 0.043, 0.058);
+          } else if (r > uRev - 0.12 && uLoaded > 0.5) {
+            vec2 centerUv = vec2((cell.x + 0.5) / 5.0, 1.0 - (cell.y + 0.5) / 7.0);
+            vec3 pix = texture2D(uTex, centerUv).rgb * 0.8;
+            col = mix(col, pix, 0.85);
+          }
+
+          gl_FragColor = vec4(col, alpha);
+        }
+      `;
+
+      const labelsLayer = document.getElementById('labelsLayer');
+      const cardGeo = new THREE.PlaneGeometry(1, 1, 48, 1);
+      const cards = [];
+
+      for (let i = 0; i < TOTAL_CARDS; i++) {
+        const expIdx = i % 10;
+        const mat = new THREE.ShaderMaterial({
+          transparent: true,
+          depthTest: false,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+          uniforms: {
+            uTex: { value: expTextures[expIdx] },
+            uLoaded: { value: 0.0 },
+            uX: { value: 0 },
+            uRes: { value: new THREE.Vector2(W, H) },
+            uS: { value: 1.0 },
+            uGrid: { value: 0.0 },
+            uGR: { value: new THREE.Vector4(0, 0, 100, 147) },
+            uRev: { value: 0.0 },
+            uHover: { value: 0.0 },
+            uSeed: { value: i * 13.37 + 1.1 }
+          },
+          vertexShader: cardVert,
+          fragmentShader: cardFrag
+        });
+
+        const mesh = new THREE.Mesh(cardGeo, mat);
+        mesh.frustumCulled = false;
+        scene.add(mesh);
+
+        const labelEl = document.createElement('span');
+        labelEl.className = 'card-label';
+        labelEl.textContent = EXPERIMENTS[expIdx][1];
+        labelsLayer.appendChild(labelEl);
+
+        cards.push({
+          i,
+          expIdx,
+          mesh,
+          labelEl,
+          x: 0,
+          s: 1,
+          hover: 0,
+          wasVisible: false,
+          revAnim: null // { delay, start, dur }
+        });
+      }
+
+      // ─── Glass-Rim Post-Process Pass (Section 6) ──────────────────────────
+      const postScene = new THREE.Scene();
+      const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+      const postMat = new THREE.ShaderMaterial({
+        depthTest: false,
+        depthWrite: false,
+        uniforms: {
+          tScene: { value: rt.texture },
+          uRes: { value: new THREE.Vector2(W, H) },
+          uTime: { value: 0 }
+        },
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = vec4(position.xy * 2.0, 0.0, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform sampler2D tScene;
+          uniform vec2 uRes;
+          uniform float uTime;
+          varying vec2 vUv;
+
+          float vpSdf(vec2 px, vec2 res, float rad) {
+            vec2 halfSize = res * 0.5;
+            vec2 q = abs(px - halfSize) - (halfSize - rad);
+            return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - rad;
+          }
+
+          void main() {
+            float W = uRes.x;
+            float H = uRes.y;
+            float m = min(W, H);
+            vec2 px = vUv * uRes;
+            float rad = 0.22 * m;
+
+            float sd = vpSdf(px, uRes, rad);
+            float d = max(0.0, -sd);
+            float rim = 0.17 * m * (1.0 + 0.30 * smoothstep(0.25, 0.0, vUv.y));
+            float t = clamp(1.0 - d / max(1.0, rim), 0.0, 1.0);
+
+            // Finite-difference outward normal
+            float eps = 1.5;
+            vec2 n = normalize(vec2(
+              vpSdf(px + vec2(eps, 0.0), uRes, rad) - vpSdf(px - vec2(eps, 0.0), uRes, rad),
+              vpSdf(px + vec2(0.0, eps), uRes, rad) - vpSdf(px - vec2(0.0, eps), uRes, rad)
+            ));
+
+            vec2 offset = n * (t * t * rim * 0.46);
+            vec2 tang = vec2(-n.y, n.x);
+            float spread = t * t * t * 0.003 * m;
+
+            vec3 col = vec3(0.0);
+            for (int k = -2; k <= 2; k++) {
+              float fk = float(k) * 0.5;
+              vec2 tOff = tang * (fk * spread);
+              vec2 uvR = clamp((px - offset * 1.06 + tOff) / uRes, 0.0, 1.0);
+              vec2 uvG = clamp((px - offset * 1.00 + tOff) / uRes, 0.0, 1.0);
+              vec2 uvB = clamp((px - offset * 0.94 + tOff) / uRes, 0.0, 1.0);
+              col.r += texture2D(tScene, uvR).r;
+              col.g += texture2D(tScene, uvG).g;
+              col.b += texture2D(tScene, uvB).b;
+            }
+            col /= 5.0;
+
+            // Edge light patches
+            float T = uTime;
+            float ang = atan((px.y - 0.5 * H) / max(1.0, H), (px.x - 0.5 * W) / max(1.0, W));
+            float lr = 0.5 + 0.5 * (0.62 * sin(2.0 * ang + 0.55 * T) + 0.38 * sin(3.0 * ang - 0.41 * T + 1.7));
+            float lg = 0.5 + 0.5 * (0.62 * sin(2.0 * ang - 0.47 * T + 2.3) + 0.38 * sin(ang - 0.33 * T + 4.1));
+            float lb = 0.5 + 0.5 * (0.62 * sin(ang + 0.38 * T + 4.6) + 0.38 * sin(3.0 * ang + 0.52 * T + 0.9));
+
+            lr = smoothstep(0.32, 0.9, lr);
+            lg = smoothstep(0.32, 0.9, lg);
+            lb = smoothstep(0.32, 0.9, lb);
+            lg *= (1.0 - 0.65 * lr);
+
+            float xEdge = min(px.x, W - px.x);
+            float bottom = px.y;
+            float top = H - px.y;
+            float kMask = clamp(min(xEdge / (0.12 * W), min(bottom / (0.19 * H), top / (0.09 * H))), 0.0, 1.0);
+            float mask = pow(1.0 - kMask, 1.7);
+
+            vec3 light = vec3(lr, lg, lb) + vec3(0.16, 0.15, 0.34);
+            float luma = dot(light, vec3(0.299, 0.587, 0.114));
+            light = mix(light, vec3(luma), 0.12);
+            col += light * mask * 0.34;
+
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `
+      });
+      postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(1, 1), postMat));
+
+      // ─── CPU Mirror cardPt(card, u, v) & Grid Layout ──────────────────────
+      function wrapSpan(val) {
+        let x = ((val % SPAN) + SPAN) % SPAN;
+        if (x >= SPAN * 0.5) x -= SPAN;
+        return x;
+      }
+
+      function gridRect(idx) {
+        const gw = (W < 760 ? 0.17 : 0.13) * W;
+        const gh = gw / 0.68;
+        const gapX = gw * 0.18;
+        const gapY = gh * 0.22;
+        const cols = W < 760 ? 2 : 5;
+        const rows = Math.ceil(10 / cols);
+        const totalW = cols * gw + (cols - 1) * gapX;
+        const totalH = rows * gh + (rows - 1) * gapY;
+        const col = idx % cols;
+        const row = Math.floor(idx / cols);
+        const gx = (W - totalW) * 0.5 + col * (gw + gapX) + gw * 0.5;
+        const gy = (H - totalH) * 0.5 + row * (gh + gapY) + gh * 0.5;
+        return [gx, gy, gw, gh];
+      }
+
+      let gridProgress = 0;
+      let gridMode = false;
+
+      function cardPt(card, u, v) {
+        const mob = W < 760 ? 1.6 : 1.0;
+        const topBase = W < 760 ? 0.26 : 0.217;
+        const botBase = W < 760 ? 0.60 : 0.659;
+        const cardW = CARD_W * W;
+        const uX = card.x;
+        const uS = card.s;
+
+        const xStripRaw = (0.5 + uX) * W + (u - 0.5) * cardW;
+        const dxn = xStripRaw / W - 0.5;
+        const topY = H * (topBase - 0.03 * smoothstep(0.30, 0.45, Math.abs(dxn) * mob));
+        const botY = H * (botBase - 0.135 * smoothstep(0.12, 0.39, Math.abs(uX) * mob));
+
+        const cy = 0.5 * (topY + botY);
+        const cx = (0.5 + uX) * W;
+        const yStrip = cy + ((topY + (botY - topY) * v) - cy) * uS;
+        const xStrip = cx + (xStripRaw - cx) * uS;
+
+        const [gx, gy, gw, gh] = gridRect(card.expIdx);
+        const xGrid = gx + (u - 0.5) * gw * uS;
+        const yGrid = gy + (v - 0.5) * gh * uS;
+
+        return {
+          x: xStrip + (xGrid - xStrip) * gridProgress,
+          y: yStrip + (yGrid - yStrip) * gridProgress
+        };
+      }
+
+      // ─── State: Motion, Scramble Title, Grid, Overlay ─────────────────────
+      let target = 0;
+      let pos = 0;
+      let centerCardIdx = -1;
+      let scrambleFrame = 0;
+      let introDone = false;
+      let startSec = 0;
+
+      const expTitle = document.getElementById('expTitle');
+      const expTick = document.getElementById('expTick');
+      const crossVideo = document.getElementById('crossVideo');
+      const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+
+      function randomScramble() {
+        const len1 = Math.random() < 0.5 ? 2 : 3;
+        const len2 = Math.random() < 0.5 ? 3 : 4;
+        let out = '';
+        for (let i = 0; i < len1; i++) out += SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+        out += ' ';
+        for (let i = 0; i < len2; i++) out += SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+        return out;
+      }
+
+      // Overlay (Section 7)
+      const overlay = document.getElementById('overlay');
+      const overlayClose = document.getElementById('overlayClose');
+      const overlayImg = document.getElementById('overlayImg');
+      const overlayBlocks = document.getElementById('overlayBlocks');
+      const overlayNum = document.getElementById('overlayNum');
+      const overlayTitle = document.getElementById('overlayTitle');
+      const overlayDesc = document.getElementById('overlayDesc');
+      let overlayOpen = false;
+
+      function openOverlay(expIdx) {
+        overlayOpen = true;
+        const [id, label, desc] = EXPERIMENTS[expIdx];
+        overlayNum.textContent = `EXPERIMENT ${String(expIdx + 1).padStart(2, '0')}`;
+        overlayTitle.textContent = label;
+        overlayDesc.textContent = desc;
+        overlayImg.src = proxyUrl(id, 1100);
+
+        overlayBlocks.innerHTML = '';
+        const blockNodes = [];
+        for (let b = 0; b < 35; b++) {
+          const div = document.createElement('div');
+          div.className = 'overlay-block';
+          overlayBlocks.appendChild(div);
+          blockNodes.push(div);
+        }
+
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        blip(440);
+
+        blockNodes.forEach(b => {
+          setTimeout(() => {
+            if (overlayOpen) b.classList.add('gone');
+          }, 300 + Math.random() * 700);
+        });
+      }
+
+      function closeOverlay() {
+        if (!overlayOpen) return;
+        overlayOpen = false;
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+      }
+
+      overlayClose.addEventListener('click', closeOverlay);
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeOverlay();
+          return;
+        }
+        if (overlayOpen || gridMode) return;
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          target = Math.round(target / PITCH) * PITCH - PITCH;
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          target = Math.round(target / PITCH) * PITCH + PITCH;
+        }
+      });
+
+      // Grid toggle
+      document.getElementById('gridToggle').addEventListener('click', () => {
+        gridMode = !gridMode;
+        document.body.classList.toggle('is-grid', gridMode);
+        const now = performance.now();
+        cards.forEach(c => {
+          c.revAnim = {
+            start: now + Math.random() * 140,
+            dur: 750
+          };
+        });
+      });
+
+      // Cross click: jump 3-6 cards ahead
+      document.getElementById('crossBtn').addEventListener('click', () => {
+        if (gridMode || overlayOpen) return;
+        const jump = 3 + Math.floor(Math.random() * 4);
+        target += jump * PITCH;
+        blip(220);
+      });
+
+      // Pointer drag & hover picking
+      let drag = null;
+      let pointerX = -9999;
+      let pointerY = -9999;
+      let hoveredCard = null;
+
+      function pickCardAt(px, py) {
+        const list = gridMode ? cards.slice(0, 10) : cards;
+        for (let k = list.length - 1; k >= 0; k--) {
+          const c = list[k];
+          if (!gridMode && Math.abs(c.x) > 0.62) continue;
+          const tl = cardPt(c, 0, 0);
+          const br = cardPt(c, 1, 1);
+          const minX = Math.min(tl.x, br.x);
+          const maxX = Math.max(tl.x, br.x);
+          const minY = Math.min(tl.y, br.y);
+          const maxY = Math.max(tl.y, br.y);
+          if (px >= minX && px <= maxX && py >= minY && py <= maxY) {
+            return c;
+          }
+        }
+        return null;
+      }
+
+      window.addEventListener('wheel', e => {
+        if (overlayOpen || gridMode) return;
+        const delta = Math.abs(e.deltaX) >= Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        const mult = W < 760 ? 2.0 : 1.0;
+        target += delta * 0.00042 * mult;
+      }, { passive: true });
+
+      canvas.addEventListener('pointerdown', e => {
+        if (e.button !== 0 || overlayOpen) return;
+        drag = {
+          id: e.pointerId,
+          startX: e.clientX,
+          startTarget: target,
+          moved: false
+        };
+        canvas.setPointerCapture(e.pointerId);
+      });
+
+      window.addEventListener('pointermove', e => {
+        pointerX = e.clientX;
+        pointerY = e.clientY;
+        if (drag && drag.id === e.pointerId) {
+          const dx = e.clientX - drag.startX;
+          if (Math.abs(dx) > 5) drag.moved = true;
+          if (!gridMode && drag.moved) {
+            target = drag.startTarget - (dx / Math.max(1, W)) * 1.1;
+          }
+        }
+      }, { passive: true });
+
+      canvas.addEventListener('pointerup', e => {
+        if (!drag || drag.id !== e.pointerId) return;
+        const wasMoved = drag.moved;
+        drag = null;
+        if (!wasMoved && !overlayOpen) {
+          const hit = pickCardAt(e.clientX, e.clientY);
+          if (hit) openOverlay(hit.expIdx);
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        renderer.setPixelRatio(dpr);
+        renderer.setSize(W, H, false);
+        rt.setSize(Math.round(W * dpr), Math.round(H * dpr));
+        cam.right = W;
+        cam.bottom = H;
+        cam.updateProjectionMatrix();
+        bgMat.uniforms.uRes.value.set(W, H);
+        postMat.uniforms.uRes.value.set(W, H);
+        cards.forEach(c => c.mesh.material.uniforms.uRes.value.set(W, H));
+      });
+
+      // ─── Render Loop (Section 5, 6, 7) ─────────────────────────────────────
+      let lastMs = performance.now();
+
+      function tick(nowMs) {
+        const dt = clamp((nowMs - lastMs) / 1000, 1 / 240, 1 / 15);
+        lastMs = nowMs;
+        const elapsed = (nowMs - startSec) / 1000;
+
+        // Smooth palette lerp (5% per frame)
+        for (let c = 0; c < 3; c++) {
+          currentBase[c] += (targetBase[c] - currentBase[c]) * 0.05;
+        }
+        bgMat.uniforms.uBase.value.set(...currentBase);
+        bgMat.uniforms.uTime.value = elapsed;
+        postMat.uniforms.uTime.value = elapsed;
+
+        // Scroll inertia
+        const easeFactor = 1 - Math.pow(1 - 0.12, dt * 30);
+        pos += (target - pos) * easeFactor;
+
+        // Grid morph progress
+        const gridTarget = gridMode ? 1 : 0;
+        gridProgress += (gridTarget - gridProgress) * (1 - Math.pow(0.88, dt * 60));
+
+        // Cross video playback speed
+        const speed = Math.abs(target - pos);
+        if (crossVideo && crossVideo.readyState >= 2) {
+          crossVideo.playbackRate = clamp(1 + speed * 8, 1, 4);
+        }
+
+        // Hover picking
+        hoveredCard = overlayOpen ? null : pickCardAt(pointerX, pointerY);
+        canvas.style.cursor = hoveredCard ? 'pointer' : (drag && drag.moved ? 'grabbing' : 'default');
+
+        // Update cards
+        let bestCard = null;
+        let bestAbsX = Infinity;
+
+        cards.forEach(c => {
+          c.x = wrapSpan(c.i * PITCH - pos);
+          const isVis = gridMode ? c.i < 10 : Math.abs(c.x) < 0.62;
+          c.mesh.visible = gridMode ? c.i < 10 : Math.abs(c.x) < 0.72;
+
+          if (Math.abs(c.x) < bestAbsX) {
+            bestAbsX = Math.abs(c.x);
+            bestCard = c;
+          }
+
+          if (!introDone && elapsed > 0.2 + Math.abs(c.x) * 0.8 + 0.9) {
+            // intro window handled below
+          }
+
+          if (isVis && !c.wasVisible && introDone) {
+            c.revAnim = { start: nowMs + Math.random() * 120, dur: 750 };
+          }
+          c.wasVisible = isVis;
+
+          let rev = 1.0;
+          if (!introDone) {
+            rev = clamp((elapsed - 0.2 - Math.abs(c.x) * 0.8) / 0.9, 0, 1);
+          } else if (c.revAnim) {
+            rev = clamp((nowMs - c.revAnim.start) / c.revAnim.dur, 0, 1);
+            if (rev >= 1) c.revAnim = null;
+          }
+
+          const isHov = hoveredCard === c ? 1 : 0;
+          c.hover += (isHov - c.hover) * 0.18;
+          c.s = 1.0 + 0.015 * c.hover;
+
+          const u = c.mesh.material.uniforms;
+          u.uX.value = c.x;
+          u.uS.value = c.s;
+          u.uGrid.value = gridProgress;
+          u.uGR.value.set(...gridRect(c.expIdx));
+          u.uRev.value = rev;
+          u.uHover.value = c.hover;
+
+          // Update DOM label (Section 4)
+          if (!isVis || (gridMode && c.i >= 10)) {
+            c.labelEl.style.opacity = '0';
+          } else {
+            const p0 = cardPt(c, 0, 0);
+            const p1 = cardPt(c, 1, 0);
+            const angRad = Math.atan2(p1.y - p0.y, p1.x - p0.x);
+            const lx = p0.x + 2;
+            const ly = p0.y - 0.006 * H;
+            c.labelEl.style.opacity = String(rev > 0.15 ? 1 : 0);
+            c.labelEl.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0) translateY(-100%) rotate(${angRad.toFixed(4)}rad)`;
+          }
+        });
+
+        if (!introDone && elapsed > 2.0) {
+          introDone = true;
+        }
+
+        // Centre card & Title scramble
+        if (bestCard) {
+          if (bestCard.expIdx !== centerCardIdx) {
+            const changed = centerCardIdx !== -1;
+            centerCardIdx = bestCard.expIdx;
+            expTick.style.left = `${(centerCardIdx / 9) * 100}%`;
+            if (changed) blip(1400);
+          }
+          if (Math.abs(target - pos) > 0.004) {
+            scrambleFrame++;
+            if (scrambleFrame % 3 === 0) {
+              expTitle.textContent = randomScramble();
+            }
+          } else {
+            expTitle.textContent = EXPERIMENTS[centerCardIdx][1];
+          }
+        }
+
+        // Render pass 1 -> target, pass 2 -> screen
+        renderer.setRenderTarget(rt);
+        renderer.clear();
+        renderer.render(scene, cam);
+
+        renderer.setRenderTarget(null);
+        renderer.render(postScene, postCam);
+
+        requestAnimationFrame(tick);
+      }
+
+      // Start loop after fonts are ready
+      const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+      ready.then(() => {
+        startSec = performance.now();
+        lastMs = startSec;
+        requestAnimationFrame(tick);
+      });
+    })();
+  </script>
+</body>
+</html>

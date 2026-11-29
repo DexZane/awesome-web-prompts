@@ -1,20 +1,20 @@
 {
   "schema_version": 2,
   "stats": {
-    "total": 84,
-    "with_demo": 19,
+    "total": 88,
+    "with_demo": 23,
     "with_preview": 17,
     "by_scope": {
-      "page": 57,
+      "page": 61,
       "section": 25,
       "component": 2
     },
     "by_category": {
       "landing": 8,
-      "ai-tech": 9,
-      "creative-motion": 8,
-      "portfolio-studio": 13,
-      "brand-lifestyle": 8,
+      "ai-tech": 10,
+      "creative-motion": 9,
+      "portfolio-studio": 14,
+      "brand-lifestyle": 9,
       "industry-finance": 5,
       "system-auth": 6,
       "hero": 21,
@@ -23,7 +23,7 @@
       "ui-component": 2
     },
     "by_format": {
-      "prompt": 81,
+      "prompt": 85,
       "source-code": 3
     }
   },
@@ -825,6 +825,54 @@
       "preview_path": "collection/bold-studio/preview.png"
     },
     {
+      "id": "box-set",
+      "name": "CD Box Set",
+      "scope": "page",
+      "category": "creative-motion",
+      "format": "prompt",
+      "tech_stack": [
+        "HTML5",
+        "CSS3",
+        "Vanilla JS",
+        "Three.js (WebGL)",
+        "MeshPhysicalMaterial",
+        "Lenis Smooth Scroll",
+        "Canvas 2D Particle Text",
+        "Google Fonts"
+      ],
+      "tags": [
+        "Music",
+        "Box Set",
+        "CD Box Set",
+        "Three.js",
+        "WebGL",
+        "Scroll-Driven Animation",
+        "Lenis",
+        "3D Product",
+        "Brutalist Editorial"
+      ],
+      "recommended_ai": [
+        "Claude Fable 5.1",
+        "GPT-6 Astra",
+        "Gemini 3.8 Flash",
+        "Claude Code",
+        "Cursor"
+      ],
+      "description": {
+        "zh": "Fable — Five Rooms 五碟装 CD 盒装专辑全滚动叙事落地页——Three.js 光盘装盒/合盖停泊/五列微型盘/开盖弹盘与巨型 F 字插槽吞盘、Canvas 等宽粒子背景排斥绿闪动效",
+        "en": "Fable — Five Rooms 5-CD box set scroll-choreographed landing page with Three.js photoreal discs and clear jewel case, neon-reactive scattered monospace particle field, and slot-loading giant F"
+      },
+      "author": "Community",
+      "source_url": "",
+      "path": "collection/box-set",
+      "has_prompt": true,
+      "prompt_path": "collection/box-set/prompt.md",
+      "has_demo": true,
+      "demo_path": "collection/box-set/index.html",
+      "has_preview": false,
+      "preview_path": null
+    },
+    {
       "id": "build-with-us",
       "name": "Build With Us",
       "scope": "section",
@@ -858,6 +906,52 @@
       "prompt_path": "collection/build-with-us/prompt.md",
       "has_demo": false,
       "demo_path": null,
+      "has_preview": false,
+      "preview_path": null
+    },
+    {
+      "id": "camera-shop",
+      "name": "Camera Shop",
+      "scope": "page",
+      "category": "brand-lifestyle",
+      "format": "prompt",
+      "tech_stack": [
+        "HTML5",
+        "CSS3",
+        "Vanilla JS",
+        "HTML5 Canvas 2D",
+        "SVG Aperture Iris",
+        "Spring Physics",
+        "Google Fonts"
+      ],
+      "tags": [
+        "E-Commerce",
+        "Camera Shop",
+        "Vintage Cameras",
+        "Lens Ring Hero",
+        "Interactive Drawer",
+        "SVG Aperture Iris",
+        "Shopping Cart",
+        "Berlin"
+      ],
+      "recommended_ai": [
+        "Claude Fable 5.1",
+        "GPT-6 Astra",
+        "Gemini 3.8 Flash",
+        "Claude Code",
+        "Cursor"
+      ],
+      "description": {
+        "zh": "APERTURE ROW 柏林复古胶片相机商店落地页——俯视巨型旋转镜头刻度盘 Hero（6 款相机及弹簧散落配件）、右侧 3D 倾斜详情抽屉与闪光飞入购物车、9 叶片 SVG 光圈联动、三栏在售目录与预约表单",
+        "en": "APERTURE ROW Berlin vintage camera shop landing page featuring a top-down rotating lens-ring hero with spring-loaded accessories, 3D-tilting product drawer with flash-and-fly cart flow, 9-blade SVG aperture iris, 3-column catalog, and session booking"
+      },
+      "author": "Community",
+      "source_url": "",
+      "path": "collection/camera-shop",
+      "has_prompt": true,
+      "prompt_path": "collection/camera-shop/prompt.md",
+      "has_demo": true,
+      "demo_path": "collection/camera-shop/index.html",
       "has_preview": false,
       "preview_path": null
     },
@@ -1179,6 +1273,54 @@
       "prompt_path": "collection/digital-director/prompt.md",
       "has_demo": false,
       "demo_path": null,
+      "has_preview": false,
+      "preview_path": null
+    },
+    {
+      "id": "experiments-gallery",
+      "name": "Experiments Gallery",
+      "scope": "page",
+      "category": "portfolio-studio",
+      "format": "prompt",
+      "tech_stack": [
+        "HTML5",
+        "CSS3",
+        "Vanilla JS",
+        "Three.js (r128)",
+        "Custom GLSL Shaders",
+        "WebGLRenderTarget",
+        "Web Audio API",
+        "Google Fonts"
+      ],
+      "tags": [
+        "Portfolio",
+        "Experiments Gallery",
+        "WebGL",
+        "GLSL",
+        "Glass Refraction",
+        "RGB Dispersion",
+        "Curved Gallery",
+        "Block Reveal",
+        "Scramble Title"
+      ],
+      "recommended_ai": [
+        "Claude Fable 5.1",
+        "GPT-6 Astra",
+        "Gemini 3.8 Flash",
+        "Claude Code",
+        "Cursor"
+      ],
+      "description": {
+        "zh": "VEKTOR LAB 创意编码工作室 WebGL 弧形实验画廊——10 张海报微笑曲线排布、5×7 方块故障揭示、随机乱码标题定格、玻璃边缘折射色散后处理与三通道边缘游走流光",
+        "en": "VEKTOR LAB WebGL curved-gallery experiments hub featuring a 10-card smile-warped strip, 5x7 block-reveal shaders, scrambling monospace title, glass-rim refraction/dispersion post-process, and RGB drifting border lights"
+      },
+      "author": "Community",
+      "source_url": "",
+      "path": "collection/experiments-gallery",
+      "has_prompt": true,
+      "prompt_path": "collection/experiments-gallery/prompt.md",
+      "has_demo": true,
+      "demo_path": "collection/experiments-gallery/index.html",
       "has_preview": false,
       "preview_path": null
     },
@@ -2816,6 +2958,52 @@
       "prompt_path": "collection/skyelite-private-jets/prompt.md",
       "has_demo": false,
       "demo_path": null,
+      "has_preview": false,
+      "preview_path": null
+    },
+    {
+      "id": "smart-home",
+      "name": "Smart Home",
+      "scope": "page",
+      "category": "ai-tech",
+      "format": "prompt",
+      "tech_stack": [
+        "HTML5",
+        "CSS3",
+        "Vanilla JS",
+        "Spatial Glassmorphism",
+        "SVG Rotary Dial",
+        "3D Mouse Parallax",
+        "Google Fonts"
+      ],
+      "tags": [
+        "Dashboard",
+        "Smart Home",
+        "visionOS",
+        "Spatial UI",
+        "Glassmorphism",
+        "Thermostat Dial",
+        "Interactive Controls",
+        "Video Background"
+      ],
+      "recommended_ai": [
+        "Claude Fable 5.1",
+        "GPT-6 Astra",
+        "Gemini 3.8 Flash",
+        "Claude Code",
+        "Cursor"
+      ],
+      "description": {
+        "zh": "HAVEN visionOS 风格空间智能家居控制面板——全屏北欧日光客厅视频背景实时调光、3D 鼠标视差毛玻璃浮窗、弹簧房间标签栏、可拖拽薄荷绿温控旋钮与音乐播放器",
+        "en": "HAVEN spatial visionOS-style smart-home dashboard floating over a full-bleed Scandinavian living room video with live room dimming, 3D mouse parallax, spring tab bar, draggable mint thermostat dial, and music player"
+      },
+      "author": "Community",
+      "source_url": "",
+      "path": "collection/smart-home",
+      "has_prompt": true,
+      "prompt_path": "collection/smart-home/prompt.md",
+      "has_demo": true,
+      "demo_path": "collection/smart-home/index.html",
       "has_preview": false,
       "preview_path": null
     },

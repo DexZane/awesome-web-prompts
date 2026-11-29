@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fable — Five Rooms (5CD Box Set)</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/bricolagegrotesque/v9/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl6AYRj_x9PpZBM1GIInHWVyNJ.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1i8q131nj-o.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400&family=IBM+Plex+Mono:wght@400&display=swap">
+  <style>
+    :root {
+      --ink: #0d0d0d;
+      --chalk: #f1f1ee;
+      --stone: #d8d5cd;
+      --neon: #00ff1f;
+      --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+      --pad: clamp(1rem, 2.2vw, 2rem);
+
+      /* Light section defaults */
+      --light-bg: var(--chalk);
+      --light-fg: var(--ink);
+      --light-card-bg: var(--ink);
+      --light-card-fg: var(--chalk);
+      --light-rule: var(--ink);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --light-bg: var(--ink);
+        --light-fg: var(--chalk);
+        --light-card-bg: #1d1d1b;
+        --light-card-fg: var(--chalk);
+        --light-rule: var(--chalk);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+      font-weight: 400;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--chalk);
+      font-family: 'Bricolage Grotesque', "Helvetica Neue", Arial, sans-serif;
+      font-weight: 400;
+      font-optical-sizing: auto;
+      font-size: 17px;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--neon);
+      outline-offset: 4px;
+    }
+
+    .spec :focus-visible {
+      outline-color: var(--ink);
+    }
+
+    .mono {
+      font-family: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+      font-weight: 400;
+      font-size: 0.85rem;
+      line-height: 1.3;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .bullet::before {
+      content: "";
+      display: inline-block;
+      width: 0.7em;
+      height: 0.7em;
+      background: currentColor;
+      margin-right: 0.55em;
+      vertical-align: 0.04em;
+    }
+
+    /* Progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--neon);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    /* 3D Layer */
+    #webgl {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 20;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* Scattered text field */
+    .text-field {
+      position: absolute;
+      inset: 0 var(--pad);
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .text-field canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .text-field-static {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      padding: 1rem 0;
+      font-family: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.75;
+      color: rgba(241, 241, 238, 0.17);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* 4.1 Hero */
+    .hero {
+      position: relative;
+      height: 260svh;
+      min-height: 640px;
+      background: var(--ink);
+      color: var(--chalk);
+      padding: 1.25rem var(--pad) 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+    }
+
+    .strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-nav {
+      display: flex;
+      gap: 1.75rem;
+    }
+
+    .hero-nav a {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 2px;
+    }
+
+    .hero-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      transition: transform 0.4s var(--ease);
+    }
+
+    .hero-nav a:hover::after,
+    .hero-nav a:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .wordmark {
+      margin: 0;
+      padding-top: 3rem;
+      margin-left: -0.03em;
+      font-size: clamp(5rem, 23vw, 22rem);
+      line-height: 0.8;
+      letter-spacing: -0.055em;
+      color: var(--chalk);
+      opacity: 0;
+      transform: translateY(30px);
+      animation: heroRise 1.1s var(--ease) forwards;
+    }
+
+    @keyframes heroRise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .cta-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--neon);
+      color: var(--ink);
+      padding: clamp(1.2rem, 2.4vw, 2rem) var(--pad);
+      font-size: clamp(1.2rem, 2.6vw, 2.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
+    }
+
+    .cta-bar .arr {
+      display: inline-block;
+      font-size: 1.5rem;
+      line-height: 1;
+      transition: transform 0.35s var(--ease);
+    }
+
+    .cta-bar .arr-left {
+      margin-right: 1.5rem;
+    }
+
+    .cta-bar .arr-right {
+      margin-left: 1.5rem;
+    }
+
+    .cta-bar:hover {
+      background: var(--ink);
+      color: var(--neon);
+    }
+
+    .cta-bar:hover .arr {
+      transform: translate(4px, -4px);
+    }
+
+    /* 4.2 About */
+    .about {
+      position: relative;
+      background: var(--light-bg);
+      color: var(--light-fg);
+      padding: clamp(3rem, 7vw, 6rem) var(--pad) clamp(4rem, 8vw, 7rem);
+      z-index: 2;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .lede {
+      margin: clamp(2.5rem, 6vw, 5rem) 0 clamp(3rem, 7vw, 6rem);
+      font-size: clamp(2.1rem, 6.6vw, 6.6rem);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+    }
+
+    .lede .w {
+      display: inline-block;
+      opacity: 0.14;
+      transition: opacity 0.4s var(--ease);
+    }
+
+    .lede .w.lit {
+      opacity: 1;
+    }
+
+    .lede-note {
+      display: inline-block;
+      vertical-align: super;
+      font-family: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      max-width: 10ch;
+      margin: 0 0.35rem;
+    }
+
+    .lede-rule {
+      display: inline-flex;
+      align-items: center;
+      width: 11vw;
+      height: 0.5em;
+      vertical-align: middle;
+      margin: 0 0.35rem;
+      position: relative;
+    }
+
+    .lede-rule::before {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .lede-rule.arrow::after {
+      content: "";
+      width: 0.42rem;
+      height: 0.42rem;
+      border-top: 1px solid currentColor;
+      border-right: 1px solid currentColor;
+      transform: rotate(45deg);
+      margin-left: -0.35rem;
+      flex-shrink: 0;
+    }
+
+    .disc-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-top: 1px solid var(--light-rule);
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .disc-cell {
+      position: relative;
+      padding: 0.9rem 0.75rem 2.4rem;
+      border-right: 1px solid var(--light-rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      overflow: hidden;
+      min-height: 5.2rem;
+    }
+
+    .disc-cell:last-child {
+      border-right: 0;
+    }
+
+    .disc-cell span {
+      position: relative;
+      z-index: 2;
+      transition: color 0.5s var(--ease);
+    }
+
+    .disc-cell .mini-slot {
+      width: 54px;
+      height: 54px;
+      margin-left: auto;
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+
+    .disc-cell.is-attic::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--light-fg);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      transition: transform 0.9s var(--ease) 0.5s;
+      z-index: 1;
+    }
+
+    .disc-row.in .disc-cell.is-attic::before {
+      transform: scaleX(1);
+    }
+
+    .disc-row.in .disc-cell.is-attic span {
+      color: var(--light-bg);
+      transition-delay: 0.65s;
+    }
+
+    /* Fallback mini disc SVG (shown only if WebGL off or mobile/reduced) */
+    .mini-fallback {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border: 1px solid currentColor;
+      background: radial-gradient(circle at 50% 50%, transparent 18%, var(--stone) 20%, #b9b9b4 75%, var(--ink) 100%);
+      border-radius: 50% !important;
+      margin-left: auto;
+    }
+
+    body.no-webgl .mini-fallback,
+    body.static-3d .mini-fallback {
+      display: block;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--light-rule);
+      border: 1px solid var(--light-rule);
+    }
+
+    .stat-card {
+      background: var(--light-card-bg);
+      color: var(--light-card-fg);
+      min-height: clamp(15rem, 32vw, 30rem);
+      padding: clamp(1rem, 2vw, 1.75rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stat-num {
+      font-size: clamp(6rem, 19vw, 19rem);
+      line-height: 0.8;
+      letter-spacing: -0.05em;
+    }
+
+    .stat-cap {
+      font-size: clamp(0.8rem, 1.5vw, 1.3rem);
+      line-height: 1.25;
+    }
+
+    /* 4.3 Booklet */
+    .booklet-wrap {
+      position: relative;
+      height: 340vh;
+      background: var(--ink);
+    }
+
+    .booklet {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--ink);
+      color: var(--chalk);
+      padding: clamp(1.25rem, 2.2vw, 2rem) var(--pad);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .booklet .strip {
+      z-index: 3;
+    }
+
+    .booklet-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .seg {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid rgba(241, 241, 238, 0.4);
+      padding: 0.3rem;
+      background: transparent;
+    }
+
+    .seg-slab {
+      position: absolute;
+      top: 0.3rem;
+      bottom: 0.3rem;
+      left: 0.3rem;
+      width: calc((100% - 0.6rem) / 3);
+      background: var(--chalk);
+      transition: transform 0.3s var(--ease);
+      z-index: 1;
+    }
+
+    .seg button {
+      position: relative;
+      z-index: 2;
+      padding: 0.35rem 0.9rem;
+      color: var(--chalk);
+      transition: color 0.3s var(--ease);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .seg button[aria-selected="true"] {
+      color: var(--ink);
+    }
+
+    .copy-booklet {
+      background: var(--neon);
+      color: var(--ink);
+      padding: 0.68rem 1rem;
+      transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+      white-space: nowrap;
+    }
+
+    .copy-booklet:hover {
+      background: var(--chalk);
+    }
+
+    .booklet-headline {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(4.5rem, 15vw, 14rem);
+      line-height: 0.8;
+      letter-spacing: -0.05em;
+      margin: auto 0;
+    }
+
+    .booklet-headline .line1 {
+      display: block;
+    }
+
+    .booklet-headline .line2 {
+      display: inline-block;
+      margin-left: 30%;
+      will-change: transform;
+    }
+
+    .booklet-bottom {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .liner-wrap {
+      align-self: flex-end;
+      width: 100%;
+      max-width: 40rem;
+    }
+
+    .liner-wrap .mono {
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .liner-box {
+      border: 1px solid rgba(241, 241, 238, 0.4);
+      padding: 0.7rem 0.9rem;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.2rem;
+      line-height: 1.35;
+      height: 4.1rem;
+      overflow-y: auto;
+      background: rgba(13, 13, 13, 0.72);
+      color: var(--chalk);
+    }
+
+    /* 4.4 Spec */
+    .spec-wrap {
+      position: relative;
+      height: 550vh;
+      background: var(--neon);
+    }
+
+    .spec {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--neon);
+      color: var(--ink);
+      padding: clamp(1.25rem, 2.2vw, 2rem) var(--pad);
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      overflow: hidden;
+    }
+
+    .spec-cols {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: stretch;
+      min-height: 0;
+    }
+
+    .spec-tables {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-top: 1px solid var(--ink);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 1rem;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--ink);
+      align-items: baseline;
+    }
+
+    .spec-copy {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--neon);
+      padding: 0.18rem 0.5rem;
+      margin-left: 0.6rem;
+      font-size: 0.78rem;
+      vertical-align: baseline;
+    }
+
+    .f-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 18rem;
+    }
+
+    .crop-mark {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--ink);
+      border-style: solid;
+      border-width: 0;
+    }
+
+    .crop-tl { top: 8px; left: 8px; border-top-width: 1px; border-left-width: 1px; }
+    .crop-tr { top: 8px; right: 8px; border-top-width: 1px; border-right-width: 1px; }
+    .crop-bl { bottom: 8px; left: 8px; border-bottom-width: 1px; border-left-width: 1px; }
+    .crop-br { bottom: 8px; right: 8px; border-bottom-width: 1px; border-right-width: 1px; }
+
+    .f-glyph {
+      font-size: clamp(16rem, 38vw, 38rem);
+      line-height: 0.8;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    body.has-3d-f .f-glyph {
+      visibility: hidden;
+    }
+
+    /* 4.5 Footer */
+    .site-footer {
+      background: var(--ink);
+      color: var(--chalk);
+      padding: 1.5rem var(--pad);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Responsive < 760px */
+    @media (max-width: 759px) {
+      .hero {
+        height: 140svh;
+      }
+
+      .text-field-static {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .lede-rule {
+        width: 14vw;
+      }
+
+      .disc-row {
+        grid-template-columns: 1fr;
+      }
+
+      .disc-cell {
+        border-right: 0;
+        border-bottom: 1px solid var(--light-rule);
+        min-height: 4rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .booklet-wrap,
+      .spec-wrap {
+        height: auto;
+      }
+
+      .booklet,
+      .spec {
+        position: relative;
+        height: auto;
+        min-height: 90svh;
+      }
+
+      .booklet .strip {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .booklet-controls {
+        width: 100%;
+      }
+
+      .seg {
+        width: 100%;
+      }
+
+      .booklet-headline {
+        margin: 3rem 0;
+      }
+
+      .booklet-headline .line2 {
+        margin-left: 12%;
+      }
+
+      .spec-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .f-box {
+        order: -1;
+        min-height: 12rem;
+      }
+
+      .f-glyph {
+        font-size: 62vw;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wordmark {
+        opacity: 1;
+        transform: none;
+        animation: none;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .lede .w {
+        opacity: 1;
+        transition: none;
+      }
+
+      .disc-cell.is-attic::before {
+        transform: scaleX(1);
+        transition: none;
+      }
+
+      .disc-row.in .disc-cell.is-attic span,
+      .disc-cell.is-attic span {
+        color: var(--light-bg);
+      }
+
+      .booklet-wrap,
+      .spec-wrap {
+        height: auto;
+      }
+
+      .booklet,
+      .spec {
+        position: relative;
+        height: auto;
+        min-height: 90svh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <canvas id="webgl" aria-hidden="true"></canvas>
+
+  <!-- 4.1 Hero -->
+  <header class="hero" id="hero">
+    <div class="text-field" id="heroField" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="strip mono">
+        <span class="bullet">Fable / 5CD Set</span>
+        <span class="bullet">5CD edition</span>
+        <nav class="hero-nav" aria-label="Sections">
+          <a href="#about">About</a>
+          <a href="#booklet">Booklet</a>
+          <a href="#spec">Spec</a>
+        </nav>
+      </div>
+
+      <h1 class="wordmark" id="heroWordmark">Fable</h1>
+    </div>
+
+    <a href="#about" class="cta-bar" id="ctaBar">
+      <span class="arr arr-left" aria-hidden="true">↗</span>
+      <span>Explore the set</span>
+      <span class="arr arr-right" aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  <!-- 4.2 About -->
+  <section class="about" id="about">
+    <div class="strip mono reveal">
+      <span class="bullet">About this album</span>
+    </div>
+
+    <p class="lede" id="aboutLede">
+      Fable opens five rooms<span class="lede-note">SET<br>(5 CDS)</span><span class="lede-rule arrow" aria-hidden="true"></span>a collected edition of bedroom recordings, club sessions and unheard pieces, pressed on five compact discs<span class="lede-note">EDITION<br>(FULL)</span><span class="lede-rule" aria-hidden="true"></span>play in order.
+    </p>
+
+    <div class="disc-row reveal" id="discRow">
+      <div class="disc-cell mono"><span>Foyer</span><div class="mini-slot" data-disc="0"><div class="mini-fallback"></div></div></div>
+      <div class="disc-cell mono"><span>Chamber</span><div class="mini-slot" data-disc="1"><div class="mini-fallback"></div></div></div>
+      <div class="disc-cell mono"><span>Hall</span><div class="mini-slot" data-disc="2"><div class="mini-fallback"></div></div></div>
+      <div class="disc-cell mono"><span>Cellar</span><div class="mini-slot" data-disc="3"><div class="mini-fallback"></div></div></div>
+      <div class="disc-cell mono is-attic"><span>Attic</span><div class="mini-slot" data-disc="4"><div class="mini-fallback"></div></div></div>
+    </div>
+
+    <div class="stats-grid reveal" id="statsGrid">
+      <article class="stat-card">
+        <div class="stat-num" id="statCount" data-target="5">00</div>
+        <div class="stat-cap mono">Compact discs in<br>the complete edition</div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-num">1</div>
+        <div class="stat-cap mono">Electronic artist<br>behind all five rooms</div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-num">2</div>
+        <div class="stat-cap mono">Unreleased live sets:<br>home studio, club room</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4.3 Booklet -->
+  <div class="booklet-wrap" id="booklet">
+    <section class="booklet" id="bookletPin">
+      <div class="text-field" id="bookletField" aria-hidden="true"></div>
+
+      <div class="strip mono">
+        <span class="bullet">FIVE / CD EDITION</span>
+
+        <div class="booklet-controls">
+          <div class="seg" role="tablist" aria-label="Booklet sections">
+            <div class="seg-slab" id="segSlab"></div>
+            <button type="button" role="tab" aria-selected="true" data-tab="tracks">Tracks</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="notes">Notes</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="credits">Credits</button>
+          </div>
+          <button type="button" class="copy-booklet mono" id="copyBookletBtn">Copy booklet</button>
+        </div>
+      </div>
+
+      <div class="booklet-headline">
+        <span class="line1">For</span>
+        <span class="line2" id="theEars">the ears.</span>
+      </div>
+
+      <div class="booklet-bottom">
+        <div class="liner-wrap">
+          <span class="mono bullet">Liner notes</span>
+          <div class="liner-box" id="linerBox" tabindex="0" aria-live="polite"></div>
+        </div>
+
+        <div class="strip mono">
+          <span class="bullet">FABLE / FIVE ROOMS</span>
+          <span class="bullet">COMPACT DISC 05</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 4.4 Spec -->
+  <div class="spec-wrap" id="spec">
+    <section class="spec" id="specPin">
+      <div class="strip mono">
+        <span class="bullet">Fable Five Rooms specification</span>
+      </div>
+
+      <div class="spec-cols">
+        <div class="spec-tables mono">
+          <div class="spec-table">
+            <div class="spec-row">
+              <span>Edition ID</span>
+              <span>fable-five-rooms <button type="button" class="spec-copy mono" id="copyIdBtn">Copy</button></span>
+            </div>
+            <div class="spec-row">
+              <span>Format</span>
+              <span>5CD</span>
+            </div>
+            <div class="spec-row">
+              <span>Type</span>
+              <span>Collector edition</span>
+            </div>
+          </div>
+
+          <div class="spec-table">
+            <div class="spec-row">
+              <span>Contents</span>
+              <span>Home recordings, club sessions and studio works</span>
+            </div>
+            <div class="spec-row">
+              <span>Bonus sets</span>
+              <span>Two unreleased electronic sessions</span>
+            </div>
+            <div class="spec-row">
+              <span>Presented in</span>
+              <span>Five CDs in one transparent case</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="f-box" id="fBox">
+          <span class="crop-mark crop-tl" aria-hidden="true"></span>
+          <span class="crop-mark crop-tr" aria-hidden="true"></span>
+          <span class="crop-mark crop-bl" aria-hidden="true"></span>
+          <span class="crop-mark crop-br" aria-hidden="true"></span>
+          <span class="f-glyph" id="fGlyph" aria-hidden="true">F</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 4.5 Footer -->
+  <footer class="site-footer">
+    <div class="strip mono">
+      <span class="bullet">Fable / 5CD Set</span>
+      <a href="#booklet" class="bullet">Back to booklet</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const smootherstep = t => {
+      const x = clamp(t, 0, 1);
+      return x * x * x * (x * (x * 6 - 15) + 10);
+    };
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+    function isDesktopInteractive() {
+      return !reducedMotion && window.innerWidth >= 760;
+    }
+
+    // ─── Booklet Copy & Tabs ───────────────────────────────────────────────
+    const BOOKLET_COPY = {
+      tracks: '01 FOYER — Home recordings / 02 CHAMBER — Studio pieces / 03 HALL — Club sessions / 04 CELLAR — Unreleased club set / 05 ATTIC — Unreleased home set',
+      notes: 'Five Rooms follows Fable from home recordings into the club. Each disc holds a different room; the final two preserve complete, previously unreleased sets.',
+      credits: 'Music and production / Fable · Collection / Five Rooms · Format / Five compact discs · Bonus material / Two unreleased sets'
+    };
+
+    const HERO_TEXT = 'Fable opens five rooms. A collected edition of bedroom recordings, club sessions and unheard pieces, pressed on five compact discs. Foyer, Chamber, Hall, Cellar, Attic. The final two rooms preserve complete, previously unreleased sets. Play in order.';
+
+    let activeTab = 'tracks';
+    const linerBox = document.getElementById('linerBox');
+    const segSlab = document.getElementById('segSlab');
+    const tabBtns = Array.from(document.querySelectorAll('.seg button'));
+    linerBox.textContent = BOOKLET_COPY.tracks;
+
+    // ─── Word Reveal Setup (4.2) ───────────────────────────────────────────
+    const aboutLede = document.getElementById('aboutLede');
+    const ledeWords = [];
+    function wrapLedeWords(node) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const parts = node.textContent.split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        for (const part of parts) {
+          if (!part) continue;
+          if (/^\s+$/.test(part)) {
+            frag.appendChild(document.createTextNode(part));
+          } else {
+            const sp = document.createElement('span');
+            sp.className = 'w';
+            sp.textContent = part;
+            if (reducedMotion) sp.classList.add('lit');
+            ledeWords.push(sp);
+            frag.appendChild(sp);
+          }
+        }
+        node.parentNode.replaceChild(frag, node);
+      } else if (node.nodeType === Node.ELEMENT_NODE && !node.classList.contains('lede-note') && !node.classList.contains('lede-rule')) {
+        Array.from(node.childNodes).forEach(wrapLedeWords);
+      }
+    }
+    wrapLedeWords(aboutLede);
+
+    // ─── Section 4.2 Reveals & Stat Counter ───────────────────────────────
+    let countedUp = false;
+    const statCountEl = document.getElementById('statCount');
+    const revealEls = Array.from(document.querySelectorAll('.reveal'));
+
+    if (!reducedMotion && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach((entry, idx) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          el.style.transitionDelay = `${idx * 0.1}s`;
+          el.classList.add('in');
+          obs.unobserve(el);
+
+          if (el.id === 'statsGrid' && !countedUp) {
+            countedUp = true;
+            const start = performance.now();
+            const dur = 1500;
+            function tickCount(now) {
+              const t = clamp((now - start) / dur, 0, 1);
+              const eased = 1 - Math.pow(1 - t, 4);
+              const val = Math.round(eased * 5);
+              statCountEl.textContent = String(val).padStart(2, '0');
+              if (t < 1) requestAnimationFrame(tickCount);
+            }
+            requestAnimationFrame(tickCount);
+          }
+        });
+      }, { threshold: 0.15 });
+      revealEls.forEach(el => obs.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('in'));
+      statCountEl.textContent = '05';
+    }
+
+    // ─── Copy Buttons ──────────────────────────────────────────────────────
+    function wireCopy(btn, getText, defaultLabel) {
+      let timer = null;
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(getText());
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = getText();
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        btn.textContent = 'Copied';
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          btn.textContent = defaultLabel;
+        }, 1600);
+      });
+    }
+
+    wireCopy(document.getElementById('copyBookletBtn'), () => BOOKLET_COPY[activeTab], 'Copy booklet');
+    wireCopy(document.getElementById('copyIdBtn'), () => 'fable-five-rooms', 'Copy');
+
+    // ─── Section 6: Scattered Text Field (Particle Canvas + Static Fallback)
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return () => {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function generateRaggedLines(sourceText, seed, maxCharsPerCol, totalLines) {
+      const rand = mulberry32(seed);
+      const lines = [];
+      let cursor = 0;
+      const src = sourceText + ' ';
+
+      for (let l = 0; l < totalLines; l++) {
+        if (rand() < 0.16) {
+          lines.push('');
+          continue;
+        }
+        const indent = Math.floor(rand() * 8);
+        const lineTarget = Math.floor(maxCharsPerCol * (0.55 + rand() * 0.45));
+        let row = ' '.repeat(indent);
+
+        while (row.length < lineTarget) {
+          if (rand() < 0.08 && row.length > indent + 4) {
+            row += ' '.repeat(6 + Math.floor(rand() * 13));
+            continue;
+          }
+          const ch = src[cursor % src.length];
+          cursor++;
+          if (rand() < 0.035) continue; // 3.5% dropped characters
+          row += ch;
+        }
+        if (rand() < 0.2 && row.length > 6) {
+          row = row.slice(0, Math.floor(row.length * (0.5 + rand() * 0.45)));
+        }
+        lines.push(row);
+      }
+      return lines;
+    }
+
+    function createScatteredField(containerEl, initialText, seed) {
+      let currentText = initialText;
+      let particles = [];
+      let visible = true;
+      let sleeping = false;
+      let rafId = null;
+      let pointerX = -9999;
+      let pointerY = -9999;
+      let shock = null; // { x, y, life }
+
+      if (!finePointer || reducedMotion) {
+        function renderStatic() {
+          const cols = window.innerWidth < 760 ? 2 : 4;
+          const colW = Math.max(18, Math.floor((containerEl.clientWidth / cols) / 7.5));
+          const linesPerCol = Math.max(18, Math.ceil(containerEl.clientHeight / 22));
+          containerEl.innerHTML = '';
+          const wrap = document.createElement('div');
+          wrap.className = 'text-field-static';
+          for (let c = 0; c < cols; c++) {
+            const colDiv = document.createElement('div');
+            colDiv.textContent = generateRaggedLines(currentText, seed + c * 31, colW, linesPerCol).join('\n');
+            wrap.appendChild(colDiv);
+          }
+          containerEl.appendChild(wrap);
+        }
+        renderStatic();
+        window.addEventListener('resize', renderStatic);
+        return {
+          setText(txt) {
+            currentText = txt;
+            renderStatic();
+          }
+        };
+      }
+
+      const cvs = document.createElement('canvas');
+      const ctx = cvs.getContext('2d');
+      containerEl.appendChild(cvs);
+
+      function buildParticles() {
+        const w = containerEl.clientWidth;
+        const h = containerEl.clientHeight;
+        if (!w || !h) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        cvs.width = Math.round(w * dpr);
+        cvs.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const cols = window.innerWidth < 760 ? 2 : 4;
+        const gapPx = 32; // 2rem
+        const colPx = (w - gapPx * (cols - 1)) / cols;
+        const charW = 7.4;
+        const lineH = 21.8; // 0.78rem * 1.75
+        const maxChars = Math.max(14, Math.floor(colPx / charW));
+        const totalLines = Math.max(12, Math.ceil(h / lineH));
+
+        particles = [];
+        for (let c = 0; c < cols; c++) {
+          const lines = generateRaggedLines(currentText, seed + c * 31, maxChars, totalLines);
+          const xBase = c * (colPx + gapPx);
+          lines.forEach((line, rowIdx) => {
+            const y = (rowIdx + 1) * lineH;
+            for (let ci = 0; ci < line.length; ci++) {
+              const ch = line[ci];
+              if (ch === ' ') continue;
+              const hx = xBase + ci * charW;
+              particles.push({ ch, hx, hy: y, x: hx, y, vx: 0, vy: 0 });
+            }
+          });
+        }
+        wake();
+      }
+
+      function drawAndStep() {
+        rafId = null;
+        if (!visible) {
+          sleeping = true;
+          return;
+        }
+        const w = containerEl.clientWidth;
+        const h = containerEl.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+        ctx.font = '400 12.48px "IBM Plex Mono", ui-monospace, monospace';
+        ctx.textBaseline = 'alphabetic';
+
+        let anyMoving = false;
+        const radius = 150;
+        const shockActive = shock && shock.life > 0;
+        if (shockActive) {
+          shock.life -= 0.04;
+          anyMoving = true;
+        }
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+
+          // Pointer repulsion
+          const dx = p.x - pointerX;
+          const dy = p.y - pointerY;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 0.01 && dist < radius) {
+            const f = Math.pow(1 - dist / radius, 2) * 14;
+            p.vx += (dx / dist) * f;
+            p.vy += (dy / dist) * f;
+          }
+
+          // Click shock-wave
+          if (shockActive) {
+            const sdx = p.x - shock.x;
+            const sdy = p.y - shock.y;
+            const sdist = Math.hypot(sdx, sdy);
+            const sRad = 280;
+            if (sdist > 0.01 && sdist < sRad) {
+              const sf = Math.pow(1 - sdist / sRad, 2) * 14 * 5 * shock.life;
+              p.vx += (sdx / sdist) * sf;
+              p.vy += (sdy / sdist) * sf;
+            }
+          }
+
+          p.vx += (p.hx - p.x) * 0.05;
+          p.vy += (p.hy - p.y) * 0.05;
+          p.vx *= 0.84;
+          p.vy *= 0.84;
+          p.x += p.vx;
+          p.y += p.vy;
+
+          const disp = Math.hypot(p.x - p.hx, p.y - p.hy);
+          if (disp > 0.08 || Math.abs(p.vx) > 0.05 || Math.abs(p.vy) > 0.05) {
+            anyMoving = true;
+          }
+
+          if (disp < 2) ctx.fillStyle = 'rgba(241, 241, 238, 0.17)';
+          else if (disp < 14) ctx.fillStyle = 'rgba(241, 241, 238, 0.45)';
+          else if (disp < 32) ctx.fillStyle = 'rgba(0, 255, 31, 0.65)';
+          else ctx.fillStyle = '#00ff1f';
+
+          ctx.fillText(p.ch, p.x, p.y);
+        }
+
+        if (anyMoving) {
+          rafId = requestAnimationFrame(drawAndStep);
+        } else {
+          sleeping = true;
+        }
+      }
+
+      function wake() {
+        sleeping = false;
+        if (!rafId && visible) {
+          rafId = requestAnimationFrame(drawAndStep);
+        }
+      }
+
+      window.addEventListener('pointermove', e => {
+        const rect = containerEl.getBoundingClientRect();
+        pointerX = e.clientX - rect.left;
+        pointerY = e.clientY - rect.top;
+        if (pointerX >= -160 && pointerX <= rect.width + 160 && pointerY >= -160 && pointerY <= rect.height + 160) {
+          wake();
+        }
+      }, { passive: true });
+
+      window.addEventListener('pointerdown', e => {
+        const rect = containerEl.getBoundingClientRect();
+        const lx = e.clientX - rect.left;
+        const ly = e.clientY - rect.top;
+        if (lx >= 0 && lx <= rect.width && ly >= 0 && ly <= rect.height) {
+          shock = { x: lx, y: ly, life: 1.0 };
+          wake();
+        }
+      }, { passive: true });
+
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(entries => {
+          visible = entries[0].isIntersecting;
+          if (visible) wake();
+        }, { threshold: 0.01 });
+        obs.observe(containerEl);
+      }
+
+      window.addEventListener('resize', buildParticles);
+      buildParticles();
+
+      return {
+        setText(txt) {
+          currentText = txt;
+          buildParticles();
+        }
+      };
+    }
+
+    const heroField = createScatteredField(document.getElementById('heroField'), HERO_TEXT, 3);
+    const bookletField = createScatteredField(document.getElementById('bookletField'), BOOKLET_COPY.tracks, 7);
+
+    tabBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+        segSlab.style.transform = `translateX(${idx * 100}%)`;
+        activeTab = btn.dataset.tab;
+        linerBox.textContent = BOOKLET_COPY[activeTab];
+        bookletField.setText(BOOKLET_COPY[activeTab]);
+      });
+    });
+
+    // ─── Section 5: Three.js 3D Layer ──────────────────────────────────────
+    const webglCanvas = document.getElementById('webgl');
+    let renderer, scene, camera;
+    const ART_URLS = [
+      'https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/52662a02-cd65-46d8-b5f9-ae00184f2b1b.png',
+      'https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/554b4715-6e43-4729-a4ca-0a59aeab6726.png',
+      'https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/46f28bf3-edb0-41b7-b411-2a91fcfba791.png',
+      'https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/b836774d-2f32-4bd5-8e04-315742f844d6.png'
+    ];
+    // Label order by disc index 0-4: artwork 1, artwork 3, artwork 2, artwork 1, artwork 2
+    const DISC_ART_IDX = [0, 2, 1, 0, 1];
+
+    let needsRender = true;
+    const discs = [];
+    const miniDiscs = [];
+    let jewelCase = null;
+    let caseLidPivot = null;
+    let giantFGroup = null;
+    let webglOk = false;
+
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas: webglCanvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: 'high-performance'
+      });
+      webglOk = true;
+    } catch {
+      document.body.classList.add('no-webgl');
+    }
+
+    if (webglOk) {
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.04;
+
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 10, 10000);
+
+      // Generated studio environment (4 bright panels in dark grey room)
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x1c1c1e);
+      const panelGeo = new THREE.PlaneGeometry(18, 12);
+      const panelMat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide });
+      [
+        [[-14, 10, 12], [0, 0.7, 0]],
+        [[15, 8, 10], [0, -0.8, 0]],
+        [[0, 16, 4], [Math.PI / 2.2, 0, 0]],
+        [[0, -14, 8], [-Math.PI / 2.2, 0, 0]]
+      ].forEach(([pos, rot]) => {
+        const m = new THREE.Mesh(panelGeo, panelMat);
+        m.position.set(...pos);
+        m.rotation.set(...rot);
+        envScene.add(m);
+      });
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+      pmrem.dispose();
+
+      const dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
+      dirLight.position.set(-450, 600, 900);
+      scene.add(dirLight);
+      scene.add(new THREE.HemisphereLight(0xf1f1ee, 0x1a1a1a, 0.65));
+
+      // Load 4 textures
+      const texLoader = new THREE.TextureLoader();
+      texLoader.setCrossOrigin('anonymous');
+      const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      const artTextures = ART_URLS.map(url => {
+        const t = texLoader.load(url, () => {
+          needsRender = true;
+        });
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.anisotropy = maxAniso;
+        return t;
+      });
+
+      const clearPolyMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf8f8f6,
+        transmission: 1,
+        ior: 1.49,
+        roughness: 0.12,
+        thickness: 0.12,
+        clearcoat: 0.9,
+        transparent: true,
+        opacity: 0.96
+      });
+
+      const mirrorDataMat = new THREE.MeshPhysicalMaterial({
+        color: 0xd9dde6,
+        metalness: 0.96,
+        roughness: 0.08,
+        iridescence: 0.32,
+        iridescenceIOR: 1.3,
+        clearcoat: 0.65
+      });
+
+      const silverRimMat = new THREE.MeshStandardMaterial({
+        color: 0xd8d8d6,
+        metalness: 0.92,
+        roughness: 0.2
+      });
+
+      function createDiscMesh(discIdx) {
+        const grp = new THREE.Group();
+
+        // Bevelled silver outer body via LatheGeometry
+        const pts = [
+          new THREE.Vector2(0.32, -0.01),
+          new THREE.Vector2(0.985, -0.01),
+          new THREE.Vector2(1.0, -0.004),
+          new THREE.Vector2(1.0, 0.004),
+          new THREE.Vector2(0.985, 0.01),
+          new THREE.Vector2(0.32, 0.01)
+        ];
+        const rimGeo = new THREE.LatheGeometry(pts, 72);
+        const rimMesh = new THREE.Mesh(rimGeo, silverRimMat);
+        grp.add(rimMesh);
+
+        // Clear polycarbonate hub with 0.125 hole
+        const hubGeo = new THREE.RingGeometry(0.125, 0.32, 48);
+        hubGeo.rotateX(-Math.PI / 2);
+        const hubTop = new THREE.Mesh(hubGeo, clearPolyMat);
+        hubTop.position.y = 0.0102;
+        grp.add(hubTop);
+
+        const hubBot = new THREE.Mesh(hubGeo, clearPolyMat);
+        hubBot.rotation.x = Math.PI;
+        hubBot.position.y = -0.0102;
+        grp.add(hubBot);
+
+        // Thin clear stacking ring near hub
+        const stackRing = new THREE.Mesh(
+          new THREE.TorusGeometry(0.24, 0.007, 8, 48),
+          clearPolyMat
+        );
+        stackRing.rotation.x = Math.PI / 2;
+        stackRing.position.y = 0.013;
+        grp.add(stackRing);
+
+        // Label face (+Y)
+        const labelGeo = new THREE.RingGeometry(0.32, 0.985, 72);
+        labelGeo.rotateX(-Math.PI / 2);
+        // Remap UV radially from bounding box (-1..1) -> (0..1)
+        const posAttr = labelGeo.attributes.position;
+        const uvArr = new Float32Array(posAttr.count * 2);
+        for (let k = 0; k < posAttr.count; k++) {
+          uvArr[k * 2] = posAttr.getX(k) * 0.5 + 0.5;
+          uvArr[k * 2 + 1] = 1 - (posAttr.getZ(k) * 0.5 + 0.5);
+        }
+        labelGeo.setAttribute('uv', new THREE.BufferAttribute(uvArr, 2));
+
+        const tex = artTextures[DISC_ART_IDX[discIdx]];
+        const labelMat = new THREE.MeshStandardMaterial({
+          map: tex,
+          metalnessMap: tex,
+          metalness: 0.85,
+          roughness: 0.42
+        });
+        const labelMesh = new THREE.Mesh(labelGeo, labelMat);
+        labelMesh.position.y = 0.011;
+        grp.add(labelMesh);
+
+        // Data mirror side (-Y)
+        const dataGeo = new THREE.RingGeometry(0.32, 0.985, 72);
+        dataGeo.rotateX(Math.PI / 2);
+        const dataMesh = new THREE.Mesh(dataGeo, mirrorDataMat);
+        dataMesh.position.y = -0.011;
+        grp.add(dataMesh);
+
+        // Disc 5 (index 4) thin neon-green ring around outer edge
+        if (discIdx === 4) {
+          const neonGeo = new THREE.RingGeometry(0.955, 1.002, 72);
+          neonGeo.rotateX(-Math.PI / 2);
+          const neonMesh = new THREE.Mesh(
+            neonGeo,
+            new THREE.MeshBasicMaterial({ color: 0x00ff1f, side: THREE.DoubleSide })
+          );
+          neonMesh.position.y = 0.0118;
+          grp.add(neonMesh);
+        }
+
+        return grp;
+      }
+
+      for (let i = 0; i < 5; i++) {
+        const d = createDiscMesh(i);
+        scene.add(d);
+        discs.push(d);
+
+        const md = createDiscMesh(i);
+        scene.add(md);
+        miniDiscs.push(md);
+      }
+
+      // Jewel Case (2.36 x 2.1 body, sized for 5 stacked discs)
+      jewelCase = new THREE.Group();
+      scene.add(jewelCase);
+
+      function roundedRectShape(w, h, r) {
+        const s = new THREE.Shape();
+        const x = -w / 2, y = -h / 2;
+        s.moveTo(x + r, y);
+        s.lineTo(x + w - r, y);
+        s.quadraticCurveTo(x + w, y, x + w, y + r);
+        s.lineTo(x + w, y + h - r);
+        s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        s.lineTo(x + r, y + h);
+        s.quadraticCurveTo(x, y + h, x, y + h - r);
+        s.lineTo(x, y + r);
+        s.quadraticCurveTo(x, y, x + r, y);
+        return s;
+      }
+
+      // Outer tray shell (2.36 x 2.1, thickness ~0.24)
+      const trayOuterGeo = new THREE.ExtrudeGeometry(roundedRectShape(2.36, 2.1, 0.04), {
+        depth: 0.22,
+        bevelEnabled: true,
+        bevelThickness: 0.015,
+        bevelSize: 0.015,
+        bevelSegments: 2
+      });
+      trayOuterGeo.rotateX(-Math.PI / 2);
+      trayOuterGeo.translate(0, -0.22, 0);
+      const trayOuter = new THREE.Mesh(trayOuterGeo, clearPolyMat);
+      jewelCase.add(trayOuter);
+
+      // Smoky translucent inner tray
+      const innerTrayMat = new THREE.MeshPhysicalMaterial({
+        color: 0x242428,
+        roughness: 0.28,
+        metalness: 0.05,
+        transparent: true,
+        opacity: 0.64
+      });
+      const innerTray = new THREE.Mesh(new THREE.BoxGeometry(2.14, 0.08, 1.98), innerTrayMat);
+      innerTray.position.set(0.08, -0.1, 0);
+      jewelCase.add(innerTray);
+
+      // Raised hub + 10 gripping teeth
+      const hubBase = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.14, 0.19, 32), innerTrayMat);
+      hubBase.position.set(0.1, -0.02, 0);
+      jewelCase.add(hubBase);
+
+      const toothGeo = new THREE.BoxGeometry(0.025, 0.06, 0.035);
+      for (let t = 0; t < 10; t++) {
+        const ang = (t / 10) * Math.PI * 2;
+        const tooth = new THREE.Mesh(toothGeo, innerTrayMat);
+        tooth.position.set(0.1 + Math.cos(ang) * 0.115, 0.05, Math.sin(ang) * 0.115);
+        tooth.rotation.y = -ang;
+        jewelCase.add(tooth);
+      }
+
+      // Spine block on left + 2 hinge pins
+      const spineMesh = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.26, 2.1), clearPolyMat);
+      spineMesh.position.set(-1.12, -0.08, 0);
+      jewelCase.add(spineMesh);
+
+      const pinGeo = new THREE.CylinderGeometry(0.025, 0.025, 0.14, 16);
+      pinGeo.rotateX(Math.PI / 2);
+      [-0.86, 0.86].forEach(pz => {
+        const pin = new THREE.Mesh(pinGeo, clearPolyMat);
+        pin.position.set(-1.14, 0.05, pz);
+        jewelCase.add(pin);
+      });
+
+      // Lid pivot on left hinge
+      caseLidPivot = new THREE.Group();
+      caseLidPivot.position.set(-1.14, 0.06, 0);
+      jewelCase.add(caseLidPivot);
+
+      const lidGeo = new THREE.ExtrudeGeometry(roundedRectShape(2.36, 2.1, 0.04), {
+        depth: 0.04,
+        bevelEnabled: true,
+        bevelThickness: 0.01,
+        bevelSize: 0.01,
+        bevelSegments: 2
+      });
+      lidGeo.rotateX(-Math.PI / 2);
+      lidGeo.translate(1.14, 0, 0);
+      const lidMesh = new THREE.Mesh(lidGeo, clearPolyMat);
+      caseLidPivot.add(lidMesh);
+
+      // Lid latch tabs
+      [-0.55, 0.55].forEach(tz => {
+        const tab = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.08, 0.12), clearPolyMat);
+        tab.position.set(2.28, -0.02, tz);
+        caseLidPivot.add(tab);
+      });
+
+      // Square paper booklet inside lid (outside: artwork 2, inside: artwork 4)
+      const bookletFront = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.92, 1.92),
+        new THREE.MeshStandardMaterial({ map: artTextures[1], roughness: 0.6, metalness: 0.05 })
+      );
+      bookletFront.rotation.x = -Math.PI / 2;
+      bookletFront.position.set(1.22, 0.008, 0);
+      caseLidPivot.add(bookletFront);
+
+      const bookletInside = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.92, 1.92),
+        new THREE.MeshStandardMaterial({ map: artTextures[3], roughness: 0.65, metalness: 0.02 })
+      );
+      bookletInside.rotation.x = Math.PI / 2;
+      bookletInside.position.set(1.22, -0.004, 0);
+      caseLidPivot.add(bookletInside);
+
+      // Giant flat black extruded "F" with vertical slot in stem
+      giantFGroup = new THREE.Group();
+      scene.add(giantFGroup);
+
+      // Build F shape in normalized 0..1 width x 0..1.35 height centered at (0,0)
+      const fShape = new THREE.Shape();
+      // Outer F (units: width 1.0, height 1.4, stem thickness 0.26, bar thickness 0.23)
+      fShape.moveTo(-0.5, -0.7);
+      fShape.lineTo(-0.22, -0.7);
+      fShape.lineTo(-0.22, -0.1);
+      fShape.lineTo(0.32, -0.1);
+      fShape.lineTo(0.32, 0.13);
+      fShape.lineTo(-0.22, 0.13);
+      fShape.lineTo(-0.22, 0.47);
+      fShape.lineTo(0.5, 0.47);
+      fShape.lineTo(0.5, 0.7);
+      fShape.lineTo(-0.5, 0.7);
+      fShape.closePath();
+
+      // Thin vertical slot in stem
+      const slotHole = new THREE.Path();
+      slotHole.moveTo(-0.38, -0.52);
+      slotHole.lineTo(-0.33, -0.52);
+      slotHole.lineTo(-0.33, 0.34);
+      slotHole.lineTo(-0.38, 0.34);
+      slotHole.closePath();
+      fShape.holes.push(slotHole);
+
+      const fGeo = new THREE.ExtrudeGeometry(fShape, {
+        depth: 0.14,
+        bevelEnabled: false
+      });
+      fGeo.translate(0, 0, -0.07);
+      const fMat = new THREE.MeshStandardMaterial({
+        color: 0x0d0d0d,
+        roughness: 0.72,
+        metalness: 0.05
+      });
+      const fMesh = new THREE.Mesh(fGeo, fMat);
+      giantFGroup.add(fMesh);
+    }
+
+    // ─── Layout Measurement & Scroll Choreographies ────────────────────────
+    const progressBar = document.getElementById('progressBar');
+    const heroEl = document.getElementById('hero');
+    const ctaBarEl = document.getElementById('ctaBar');
+    const aboutEl = document.getElementById('about');
+    const discRowEl = document.getElementById('discRow');
+    const miniSlots = Array.from(document.querySelectorAll('.mini-slot'));
+    const bookletWrap = document.getElementById('booklet');
+    const theEarsEl = document.getElementById('theEars');
+    const specWrap = document.getElementById('spec');
+    const fBoxEl = document.getElementById('fBox');
+    const fGlyphEl = document.getElementById('fGlyph');
+
+    function cubicPt(p0, p1, p2, p3, t) {
+      const u = 1 - t;
+      return u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;
+    }
+
+    function resize3D() {
+      if (!webglOk) return;
+      const W = window.innerWidth;
+      const H = window.innerHeight;
+      renderer.setSize(W, H, false);
+      camera.aspect = W / Math.max(1, H);
+      camera.position.set(0, 0, (H * 0.5) / Math.tan((35 * Math.PI) / 360));
+      camera.updateProjectionMatrix();
+      needsRender = true;
+    }
+
+    function screenToWorld(sx, sy, z = 0) {
+      return [sx - window.innerWidth * 0.5, window.innerHeight * 0.5 - sy, z];
+    }
+
+    function updateChoreography() {
+      const W = window.innerWidth;
+      const H = window.innerHeight;
+      const scrollY = window.scrollY;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - H);
+      progressBar.style.transform = `scaleX(${clamp(scrollY / maxScroll, 0, 1)})`;
+
+      // Word reveal in About (4.2)
+      if (!reducedMotion && ledeWords.length > 0) {
+        const ledeRect = aboutLede.getBoundingClientRect();
+        const prog = clamp((H * 0.86 - ledeRect.top) / (ledeRect.height + H * 0.42), 0, 1);
+        const litCount = Math.floor(prog * ledeWords.length * 1.08);
+        ledeWords.forEach((w, idx) => {
+          w.classList.toggle('lit', idx <= litCount);
+        });
+      }
+
+      if (!webglOk) return;
+
+      const desktop3d = isDesktopInteractive();
+      document.body.classList.toggle('static-3d', !desktop3d);
+      document.body.classList.toggle('has-3d-f', desktop3d);
+
+      const baseDiscR = clamp(W * 0.088, 72, 136);
+      const ctaRect = ctaBarEl.getBoundingClientRect();
+      const heroRect = heroEl.getBoundingClientRect();
+
+      if (!desktop3d) {
+        // Static hero scatter scrolling away with hero
+        jewelCase.visible = false;
+        giantFGroup.visible = false;
+        miniDiscs.forEach(m => { m.visible = false; });
+
+        const scatterX = [0.16, 0.36, 0.56, 0.78, 1.0];
+        const scatterScale = [1.02, 1.32, 1.65, 2.02, 2.45];
+        discs.forEach((d, i) => {
+          d.visible = heroRect.bottom > -200;
+          const sx = W * scatterX[i];
+          const sy = heroRect.bottom - H * 0.18 - i * 10;
+          const [wx, wy] = screenToWorld(sx, sy, 0);
+          const sc = baseDiscR * 0.72 * scatterScale[i];
+          d.position.set(wx, wy, i * 16);
+          d.scale.setScalar(sc);
+          d.rotation.set(Math.PI * 0.5 - 0.21, -0.21, -0.17);
+        });
+        needsRender = true;
+        return;
+      }
+
+      // Compute section scroll progress
+      const heroTravel = Math.max(1, heroEl.offsetHeight - H);
+      const h = clamp(scrollY / heroTravel, 0, 1);
+
+      const bookRect = bookletWrap.getBoundingClientRect();
+      const bookTravel = Math.max(1, bookletWrap.offsetHeight - H);
+      const b = clamp(-bookRect.top / bookTravel, 0, 1);
+
+      const specRect = specWrap.getBoundingClientRect();
+      const specTravel = Math.max(1, specWrap.offsetHeight - H);
+      const s = clamp(-specRect.top / specTravel, 0, 1);
+
+      // Booklet "the ears." horizontal slide
+      if (b > 0 && b < 1) {
+        const er = theEarsEl.getBoundingClientRect();
+        const padPx = parseFloat(getComputedStyle(document.getElementById('bookletPin')).paddingRight) || 24;
+        const maxShift = Math.max(0, (W - padPx - 32) - er.right + (parseFloat(theEarsEl.dataset.shift || 0)));
+        const shift = smootherstep(b) * maxShift;
+        theEarsEl.dataset.shift = String(shift);
+        theEarsEl.style.transform = `translateX(${shift.toFixed(1)}px)`;
+      } else if (b === 0) {
+        theEarsEl.dataset.shift = '0';
+        theEarsEl.style.transform = 'translateX(0)';
+      }
+
+      const inBooklet = bookRect.top <= H && bookRect.bottom >= 0;
+      const inSpec = specRect.top <= H && specRect.bottom >= 0;
+
+      // ─── About Mini Discs (5.2) ────────────────────────────────────────────
+      const rowRect = discRowEl.getBoundingClientRect();
+      const miniEntry = clamp((H * 0.92 - rowRect.top) / (H * 0.45), 0, 1);
+      const centerOrder = [2, 1, 3, 0, 4];
+      miniSlots.forEach((slotEl, i) => {
+        const md = miniDiscs[i];
+        const sr = slotEl.getBoundingClientRect();
+        if (sr.bottom < -80 || sr.top > H + 80) {
+          md.visible = false;
+          return;
+        }
+        md.visible = true;
+        const rank = centerOrder.indexOf(i);
+        const localT = smootherstep(clamp((miniEntry - rank * 0.09) / 0.64, 0, 1));
+        const startX = W * 0.5;
+        const startY = H + 90;
+        const endX = sr.right - 26;
+        const endY = sr.top + 26;
+        const px = cubicPt(startX, startX + (endX - startX) * 0.2, endX, endX, localT);
+        const py = cubicPt(startY, startY - 220, endY - 50, endY, localT);
+        const [wx, wy] = screenToWorld(px, py, 0);
+        const targetR = clamp(W * 0.02, 21, 32);
+        const sc = lerp(56, targetR, localT);
+        md.position.set(wx, wy, 30 * (1 - localT));
+        md.scale.setScalar(sc);
+        md.rotation.set(
+          lerp(Math.PI * 1.4, Math.PI * 0.42, localT),
+          lerp(Math.PI * 1.6 * (i - 2), 0.18 * (i - 2), localT),
+          lerp(-0.9, -0.15, localT)
+        );
+      });
+
+      // ─── Giant 3D "F" in Spec (4.4 / 5.4) ──────────────────────────────────
+      const fRect = fGlyphEl.getBoundingClientRect();
+      if (fRect.bottom > -100 && fRect.top < H + 100 && fRect.height > 20) {
+        giantFGroup.visible = true;
+        const [fx, fy] = screenToWorld(fRect.left + fRect.width * 0.5, fRect.top + fRect.height * 0.5, -10);
+        giantFGroup.position.set(fx, fy, -10);
+        giantFGroup.scale.setScalar(fRect.height / 1.4);
+      } else {
+        giantFGroup.visible = false;
+      }
+
+      // ─── Main Discs & Jewel Case State Machine ─────────────────────────────
+      if (inSpec && s > 0) {
+        // 5.4 Spec choreography
+        jewelCase.visible = false;
+        const slotWorldX = giantFGroup.position.x - (fRect.height / 1.4) * 0.355;
+        const slotWorldY = giantFGroup.position.y;
+        const starts = [0.01, 0.17, 0.33, 0.49, 0.65];
+
+        discs.forEach((d, i) => {
+          const t = clamp((s - starts[i]) / 0.35, 0, 1);
+          if (t <= 0 || t >= 1) {
+            d.visible = false;
+            return;
+          }
+          d.visible = true;
+          const [startX, startY] = screenToWorld(W * 0.08, H * 1.08, 0);
+          const midX = lerp(startX, slotWorldX, 0.48) - W * 0.08;
+          const midY = slotWorldY + H * 0.16;
+
+          const wx = cubicPt(startX, midX, slotWorldX - 180, slotWorldX, smootherstep(t));
+          const wy = cubicPt(startY, midY, slotWorldY + 30, slotWorldY, smootherstep(t));
+          const wz = t < 0.72
+            ? lerp(40, 110, smootherstep(t / 0.72))
+            : lerp(110, -85, smootherstep((t - 0.72) / 0.28));
+
+          const sc = baseDiscR * (t < 0.55
+            ? lerp(1.0, 1.65, smootherstep(t / 0.55))
+            : lerp(1.65, 0.65, smootherstep((t - 0.55) / 0.45)));
+
+          // Turn edge-on to camera and slide into vertical slot
+          d.position.set(wx, wy, wz);
+          d.scale.setScalar(sc);
+          d.rotation.set(
+            lerp(Math.PI * 0.42, 0.02, smootherstep(t)),
+            lerp(0.2, Math.PI * 0.5, smootherstep(clamp((t - 0.45) / 0.4, 0, 1))),
+            lerp(-0.2, Math.PI * 0.5, smootherstep(clamp((t - 0.5) / 0.35, 0, 1)))
+          );
+        });
+      } else if (inBooklet) {
+        // 5.3 Booklet choreography (b = 0..1)
+        jewelCase.visible = true;
+        const targetCaseW = Math.min(340, W * 0.235, H * 0.35);
+        const caseBaseScale = targetCaseW / 2.36;
+
+        const riseT = smootherstep(clamp(b / 0.2, 0, 1));
+        const spinT = smootherstep(clamp((b - 0.18) / 0.42, 0, 1));
+        const openT = smootherstep(clamp((b - 0.6) / 0.13, 0, 1));
+
+        const cx = W * 0.42;
+        const cy = lerp(H * 1.25, H * 0.58, riseT);
+        const [wx, wy] = screenToWorld(cx, cy, 0);
+        const sc = caseBaseScale * lerp(1.0, 0.82, openT);
+
+        jewelCase.position.set(wx, wy, 40);
+        jewelCase.scale.setScalar(sc);
+        jewelCase.rotation.set(
+          Math.PI * 0.5 + Math.sin(spinT * Math.PI * 2) * 0.12,
+          0,
+          spinT * Math.PI * 2
+        );
+        caseLidPivot.rotation.z = openT * Math.PI * (171 / 180);
+        jewelCase.updateMatrixWorld(true);
+
+        // 5 discs stacked inside until 0.7 -> 1 eject top-first past left edge
+        discs.forEach((d, i) => {
+          const revIdx = 4 - i; // top-first (4 -> 0)
+          const ejStart = 0.7 + revIdx * 0.045;
+          const ejT = smootherstep(clamp((b - ejStart) / 0.18, 0, 1));
+          if (ejT >= 1) {
+            d.visible = false;
+            return;
+          }
+          d.visible = true;
+          const localHub = new THREE.Vector3(0.1, 0.015 + i * 0.026 + ejT * 0.38, 0).applyMatrix4(jewelCase.matrixWorld);
+
+          const [exitX, exitY] = screenToWorld(-W * 0.22, H * 0.45 + i * 35, 80);
+          d.position.set(
+            cubicPt(localHub.x, localHub.x - 140, exitX + 140, exitX, ejT),
+            cubicPt(localHub.y, localHub.y + 110, exitY - 40, exitY, ejT),
+            lerp(localHub.z, 80, ejT)
+          );
+          d.scale.setScalar(sc * lerp(0.95, 1.15, ejT));
+          d.rotation.set(
+            jewelCase.rotation.x - ejT * 0.6,
+            ejT * Math.PI * 1.2,
+            jewelCase.rotation.z + ejT * 0.5
+          );
+        });
+      } else {
+        // 5.1 Hero choreography (h = 0..1)
+        const dockT = smootherstep(clamp((h - 0.82) / 0.18, 0, 1));
+        const riseT = smootherstep(clamp(h / 0.3, 0, 1));
+        const closeT = smootherstep(clamp((h - 0.755) / 0.08, 0, 1));
+
+        // Case rises below viewport right -> center-right (65%, 52%) -> dock on neon CTA bar
+        const showCase = h > 0.002 && heroRect.bottom > -120;
+        jewelCase.visible = showCase;
+
+        const heroCaseW = clamp(W * 0.26, 220, 340);
+        const dockCaseW = Math.min(180, heroCaseW);
+        const caseW = lerp(heroCaseW, dockCaseW, dockT);
+        const caseSc = caseW / 2.36;
+
+        const caseX = lerp(W * 0.65, W * 0.5, dockT);
+        const startY = H * 1.28;
+        const holdY = H * 0.52;
+        const dockY = ctaRect.top - (dockCaseW * 0.44);
+        const caseY = dockT > 0 ? lerp(holdY, dockY, dockT) : lerp(startY, holdY, riseT);
+
+        const [cwx, cwy] = screenToWorld(caseX, caseY, 0);
+        jewelCase.position.set(cwx, cwy, lerp(0, 40, dockT));
+        jewelCase.scale.setScalar(caseSc);
+
+        const rockX = Math.sin(h * Math.PI * 2) * (20 * Math.PI / 180) * (1 - dockT);
+        const rockY = Math.sin(h * Math.PI * 1.5) * (34 * Math.PI / 180) * (1 - dockT);
+        const rockZ = Math.cos(h * Math.PI * 2) * (12 * Math.PI / 180) * (1 - dockT);
+        jewelCase.rotation.set(
+          Math.PI * 0.5 + lerp(rockX, -0.08, dockT),
+          lerp(rockY, 0, dockT),
+          lerp(rockZ, 0, dockT)
+        );
+        caseLidPivot.rotation.z = (1 - closeT) * Math.PI * (175 / 180);
+        jewelCase.updateMatrixWorld(true);
+
+        // 5 Discs: scattered along bottom -> flip 180 deg -> drop onto hub
+        const scatterX = [0.16, 0.36, 0.56, 0.78, 1.0];
+        const scatterScale = [1.02, 1.32, 1.65, 2.02, 2.45];
+        const finishH = [0.51, 0.565, 0.625, 0.685, 0.745];
+
+        discs.forEach((d, i) => {
+          d.visible = heroRect.bottom > -200;
+          const startH = 0.08 + i * 0.055;
+          const flyT = smootherstep(clamp((h - startH) / (finishH[i] - startH), 0, 1));
+
+          const [sx, sy] = screenToWorld(W * scatterX[i], H * 0.86, 0);
+          const sc0 = baseDiscR * scatterScale[i];
+
+          const targetWorld = new THREE.Vector3(0.1, 0.015 + i * 0.026, 0).applyMatrix4(jewelCase.matrixWorld);
+          const arcLift = Math.sin(flyT * Math.PI) * (H * 0.24);
+
+          d.position.set(
+            cubicPt(sx, sx + (targetWorld.x - sx) * 0.25, targetWorld.x - 40, targetWorld.x, flyT),
+            cubicPt(sy, sy - arcLift, targetWorld.y + arcLift * 0.6, targetWorld.y, flyT),
+            lerp(i * 24, targetWorld.z, flyT)
+          );
+          d.scale.setScalar(lerp(sc0, caseSc * 0.95, flyT));
+
+          // Flip 180 deg to show mirror side, then settle onto hub
+          const rx0 = Math.PI * 0.5 - (12 * Math.PI / 180);
+          const ry0 = -12 * Math.PI / 180;
+          const rz0 = -10 * Math.PI / 180;
+          d.rotation.set(
+            lerp(rx0, jewelCase.rotation.x + Math.PI * flyT, flyT),
+            lerp(ry0, jewelCase.rotation.y, flyT),
+            lerp(rz0, jewelCase.rotation.z, flyT)
+          );
+        });
+      }
+
+      needsRender = true;
+    }
+
+    // ─── Lenis Smooth Scroll & Render Loop (Section 7) ─────────────────────
+    let lenis = null;
+    if (isDesktopInteractive() && typeof Lenis !== 'undefined') {
+      lenis = new Lenis({
+        lerp: 0.12,
+        smoothWheel: true
+      });
+      lenis.on('scroll', () => {
+        updateChoreography();
+      });
+    }
+
+    // Anchor navigation
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const href = link.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        if (lenis) {
+          lenis.scrollTo(target);
+        } else {
+          target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+        }
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      updateChoreography();
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      resize3D();
+      updateChoreography();
+    });
+
+    function renderLoop(time) {
+      if (lenis) {
+        lenis.raf(time);
+      }
+      if (webglOk && needsRender) {
+        renderer.render(scene, camera);
+        needsRender = false;
+      }
+      requestAnimationFrame(renderLoop);
+    }
+
+    resize3D();
+    updateChoreography();
+    requestAnimationFrame(renderLoop);
+  </script>
+</body>
+</html>

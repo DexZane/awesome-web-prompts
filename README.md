@@ -8,14 +8,14 @@
 
 ## 简介
 
-当前共收录 **84** 个条目（完整页面 **57** · 页面区块 **25** · UI 组件 **2**），其中包含 **19** 个可直接打开的 `index.html` 演示。
+当前共收录 **88** 个条目（完整页面 **61** · 页面区块 **25** · UI 组件 **2**），其中包含 **23** 个可直接打开的 `index.html` 演示。
 
 - **Prompt** — 面向 Claude、GPT、Gemini、Cursor 等 AI 编程工具的结构化提示词，复制即可生成完整网页
 - **Source Code** — 开箱即用的网页源代码，可直接运行或作为二次开发起点
 
 ## 分类导航
 
-- **完整页面**: [Landing Pages](#landing-pages) (8) · [AI, SaaS & Tech](#ai-saas-tech) (9) · [Creative, 3D & Motion](#creative-3d-motion) (8) · [Portfolio, Agency & Culture](#portfolio-agency-culture) (13) · [Brand, Commerce & Lifestyle](#brand-commerce-lifestyle) (8) · [Fintech, Mobility & Industry](#fintech-mobility-industry) (5) · [Auth, Onboarding & 404](#auth-onboarding-404) (6)
+- **完整页面**: [Landing Pages](#landing-pages) (8) · [AI, SaaS & Tech](#ai-saas-tech) (10) · [Creative, 3D & Motion](#creative-3d-motion) (9) · [Portfolio, Agency & Culture](#portfolio-agency-culture) (14) · [Brand, Commerce & Lifestyle](#brand-commerce-lifestyle) (9) · [Fintech, Mobility & Industry](#fintech-mobility-industry) (5) · [Auth, Onboarding & 404](#auth-onboarding-404) (6)
 - **页面区块**: [Hero Sections](#hero-sections) (21) · [Footer Sections](#footer-sections) (3) · [Contact Sections](#contact-sections) (1)
 - **UI 组件**: [UI Components & Effects](#ui-components-effects) (2)
 
@@ -55,6 +55,7 @@
 | [Intelligent Performance](collection/intelligent-performance/) | Prompt | - | 单文件无依赖SaaS高性能全视口营销舞台，双端自适应视频背景、LED点阵字型生成器与3张429×554毛玻璃指标卡 | - |
 | [Quantum Core (Apogee)](collection/quantum-core/) | Prompt | - | 深空星云视频背景 + 毛玻璃营收增长图表卡片 + 纯 CSS 逐条生长柱状图，Apogee 数据智能 Hero 落地页 | - |
 | [Signal ID](collection/signal-id/) | Prompt | - | 技术品牌的全屏深色英雄落地页，包含右侧注册表单和电影级背景视频。 | - |
+| [Smart Home](collection/smart-home/) | Prompt | [HTML](collection/smart-home/index.html) | HAVEN visionOS 风格空间智能家居控制面板——全屏北欧日光客厅视频背景实时调光、3D 鼠标视差毛玻璃浮窗、弹簧房间标签栏、可拖拽薄荷绿温控旋钮与音乐播放器 | - |
 
 #### Creative, 3D & Motion
 
@@ -63,6 +64,7 @@
 | 名称 | 类型 | 演示 | 说明 | 预览 |
 |------|------|------|-------------|---------|
 | [Autumn Fox](collection/autumn-fox/) | Prompt | [HTML](collection/autumn-fox/index.html) | FENNEC AI 自动化全屏 3D Hero 落地页——Three.js 交互式秋季红狐狸模型、悬浮缓动视差、暖色调视频背景与胶囊变形抽屉菜单 | - |
+| [CD Box Set](collection/box-set/) | Prompt | [HTML](collection/box-set/index.html) | Fable — Five Rooms 五碟装 CD 盒装专辑全滚动叙事落地页——Three.js 光盘装盒/合盖停泊/五列微型盘/开盖弹盘与巨型 F 字插槽吞盘、Canvas 等宽粒子背景排斥绿闪动效 | - |
 | [ConSentinel](collection/consentinel/) | Prompt | - | 单文件无依赖数字安全全视口页面，--u基准设计度量、WAAPI编排入场与视口宽高比三级响应式几何 | - |
 | [Nebula Hero](collection/nebula-hero/) | Prompt | [HTML](collection/nebula-hero/index.html) | Orbit 太空探索全屏英雄落地页——1563×1006 刚性 --u 度量系统、环行星 SVG 矢量图形、9s 循环星空视频、双行文本遮罩揭示与 1.7s 入场动画 | - |
 | [Runway Lookbook](collection/runway-lookbook/) | Prompt | [HTML](collection/runway-lookbook/index.html) | Maison Vell 时尚秀场画册全视口页面——单状态变量 p 驱动、7 阶非线性空间深度插值表、双 SVG 精准切片雪碧图与流体拖拽吸附联动 | - |
@@ -81,6 +83,7 @@
 | [Atrium MTL](collection/atrium-mtl/) | Prompt | [HTML](collection/atrium-mtl/index.html) | ATRIUM MTL 蒙特利尔野兽派建筑与艺术摄影档案馆——悬浮白卡导航栏、超大粗衬线文字遮罩揭示、六列错位无缝垂直滚动漫游马赛克与 WAAPI 精准入场交接系统 | - |
 | [AXON](collection/axon/) | Prompt | [HTML](collection/axon/index.html) | AXON 动态研究实验室全屏暗黑落地页——26 万 GPGPU 粒子雕塑、Navier-Stokes 流体模拟光标涡流扰动与 Monospace 极简排版 | - |
 | [Digital Director](collection/digital-director/) | Prompt | - | 创意总监/工程师 Adam Roberts 全屏作品集，像素位图字体混排 + 背景视频 + 四列信息网格 + 获奖芯片 | - |
+| [Experiments Gallery](collection/experiments-gallery/) | Prompt | [HTML](collection/experiments-gallery/index.html) | VEKTOR LAB 创意编码工作室 WebGL 弧形实验画廊——10 张海报微笑曲线排布、5×7 方块故障揭示、随机乱码标题定格、玻璃边缘折射色散后处理与三通道边缘游走流光 | - |
 | [Gold Standard](collection/gold-standard/) | Prompt | [HTML](collection/gold-standard/index.html) | SOSCALE 黄金标准全视口英雄落地页——SVG 文字遮罩镂空视频背景、1280 刚性 --u 度量系统、JS 焦点锚定封面自适应算法、Web Animations API 阶梯起落入场动效 | - |
 | [Nature Portfolio](collection/nature-portfolio/) | Prompt | [HTML](collection/nature-portfolio/index.html) | 野生动物摄影档案馆，Fibonacci 球体排布21张照片、16vh 滚动推进镜头、FLIP 灯箱、全屏菜单与自定义光标 | - |
 | [Neo Museum (NHM)](collection/neo-museum/) | Prompt | - | 自然历史博物馆 (NHM) 沉浸式前沿多章节落地页，SVG 多边形字形入场、SVG 滤镜沙化过渡动效与黑白无缝分段切换。 | - |
@@ -98,6 +101,7 @@
 | 名称 | 类型 | 演示 | 说明 | 预览 |
 |------|------|------|-------------|---------|
 | [AI Trip Planner (Wandor)](collection/ai-trip-planner/) | Prompt | - | Wandor AI 旅游行程规划全屏 Hero 页，带视频背景、顶部白色渐变遮罩与液态毛玻璃提示卡片 | - |
+| [Camera Shop](collection/camera-shop/) | Prompt | [HTML](collection/camera-shop/index.html) | APERTURE ROW 柏林复古胶片相机商店落地页——俯视巨型旋转镜头刻度盘 Hero（6 款相机及弹簧散落配件）、右侧 3D 倾斜详情抽屉与闪光飞入购物车、9 叶片 SVG 光圈联动、三栏在售目录与预约表单 | - |
 | [Harborlux](collection/harborlux/) | Prompt | [HTML](collection/harborlux/index.html) | HARBORLUX 奢华顶层豪宅 7.4 秒电影级转场 Hero 落地页——黑漆双门中心开启、俯瞰泳池航拍运镜回拉、多层纵深视差错落沉浮、无缝循环阴雨粒子与逐字浮现巨幕标题 | - |
 | [Moo-Moo Oat Milk](collection/moo-moo-oat-milk/) | Prompt | [HTML](collection/moo-moo-oat-milk/index.html) | MOO-MOO 燕麦奶双段式品牌落地页——彩虹逐字开场、Three.js 实时 3D 屋顶牛奶盒、隐形巨轮四风味插画切换，以及奶油穹顶固定滚动叙事与吸管气泡弹出动效 | - |
 | [Protein Bars](collection/protein-bars/) | Prompt | [HTML](collection/protein-bars/index.html) | Stride 植物蛋白棒品牌四节全屏落地页——WebGL 3D 包装纸弧形轮播、一根 3D 棒全程穿越翻转/配料飓风/精确落卡，以及三件套组合购物构建器 | - |

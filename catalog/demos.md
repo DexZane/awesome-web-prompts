@@ -1,6 +1,6 @@
 # Runnable HTML Demos
 
-> 共收录 **19** 个包含独立可运行 `index.html` 的网页演示。
+> 共收录 **23** 个包含独立可运行 `index.html` 的网页演示。
 
 [返回中文主页](../README.md) | [English Index](../README_EN.md) | [JSON Registry](index.json)
 
@@ -9,6 +9,7 @@
 | [Atrium MTL](../collection/atrium-mtl/) | Full Pages | Portfolio, Agency & Culture | HTML5, CSS3, Vanilla JS | [index.html](../collection/atrium-mtl/index.html) | ATRIUM MTL 蒙特利尔野兽派建筑与艺术摄影档案馆——悬浮白卡导航栏、超大粗衬线文字遮罩揭示、六列错位无缝垂直滚动漫游马赛克与 WAAPI 精准入场交接系统 |
 | [Autumn Fox](../collection/autumn-fox/) | Full Pages | Creative, 3D & Motion | HTML5, CSS3, JavaScript | [index.html](../collection/autumn-fox/index.html) | FENNEC AI 自动化全屏 3D Hero 落地页——Three.js 交互式秋季红狐狸模型、悬浮缓动视差、暖色调视频背景与胶囊变形抽屉菜单 |
 | [AXON](../collection/axon/) | Full Pages | Portfolio, Agency & Culture | HTML5, CSS3, Vanilla JS | [index.html](../collection/axon/index.html) | AXON 动态研究实验室全屏暗黑落地页——26 万 GPGPU 粒子雕塑、Navier-Stokes 流体模拟光标涡流扰动与 Monospace 极简排版 |
+| [CD Box Set](../collection/box-set/) | Full Pages | Creative, 3D & Motion | HTML5, CSS3, Vanilla JS | [index.html](../collection/box-set/index.html) | Fable — Five Rooms 五碟装 CD 盒装专辑全滚动叙事落地页——Three.js 光盘装盒/合盖停泊/五列微型盘/开盖弹盘与巨型 F 字插槽吞盘、Canvas 等宽粒子背景排斥绿闪动效 |
 | [Freight Scroll Hero](../collection/freight-scroll-hero/) | Full Pages | Fintech, Mobility & Industry | HTML5, CSS3, Vanilla JS | [index.html](../collection/freight-scroll-hero/index.html) | 全视口滚动驱动货运物流 Hero 落地页——高频关键帧航拍货运列车纯滚轮时间轴抓取、中轴对称镜像排版、双阶相机攀升映射与云层过渡客户口碑引言墙 |
 | [Gold Standard](../collection/gold-standard/) | Full Pages | Portfolio, Agency & Culture | HTML5, CSS3, Vanilla JS | [index.html](../collection/gold-standard/index.html) | SOSCALE 黄金标准全视口英雄落地页——SVG 文字遮罩镂空视频背景、1280 刚性 --u 度量系统、JS 焦点锚定封面自适应算法、Web Animations API 阶梯起落入场动效 |
 | [Harborlux](../collection/harborlux/) | Full Pages | Brand, Commerce & Lifestyle | HTML5, Vanilla CSS, Vanilla JavaScript | [index.html](../collection/harborlux/index.html) | HARBORLUX 奢华顶层豪宅 7.4 秒电影级转场 Hero 落地页——黑漆双门中心开启、俯瞰泳池航拍运镜回拉、多层纵深视差错落沉浮、无缝循环阴雨粒子与逐字浮现巨幕标题 |

@@ -8,14 +8,14 @@
 
 ## About
 
-Currently curating **84** entries (**57** Full Pages · **25** Page Sections · **2** UI Components), including **19** runnable `index.html` demos.
+Currently curating **88** entries (**61** Full Pages · **25** Page Sections · **2** UI Components), including **23** runnable `index.html` demos.
 
 - **Prompt** — Structured instructions for AI coding tools (Claude, GPT, Gemini, Cursor) to generate complete web UIs
 - **Source Code** — Ready-to-run web implementations you can preview directly or build upon
 
 ## Categories
 
-- **Full Pages**: [Landing Pages](#landing-pages) (8) · [AI, SaaS & Tech](#ai-saas-tech) (9) · [Creative, 3D & Motion](#creative-3d-motion) (8) · [Portfolio, Agency & Culture](#portfolio-agency-culture) (13) · [Brand, Commerce & Lifestyle](#brand-commerce-lifestyle) (8) · [Fintech, Mobility & Industry](#fintech-mobility-industry) (5) · [Auth, Onboarding & 404](#auth-onboarding-404) (6)
+- **Full Pages**: [Landing Pages](#landing-pages) (8) · [AI, SaaS & Tech](#ai-saas-tech) (10) · [Creative, 3D & Motion](#creative-3d-motion) (9) · [Portfolio, Agency & Culture](#portfolio-agency-culture) (14) · [Brand, Commerce & Lifestyle](#brand-commerce-lifestyle) (9) · [Fintech, Mobility & Industry](#fintech-mobility-industry) (5) · [Auth, Onboarding & 404](#auth-onboarding-404) (6)
 - **Page Sections**: [Hero Sections](#hero-sections) (21) · [Footer Sections](#footer-sections) (3) · [Contact Sections](#contact-sections) (1)
 - **UI Components**: [UI Components & Effects](#ui-components-effects) (2)
 
@@ -55,6 +55,7 @@ AI systems, SaaS cloud platforms, data intelligence, cybersecurity, and modern t
 | [Intelligent Performance](collection/intelligent-performance/) | Prompt | - | Single-file zero-dependency SaaS marketing stage, responsive dual CloudFront video backgrounds, LED dot matrix font generator, and three 429x554 glass metric cards | - |
 | [Quantum Core (Apogee)](collection/quantum-core/) | Prompt | - | Deep space nebula video background + glassmorphic revenue growth card + pure CSS bar grow animation, Apogee data intelligence hero landing page | - |
 | [Signal ID](collection/signal-id/) | Prompt | - | A full-viewport dark hero landing page for a technology brand, featuring a right-aligned signup form and a cinematic background video. | - |
+| [Smart Home](collection/smart-home/) | Prompt | [HTML](collection/smart-home/index.html) | HAVEN spatial visionOS-style smart-home dashboard floating over a full-bleed Scandinavian living room video with live room dimming, 3D mouse parallax, spring tab bar, draggable mint thermostat dial, and music player | - |
 
 #### Creative, 3D & Motion
 
@@ -63,6 +64,7 @@ Immersive 3D experiences, scroll-driven editorial storytelling, space visuals, a
 | Name | Format | Demo | Description | Preview |
 |------|------|------|-------------|---------|
 | [Autumn Fox](collection/autumn-fox/) | Prompt | [HTML](collection/autumn-fox/index.html) | FENNEC AI automation full-screen 3D hero landing page featuring interactive Three.js autumn fox model, floating bob parallax, warm video background, and morphing pill drawer menu | - |
+| [CD Box Set](collection/box-set/) | Prompt | [HTML](collection/box-set/index.html) | Fable — Five Rooms 5-CD box set scroll-choreographed landing page with Three.js photoreal discs and clear jewel case, neon-reactive scattered monospace particle field, and slot-loading giant F | - |
 | [ConSentinel](collection/consentinel/) | Prompt | - | Single-file zero-dependency digital security hero featuring --u reference unit scaling, WAAPI entrance choreography, and aspect-ratio driven responsive geometry | - |
 | [Nebula Hero](collection/nebula-hero/) | Prompt | [HTML](collection/nebula-hero/index.html) | Orbit space product full-viewport hero landing page featuring a rigid 1563×1006 --u scaling system, ringed planet vector SVG, 9s looping nebula video, dual-line text mask reveal, and a 1.7s choreographed entrance timeline | - |
 | [Runway Lookbook](collection/runway-lookbook/) | Prompt | [HTML](collection/runway-lookbook/index.html) | Maison Vell fashion runway lookbook full-viewport page featuring single-variable p driving, 7-stop depth table interpolation, dual SVG sprite sheet cropping, and fluid drag-snap synchronization | - |
@@ -81,6 +83,7 @@ Personal portfolios, creative agencies, cultural museum exhibitions, art galleri
 | [Atrium MTL](collection/atrium-mtl/) | Prompt | [HTML](collection/atrium-mtl/index.html) | ATRIUM MTL Montreal brutalist architecture and photography archive full-viewport hero featuring floating white header card, oversized typography text-mask reveal, 6-column staggered seamless infinite mosaic marquee, and choreographed WAAPI handoff | - |
 | [AXON](collection/axon/) | Prompt | [HTML](collection/axon/index.html) | AXON motion research hub full-screen dark landing page featuring a 262k GPGPU particle cloud sculpted by SDF, cursor fluid simulation turbulence, and monospace editorial UI | - |
 | [Digital Director](collection/digital-director/) | Prompt | - | Pixel-perfect full-viewport portfolio landing page for Digital Director Adam Roberts with basis33 bitmap font, background video, and award chips | - |
+| [Experiments Gallery](collection/experiments-gallery/) | Prompt | [HTML](collection/experiments-gallery/index.html) | VEKTOR LAB WebGL curved-gallery experiments hub featuring a 10-card smile-warped strip, 5x7 block-reveal shaders, scrambling monospace title, glass-rim refraction/dispersion post-process, and RGB drifting border lights | - |
 | [Gold Standard](collection/gold-standard/) | Prompt | [HTML](collection/gold-standard/index.html) | SOSCALE gold standard full-viewport hero landing page featuring SVG evenodd text cutout video mask, rigid 1280 --u scaling system, focal-point video positioning algorithm, and Web Animations API choreographed entrance | - |
 | [Nature Portfolio](collection/nature-portfolio/) | Prompt | [HTML](collection/nature-portfolio/index.html) | Wildlife photography archive with Fibonacci photo sphere, 16vh scroll dolly, FLIP lightbox, flat grid, fullscreen menu, and custom cursor | - |
 | [Neo Museum (NHM)](collection/neo-museum/) | Prompt | - | Immersive Natural History Museum (NHM) multi-section website featuring SVG polygon letter entrance, SVG filter sand-dissolve chapter transitions, and dark/light section flow. | - |
@@ -98,6 +101,7 @@ E-commerce, food & drink, luxury real estate, travel planning, creator platforms
 | Name | Format | Demo | Description | Preview |
 |------|------|------|-------------|---------|
 | [AI Trip Planner (Wandor)](collection/ai-trip-planner/) | Prompt | - | Full-viewport AI travel hero page for Wandor with video background, frosted glass prompt card, and Special Elite branding | - |
+| [Camera Shop](collection/camera-shop/) | Prompt | [HTML](collection/camera-shop/index.html) | APERTURE ROW Berlin vintage camera shop landing page featuring a top-down rotating lens-ring hero with spring-loaded accessories, 3D-tilting product drawer with flash-and-fly cart flow, 9-blade SVG aperture iris, 3-column catalog, and session booking | - |
 | [Harborlux](collection/harborlux/) | Prompt | [HTML](collection/harborlux/index.html) | HARBORLUX luxury penthouse 7.4-second cinematic intro hero — black lacquer doors opening, aerial-to-skyline tilt video transition, multi-layer parallax depth, seamless rain loop crossfading, and letter-by-letter rising headline. | - |
 | [Moo-Moo Oat Milk](collection/moo-moo-oat-milk/) | Prompt | [HTML](collection/moo-moo-oat-milk/index.html) | MOO-MOO oat milk 2-section brand landing page featuring a rainbow typed intro, real-time Three.js 3D gable-top carton, giant invisible-wheel flavour carousel, and a pinned cream-dome scroll ring with cap pop, rising straw, and bubbles | - |
 | [Protein Bars](collection/protein-bars/) | Prompt | [HTML](collection/protein-bars/index.html) | Stride plant protein bar 4-section landing page with a real-time 3D bar wrapper carousel, one travelling bar that flips through the inside section, storms through its own ingredients, and lands exactly on its shop card, plus a 3-pack builder | - |

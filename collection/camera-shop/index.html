@@ -1,0 +1,3033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APERTURE ROW — Vintage Cameras · Berlin</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.higgs.ai" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --ink: #eef0f3;
+      --mute: #8d929b;
+      --line: rgba(255, 255, 255, 0.1);
+      --blue: #3d7bff;
+      --blue2: #7aa4ff;
+      --card: #121317;
+      --out: cubic-bezier(0.16, 1, 0.3, 1);
+      --io: cubic-bezier(0.77, 0, 0.18, 1);
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --pad: max(20px, 3.6vw);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      scrollbar-width: none;
+      overflow-x: clip;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .display {
+      font-family: 'Barlow Condensed', sans-serif;
+      text-transform: uppercase;
+    }
+
+    .label {
+      font-family: 'Barlow Semi Condensed', sans-serif;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 11.5px;
+    }
+
+    /* Static Grain */
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ─── Header ────────────────────────────────────────────────────────────── */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 84px;
+      padding: 0 var(--pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 60;
+      transition: height 0.35s var(--out), background-color 0.35s var(--out), border-color 0.35s var(--out);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.scrolled {
+      height: 70px;
+      background: rgba(11, 12, 14, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-circle svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 23px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      margin-top: 3px;
+      font-family: 'Barlow Semi Condensed', sans-serif;
+      font-size: 10.5px;
+      letter-spacing: 0.24em;
+      color: var(--mute);
+      text-transform: uppercase;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .header-nav a {
+      position: relative;
+      padding: 4px 0;
+      color: var(--ink);
+    }
+
+    .header-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--blue);
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 0.35s var(--out);
+    }
+
+    .header-nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .cart-pill {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(18, 19, 23, 0.7);
+      transition: border-color 0.25s, transform 0.4s var(--spring);
+    }
+
+    .cart-pill:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .cart-pill.bump {
+      transform: scale(1.12);
+    }
+
+    .cart-badge {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .book-pill {
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color 0.25s, transform 0.25s var(--out);
+    }
+
+    .book-pill:hover {
+      background: #2c68eb;
+      transform: translateY(-1px);
+    }
+
+    /* Cart dropdown */
+    .cart-dropdown {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: min(360px, 90vw);
+      background: #121317;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.25s var(--out), transform 0.3s var(--out);
+      z-index: 80;
+    }
+
+    .cart-dropdown.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .cart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-item img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      background: #0b0c0e;
+      border-radius: 8px;
+      padding: 4px;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 18px;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    .cart-item-sub {
+      font-size: 12px;
+      color: var(--mute);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cart-item-price {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 18px;
+      margin-right: 4px;
+    }
+
+    .cart-remove {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      color: var(--mute);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+    }
+
+    .cart-remove:hover {
+      color: var(--ink);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .cart-footer {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cart-checkout {
+      height: 36px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+    }
+
+    /* ─── Section 5: Hero Lens Ring ─────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      height: calc(100vh + 5 * 80vh);
+    }
+
+    .hero-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--bg);
+      touch-action: pan-y;
+    }
+
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    #discCanvas { z-index: 1; }
+    #ringCanvas { z-index: 2; }
+
+    .index-mark {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .index-tri {
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 10px solid var(--blue);
+    }
+
+    .index-ap {
+      margin-top: 6px;
+      font-family: 'Barlow Semi Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: var(--blue2);
+    }
+
+    .ring-items {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .cam-slot {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform-origin: center center;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .cam-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.45s var(--out);
+    }
+
+    .cam-slot.is-active:hover .cam-img-wrap {
+      transform: scale(1.035);
+    }
+
+    .cam-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 24px 26px rgba(0, 0, 0, 0.75));
+      will-change: transform;
+    }
+
+    .acc-img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      pointer-events: none;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.65));
+      will-change: transform, opacity;
+    }
+
+    /* Viewfinder reticle on active camera hover */
+    .reticle {
+      position: absolute;
+      inset: -14px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .cam-slot.is-active:hover .reticle {
+      opacity: 1;
+    }
+
+    .ret-corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: var(--blue2);
+      border-style: solid;
+      border-width: 0;
+      transition: transform 0.45s var(--spring);
+    }
+
+    .ret-tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; transform: translate(-10px, -10px); }
+    .ret-tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; transform: translate(10px, -10px); }
+    .ret-bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; transform: translate(-10px, 10px); }
+    .ret-br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; transform: translate(10px, 10px); }
+
+    .cam-slot.is-active:hover .ret-corner {
+      transform: translate(0, 0);
+    }
+
+    .ret-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 34px;
+      height: 34px;
+      margin: -17px 0 0 -17px;
+      border: 1px solid rgba(122, 164, 255, 0.7);
+      border-radius: 50%;
+    }
+
+    .ret-center::before,
+    .ret-center::after {
+      content: "";
+      position: absolute;
+      background: rgba(122, 164, 255, 0.8);
+    }
+
+    .ret-center::before { left: 50%; top: 6px; bottom: 6px; width: 1px; margin-left: -0.5px; }
+    .ret-center::after { top: 50%; left: 6px; right: 6px; height: 1px; margin-top: -0.5px; }
+
+    /* Cursor-following VIEW DETAILS pill */
+    .cursor-pill {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 45;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -140%) scale(0.9);
+      transition: opacity 0.2s, transform 0.25s var(--out);
+    }
+
+    .cursor-pill.show {
+      opacity: 1;
+      transform: translate(-50%, -140%) scale(1);
+    }
+
+    .rec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fff;
+      animation: recBlink 1s ease-in-out infinite;
+    }
+
+    @keyframes recBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .left-shade {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(11, 12, 14, 0.92) 0%, rgba(11, 12, 14, 0.7) 24%, rgba(11, 12, 14, 0) 46%);
+    }
+
+    /* Copy column */
+    .hero-copy {
+      position: absolute;
+      left: max(20px, 5vw);
+      top: 24vh;
+      width: min(36vw, 520px);
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .hero-copy button {
+      pointer-events: auto;
+    }
+
+    .copy-idx {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--blue2);
+      margin-bottom: 14px;
+    }
+
+    .idx-line {
+      width: 72px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .idx-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--blue);
+      transform-origin: left;
+      transition: transform 0.55s var(--out);
+    }
+
+    .title-mask {
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: clamp(56px, 7.4vw, 124px);
+      line-height: 0.88;
+      text-transform: uppercase;
+      transition: transform 0.6s var(--io);
+    }
+
+    .hero-swap-item {
+      transition: opacity 0.3s var(--out), filter 0.3s var(--out), transform 0.35s var(--out);
+    }
+
+    .hero-copy.swapping .hero-swap-item {
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(10px);
+    }
+
+    .hero-sub {
+      color: var(--mute);
+      margin-bottom: 14px;
+    }
+
+    .hero-desc {
+      max-width: 40ch;
+      color: #c3c7cf;
+      margin: 0 0 18px;
+      font-size: 15px;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .chip {
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .hero-buy {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .hero-price {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 38px;
+      line-height: 1;
+    }
+
+    .btn-primary {
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.25s, transform 0.3s var(--out);
+    }
+
+    .btn-primary:hover {
+      background: #2b67ea;
+      transform: translateY(-2px);
+    }
+
+    /* Dot pager */
+    .dot-pager {
+      position: absolute;
+      right: max(18px, 2.4vw);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dot-pager button {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      transition: height 0.4s var(--out), background-color 0.3s;
+    }
+
+    .dot-pager button.active {
+      height: 28px;
+      background: var(--blue);
+    }
+
+    .ring-hint {
+      position: absolute;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%);
+      z-index: 6;
+      color: var(--mute);
+      pointer-events: none;
+      transition: opacity 0.5s var(--out);
+    }
+
+    .ring-hint.hidden {
+      opacity: 0;
+    }
+
+    /* ─── Sections ──────────────────────────────────────────────────────────── */
+    .section {
+      padding: clamp(72px, 10vw, 130px) var(--pad);
+      border-top: 1px solid var(--line);
+      position: relative;
+      z-index: 5;
+      background: var(--bg);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s var(--out), transform 0.8s var(--out);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Bench */
+    .bench-grid {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: clamp(32px, 5vw, 80px);
+    }
+
+    .section-h2 {
+      margin: 14px 0 22px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: clamp(52px, 6.6vw, 112px);
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+
+    .bench-p {
+      max-width: 46ch;
+      color: var(--mute);
+      margin: 0 0 40px;
+    }
+
+    .bench-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .stat-val {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: clamp(36px, 4vw, 58px);
+      line-height: 1;
+    }
+
+    .stat-lbl {
+      margin-top: 6px;
+      color: var(--mute);
+    }
+
+    .iris-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .iris-glow {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(61, 123, 255, 0.34), rgba(61, 123, 255, 0) 70%);
+      pointer-events: none;
+      transform: scale(0.7);
+      transition: transform 0.25s var(--out);
+    }
+
+    .iris-svg {
+      width: min(440px, 84vw);
+      height: auto;
+      display: block;
+      position: relative;
+      z-index: 2;
+      cursor: pointer;
+    }
+
+    .iris-readout {
+      margin-top: 18px;
+      color: var(--blue2);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Catalog */
+    .catalog-cols {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(24px, 3vw, 44px);
+    }
+
+    .col-head {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      color: var(--mute);
+      margin-bottom: 10px;
+    }
+
+    .cat-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      transition: background-color 0.25s, transform 0.35s var(--out);
+    }
+
+    .cat-row:hover {
+      background: rgba(61, 123, 255, 0.08);
+      transform: translateX(8px);
+    }
+
+    .cat-thumb {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: #14161b;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: visible;
+    }
+
+    .cat-thumb img {
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
+      transition: transform 0.45s var(--spring);
+      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.6));
+    }
+
+    .cat-row:hover .cat-thumb img {
+      transform: scale(1.18) rotate(-8deg);
+    }
+
+    .cat-thumb-empty {
+      color: var(--mute);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px;
+    }
+
+    .cat-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cat-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 26px;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .cat-sub {
+      margin-top: 4px;
+      color: var(--mute);
+    }
+
+    .cat-right {
+      text-align: right;
+    }
+
+    .cat-price {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .cat-tag {
+      margin-top: 4px;
+      color: var(--blue2);
+    }
+
+    .cat-tag.amber {
+      color: #f0b052;
+    }
+
+    /* Visit */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(32px, 5vw, 80px);
+      align-items: start;
+    }
+
+    .visit-details {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      color: var(--mute);
+    }
+
+    .visit-details strong {
+      color: var(--ink);
+      font-weight: 500;
+      display: block;
+    }
+
+    .form-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: clamp(22px, 3vw, 36px);
+      overflow: hidden;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field input,
+    .field select {
+      height: 44px;
+      background: #0b0c0e;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0 12px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--blue);
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 46px;
+      margin-top: 10px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .submit-btn.loading .spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .booked-overlay {
+      position: absolute;
+      inset: 0;
+      background: #101218;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--out);
+    }
+
+    .booked-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .booked-check path {
+      stroke-dasharray: 60;
+      stroke-dashoffset: 60;
+      transition: stroke-dashoffset 0.7s var(--out) 0.15s;
+    }
+
+    .booked-overlay.show .booked-check path {
+      stroke-dashoffset: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 40px var(--pad) 28px;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      position: relative;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .footer-wordmark {
+      margin: 0;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 17.2vw;
+      line-height: 0.85;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 0%, #656a74 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .footer-meta {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--mute);
+    }
+
+    /* ─── Section 6: Detail Drawer ──────────────────────────────────────────── */
+    .scrim {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 7, 9, 0.62);
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s var(--out);
+    }
+
+    .scrim.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(560px, 46vw);
+      background: #101114;
+      border-left: 1px solid var(--line);
+      z-index: 75;
+      transform: translateX(102%);
+      transition: transform 0.75s var(--io);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 20px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .drawer-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      transition: transform 0.35s var(--out), border-color 0.25s;
+    }
+
+    .drawer-close:hover {
+      transform: rotate(90deg);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .drawer-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 26px 28px;
+      scrollbar-width: none;
+    }
+
+    .drawer-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .drawer-stagger {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s var(--out), transform 0.5s var(--out);
+    }
+
+    .drawer.open .drawer-stagger {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .plate-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 6px 0 22px;
+      perspective: 800px;
+    }
+
+    .plate {
+      width: 290px;
+      height: 290px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, rgba(61, 123, 255, 0.2) 0%, rgba(61, 123, 255, 0) 64%),
+        repeating-radial-gradient(circle, #181920 0px, #181920 4px, #131419 5px, #131419 7px);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .plate img {
+      width: 225px;
+      height: 225px;
+      object-fit: contain;
+      transition: transform 0.18s ease-out;
+      filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.75));
+    }
+
+    .drawer-title {
+      margin: 0 0 10px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 56px;
+      line-height: 0.92;
+      text-transform: uppercase;
+    }
+
+    .drawer-desc {
+      margin: 0 0 24px;
+      color: #c3c7cf;
+    }
+
+    .drawer-sec-lbl {
+      margin: 22px 0 10px;
+      color: var(--mute);
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--line);
+    }
+
+    .spec-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .spec-item span {
+      display: block;
+    }
+
+    .spec-k { color: var(--mute); font-size: 11px; }
+    .spec-v { margin-top: 2px; font-size: 14px; }
+
+    .cond-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cond-chip {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+    }
+
+    .kit-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .kit-card {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #14161b;
+      text-align: left;
+      transition: border-color 0.25s, background-color 0.25s;
+    }
+
+    .kit-card.selected {
+      border-color: var(--blue);
+      background: rgba(61, 123, 255, 0.14);
+    }
+
+    .kit-card-title {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .kit-card-sub {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--mute);
+    }
+
+    .warranty-row {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ios-switch {
+      width: 46px;
+      height: 26px;
+      border-radius: 999px;
+      background: #272a33;
+      position: relative;
+      flex-shrink: 0;
+      transition: background-color 0.25s;
+    }
+
+    .ios-switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.25s var(--spring);
+    }
+
+    .ios-switch.on {
+      background: var(--blue);
+    }
+
+    .ios-switch.on::after {
+      transform: translateX(20px);
+    }
+
+    .shots-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .shot-thumb {
+      background: #050506;
+      padding: 6px 6px 18px;
+      border: 1px solid var(--line);
+      transition: transform 0.35s var(--out);
+    }
+
+    .shot-thumb:hover {
+      transform: rotate(-2deg) scale(1.04);
+    }
+
+    .shot-thumb img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+    }
+
+    .drawer-footer {
+      padding: 16px 26px;
+      border-top: 1px solid var(--line);
+      background: #101114;
+    }
+
+    .add-cart-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      transition: background-color 0.3s;
+    }
+
+    .add-cart-btn.added {
+      background: #22c55e;
+    }
+
+    /* Flash, Flying Image, Lightbox, Toast */
+    .flash-layer {
+      position: fixed;
+      inset: 0;
+      background: #fff;
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 24px);
+      background: #ffffff;
+      color: #0b0c0e;
+      padding: 8px 16px 8px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      z-index: 88;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--out), transform 0.4s var(--spring);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .toast img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      background: #0b0c0e;
+      border-radius: 50%;
+      padding: 3px;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 7, 9, 0.9);
+      z-index: 85;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--out);
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-frame {
+      background: #050506;
+      padding: 14px 14px 44px;
+      border: 1px solid var(--line);
+      max-width: min(460px, 90vw);
+    }
+
+    .lightbox-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lightbox-cap {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .film-amber {
+      color: #f0b052;
+    }
+
+    /* Mobile < 860px */
+    @media (max-width: 859px) {
+      .header-nav {
+        display: none;
+      }
+
+      .hero-copy {
+        top: 16vh;
+        width: calc(100% - 40px);
+      }
+
+      .left-shade {
+        background: linear-gradient(180deg, rgba(11, 12, 14, 0.88) 0%, rgba(11, 12, 14, 0.45) 45%, rgba(11, 12, 14, 0) 75%);
+      }
+
+      .bench-grid,
+      .catalog-cols,
+      .visit-grid,
+      .kit-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .drawer {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="flash-layer" id="flashLayer" aria-hidden="true"></div>
+
+  <!-- Section 4: Header -->
+  <header class="site-header" id="siteHeader">
+    <a href="#hero" class="brand" data-nav>
+      <div class="brand-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round">
+          <g id="brandBlades" style="transform-origin: 12px 12px;">
+            <line x1="12" y1="3" x2="17" y2="11"/>
+            <line x1="19.8" y1="7.5" x2="15" y2="15.8"/>
+            <line x1="19.8" y1="16.5" x2="10" y2="16.5"/>
+            <line x1="12" y1="21" x2="7" y2="13"/>
+            <line x1="4.2" y1="16.5" x2="9" y2="8.2"/>
+            <line x1="4.2" y1="7.5" x2="14" y2="7.5"/>
+          </g>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">APERTURE ROW</span>
+        <span class="brand-sub">VINTAGE CAMERAS · BERLIN</span>
+      </div>
+    </a>
+
+    <nav class="header-nav label" aria-label="Primary">
+      <a href="#bench" data-nav>THE BENCH</a>
+      <a href="#catalog" data-nav>CATALOG</a>
+      <a href="#visit" data-nav>VISIT</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="cart-pill label" id="cartPill">
+        <span>CART</span>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <a href="#visit" class="book-pill label" data-nav>BOOK A SESSION</a>
+
+      <div class="cart-dropdown" id="cartDropdown" aria-hidden="true">
+        <div class="cart-list" id="cartList"></div>
+        <div class="cart-footer">
+          <div>
+            <div class="label" style="color:var(--mute)">TOTAL</div>
+            <div class="display" style="font-size:28px;line-height:1" id="cartTotal">0 €</div>
+          </div>
+          <button type="button" class="cart-checkout label" id="checkoutBtn">Checkout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 5: Hero Lens Ring -->
+  <section id="hero">
+    <div class="hero-stage" id="heroStage">
+      <canvas class="hero-canvas" id="discCanvas"></canvas>
+      <canvas class="hero-canvas" id="ringCanvas"></canvas>
+
+      <div class="index-mark" id="indexMark">
+        <div class="index-tri"></div>
+        <div class="index-ap" id="indexAp">f/2</div>
+      </div>
+
+      <div class="ring-items" id="ringItems"></div>
+      <div class="left-shade"></div>
+
+      <div class="hero-copy" id="heroCopy">
+        <div class="copy-idx label">
+          <span id="copyIdxText">01 —— 06</span>
+          <span class="idx-line"><span class="idx-fill" id="idxFill"></span></span>
+        </div>
+        <div class="title-mask">
+          <h1 class="hero-title" id="heroTitle">RANGER 35</h1>
+        </div>
+        <div class="hero-sub label hero-swap-item" id="heroSub">RANGEFINDER · 1966</div>
+        <p class="hero-desc hero-swap-item" id="heroDesc"></p>
+        <div class="hero-chips hero-swap-item" id="heroChips"></div>
+        <div class="hero-buy hero-swap-item">
+          <span class="hero-price" id="heroPrice">890 €</span>
+          <button type="button" class="btn-primary label" id="heroBuyBtn">VIEW &amp; BUY →</button>
+        </div>
+      </div>
+
+      <div class="dot-pager" id="dotPager" aria-label="Select camera"></div>
+      <div class="ring-hint label" id="ringHint">⟷ SCROLL OR DRAG TO TURN THE RING</div>
+    </div>
+  </section>
+
+  <div class="cursor-pill label" id="cursorPill">
+    <span class="rec-dot"></span>
+    <span>VIEW DETAILS</span>
+  </div>
+
+  <!-- Section 7: The Bench -->
+  <section class="section" id="bench">
+    <div class="bench-grid reveal">
+      <div>
+        <div class="label" style="color:var(--blue2)">THE BENCH</div>
+        <h2 class="section-h2">OPENED.<br>CLEANED.<br>CALIBRATED.</h2>
+        <p class="bench-p">No camera leaves our bench untouched. Every shutter is timed across all speeds, rangefinder mirrors aligned, light seals replaced by hand, and glass inspected under collimated light.</p>
+
+        <div class="bench-stats" id="benchStats">
+          <div>
+            <div class="stat-val" data-count="1240">0</div>
+            <div class="stat-lbl label">cameras serviced</div>
+          </div>
+          <div>
+            <div class="stat-val" data-count="48">0</div>
+            <div class="stat-lbl label">point check</div>
+          </div>
+          <div>
+            <div class="stat-val" data-count="12">0</div>
+            <div class="stat-lbl label">month warranty</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="iris-wrap">
+        <div class="iris-glow" id="irisGlow"></div>
+        <svg class="iris-svg" id="irisSvg" viewBox="-220 -220 440 440">
+          <defs>
+            <radialGradient id="irisCentreGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#9fbcff"/>
+              <stop offset="48%" stop-color="#3d7bff"/>
+              <stop offset="100%" stop-color="#0a1430"/>
+            </radialGradient>
+            <linearGradient id="bladeGradA" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#20232b"/>
+              <stop offset="100%" stop-color="#111318"/>
+            </linearGradient>
+            <linearGradient id="bladeGradB" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#282c36"/>
+              <stop offset="100%" stop-color="#15171d"/>
+            </linearGradient>
+            <clipPath id="irisClip">
+              <circle cx="0" cy="0" r="164"/>
+            </clipPath>
+          </defs>
+
+          <!-- Outer knurled bezel -->
+          <circle cx="0" cy="0" r="204" fill="#121318" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+          <g id="irisTicks"></g>
+          <circle cx="0" cy="0" r="168" fill="#090a0d" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+          <circle cx="0" cy="0" r="164" fill="url(#irisCentreGrad)"/>
+          <g id="irisBlades" clip-path="url(#irisClip)"></g>
+        </svg>
+        <div class="iris-readout label" id="irisReadout">f/2.8 · HOVER TO OPEN</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog -->
+  <section class="section" id="catalog">
+    <div class="reveal">
+      <div class="label" style="color:var(--blue2)">SHELF INVENTORY</div>
+      <h2 class="section-h2">EVERYTHING<br>ON THE SHELF</h2>
+
+      <div class="catalog-cols">
+        <div>
+          <div class="col-head label">RANGEFINDER &amp; COMPACT</div>
+          <div id="catCol0"></div>
+        </div>
+        <div>
+          <div class="col-head label">SLR &amp; CINE</div>
+          <div id="catCol1"></div>
+        </div>
+        <div>
+          <div class="col-head label">MEDIUM FORMAT</div>
+          <div id="catCol2"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section class="section" id="visit">
+    <div class="visit-grid reveal">
+      <div>
+        <div class="label" style="color:var(--blue2)">BERLIN SHOWROOM</div>
+        <h2 class="section-h2">BRING YOUR<br>CAMERA IN.</h2>
+        <div class="visit-details">
+          <div><strong>Hours</strong>Tuesday – Saturday / 11:00 – 19:00 · Sundays by appointment</div>
+          <div><strong>Address</strong>Lichtstraße 12 · 10119 Berlin</div>
+          <div><strong>Free Check</strong>Drop by with any mechanical film camera for an instant shutter and light-seal check at our bench.</div>
+        </div>
+      </div>
+
+      <form class="form-card" id="visitForm">
+        <div class="form-grid">
+          <div class="field">
+            <label class="label" for="visitDate">Date</label>
+            <input type="date" id="visitDate" required>
+          </div>
+          <div class="field">
+            <label class="label" for="visitTime">Time</label>
+            <select id="visitTime" required>
+              <option value="11:30">11:30</option>
+              <option value="13:00">13:00</option>
+              <option value="15:00" selected>15:00</option>
+              <option value="17:00">17:00</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label class="label" for="visitSession">Session</label>
+            <select id="visitSession" required>
+              <option value="Condition check · free">Condition check · free</option>
+              <option value="Repair estimate">Repair estimate</option>
+              <option value="Film 101 workshop · 35 €">Film 101 workshop · 35 €</option>
+              <option value="Private viewing">Private viewing</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label class="label" for="visitName">Your name</label>
+            <input type="text" id="visitName" placeholder="Clara Weber" required>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn label" id="visitSubmit">
+          <span class="spinner"></span>
+          <span>CONFIRM SESSION</span>
+        </button>
+
+        <div class="booked-overlay" id="bookedOverlay" aria-hidden="true">
+          <svg class="booked-check" width="52" height="52" viewBox="0 0 52 52" fill="none">
+            <circle cx="26" cy="26" r="24" stroke="#3d7bff" stroke-width="2"/>
+            <path d="M16 27l7 7 14-16" stroke="#eef0f3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="display" style="font-size:44px;line-height:1;margin-top:14px">YOU'RE BOOKED</div>
+          <div id="bookedDetails" style="color:var(--mute);margin-top:8px;font-size:14px"></div>
+          <div class="label" id="bookedCode" style="color:var(--blue2);margin-top:12px"></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <h2 class="footer-wordmark">APERTURE ROW</h2>
+    <div class="footer-meta label">
+      <span>© 2026 APERTURE ROW BERLIN</span>
+      <div style="display:flex;gap:20px">
+        <a href="#bench" data-nav>THE BENCH</a>
+        <a href="#catalog" data-nav>CATALOG</a>
+        <a href="#visit" data-nav>VISIT</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Detail Drawer -->
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="label" id="drawerHeadLbl" style="color:var(--blue2)">01 / 06 · RANGEFINDER</span>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Close drawer">✕</button>
+    </div>
+    <div class="drawer-scroll">
+      <div class="plate-wrap drawer-stagger" style="transition-delay:60ms">
+        <div class="plate" id="drawerPlate">
+          <img id="drawerImg" alt="">
+        </div>
+      </div>
+
+      <h2 class="drawer-title drawer-stagger" id="drawerTitle" style="transition-delay:120ms">RANGER 35</h2>
+      <p class="drawer-desc drawer-stagger" id="drawerDesc" style="transition-delay:180ms"></p>
+
+      <div class="drawer-sec-lbl label drawer-stagger" style="transition-delay:240ms">SPECS</div>
+      <div class="specs-grid drawer-stagger" id="drawerSpecs" style="transition-delay:240ms"></div>
+
+      <div class="drawer-sec-lbl label drawer-stagger" style="transition-delay:300ms">CONDITION</div>
+      <div class="cond-chips drawer-stagger" id="drawerCond" style="transition-delay:300ms"></div>
+
+      <div class="drawer-sec-lbl label drawer-stagger" style="transition-delay:360ms">KIT</div>
+      <div class="kit-cards drawer-stagger" id="drawerKits" style="transition-delay:360ms"></div>
+
+      <div class="warranty-row drawer-stagger" style="transition-delay:420ms">
+        <div>
+          <div style="font-weight:600;font-size:14px">Extended warranty · 24 months</div>
+          <div style="font-size:12px;color:var(--mute)">Free re-calibration in year two · +39 €</div>
+        </div>
+        <button type="button" class="ios-switch" id="warrantySwitch" aria-pressed="false" aria-label="Extended warranty"></button>
+      </div>
+
+      <div class="drawer-sec-lbl label drawer-stagger" style="transition-delay:480ms">SHOT ON THIS CAMERA</div>
+      <div class="shots-row drawer-stagger" id="drawerShots" style="transition-delay:480ms"></div>
+    </div>
+    <div class="drawer-footer">
+      <button type="button" class="add-cart-btn label" id="addCartBtn">ADD TO CART · 890 €</button>
+    </div>
+  </aside>
+
+  <!-- Toast & Lightbox -->
+  <div class="toast label" id="toast"></div>
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-frame">
+      <img id="lightboxImg" alt="">
+      <div class="lightbox-cap label">
+        <span id="lightboxName">SHOT ON RANGER 35</span>
+        <span class="film-amber">▸ 14A</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ─── Section 2: Assets ────────────────────────────────────────────────
+      const BASE = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_';
+      const ASSETS = {
+        cam1: '20261123_063459_193f84da-199e-41b5-8799-928ad67fd4e7',
+        cam2: '20261123_063501_0cebf6fd-58cd-4cff-83c8-ecaa026bc315',
+        cam3: '20261123_063500_3aaf0fbc-be7e-4aaa-b9e3-c05576fca584',
+        cam4: '20261123_063501_5bb9fba1-e90d-42a3-86de-f3781bf93890',
+        cam5: '20261123_063500_febed648-3445-48b8-8a77-95ed640de074',
+        cam6: '20261123_063459_46765ae9-cef1-4d57-be66-cf4874b98c88',
+        a1: '20261123_063500_52268785-384c-458a-bba8-48e8e31dc1b7',
+        a2: '20261123_063500_5da68034-0d53-430b-b2e7-125f951b8edd',
+        a3: '20261123_063529_7e251229-2a86-4bf0-b1ce-a0c322b72a10',
+        a4: '20261123_063528_42a9482e-5de3-463d-96c9-2a55aaa21c03',
+        a5: '20261123_063528_3b261fd2-e255-4dad-8620-4a697efdf68d',
+        a6: '20261123_063528_6371899e-449a-4370-a795-94acddce62ef',
+        a7: '20261123_063529_160252d7-09c5-4e0f-99f4-8b7f443705d7',
+        a8: '20261123_063528_8f1f255c-addc-4ec1-8c5e-4b04a91439ed',
+        p1: '20261123_063528_7094557c-58c4-4ba4-9166-0336dd238901',
+        p2: '20261123_063529_aa416f7c-8fd5-4a58-bd98-25614addbb3f',
+        p3: '20261123_063555_769d745e-3f9e-4c8d-a6d9-95f7f2da27f5',
+        p4: '20261123_063554_53d93f22-8b9c-4147-8f61-a53f9d8785ce'
+      };
+
+      const imgUrl = (key, w) =>
+        `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(`${BASE}${ASSETS[key]}.png`)}&w=${w}&q=85`;
+
+      // ─── Section 3: Camera Data ───────────────────────────────────────────
+      const CAMERAS = [
+        {
+          key: 'cam1', name: 'Ranger 35', type: 'Rangefinder', year: 1966, ap: 'f/2', price: 890, col: 0, scale: 1,
+          desc: 'A pocketable 35mm rangefinder with a bright-frame finder and a whisper-quiet leaf shutter. The camera street photographers keep for life.',
+          chips: ['Rangefinder', '35mm', 'Leaf shutter'],
+          specs: [
+            ['Format', '35mm film'],
+            ['Lens', '50mm f/2, fixed'],
+            ['Shutter', 'Leaf · 1s – 1/500'],
+            ['Metering', 'Selenium, coupled'],
+            ['Weight', '520 g'],
+            ['Made', '1966']
+          ],
+          cond: ['Grade A · excellent', 'Seals replaced', 'Shutter timed'],
+          shots: ['p1', 'p4', 'p2'],
+          acc: [
+            ['a1', -0.66, -0.12, -22, 0.2],
+            ['a3', 0.66, 0.2, 0, 0.2],
+            ['a4', -0.52, 0.44, 24, 0.22],
+            ['a6', 0.6, -0.4, 0, 0.24]
+          ]
+        },
+        {
+          key: 'cam2', name: 'Okta 6×6', type: 'Twin-lens reflex', year: 1958, ap: 'f/3.5', price: 1150, col: 2, scale: 1.42,
+          desc: 'Look down into the ground glass and the world goes square. A medium format TLR with a sharp 75mm taking lens and a crank that feels like clockwork.',
+          chips: ['Medium format', '120 film', 'Waist-level'],
+          specs: [
+            ['Format', '6×6 cm on 120'],
+            ['Lens', '75mm f/3.5'],
+            ['Shutter', 'Leaf · 1s – 1/500'],
+            ['Finder', 'Waist-level, bright screen'],
+            ['Weight', '1,080 g'],
+            ['Made', '1958']
+          ],
+          cond: ['Grade A · excellent', 'New focusing screen', 'Film counter checked'],
+          shots: ['p3', 'p2', 'p1'],
+          acc: [
+            ['a7', -0.6, -0.16, -14, 0.22],
+            ['a5', 0.62, 0.06, 12, 0.24],
+            ['a3', -0.46, 0.46, 0, 0.17],
+            ['a8', 0.48, 0.48, 0, 0.17]
+          ]
+        },
+        {
+          key: 'cam3', name: 'Norda SLR', type: 'Single-lens reflex', year: 1974, ap: 'f/1.8', price: 640, col: 1, scale: 1,
+          desc: 'All-mechanical, built like a tank, with a split-prism finder that snaps into focus. The SLR we hand to every first-time film shooter.',
+          chips: ['SLR', '35mm', 'Fully mechanical'],
+          specs: [
+            ['Format', '35mm film'],
+            ['Lens', '50mm f/1.8'],
+            ['Shutter', 'Focal-plane · 1s – 1/1000'],
+            ['Metering', 'TTL match-needle'],
+            ['Weight', '740 g'],
+            ['Made', '1974']
+          ],
+          cond: ['Grade A+ · near mint', 'Mirror foam new', 'Meter calibrated'],
+          shots: ['p4', 'p1', 'p3'],
+          acc: [
+            ['a2', -0.64, -0.22, 16, 0.2],
+            ['a8', 0.62, 0.3, 0, 0.18],
+            ['a4', 0.54, -0.44, -30, 0.22],
+            ['a1', -0.56, 0.42, 38, 0.19]
+          ]
+        },
+        {
+          key: 'cam4', name: 'Pip 90', type: 'Compact', year: 1994, ap: 'f/3.5', price: 280, col: 0, scale: 1,
+          desc: 'A champagne point-and-shoot with a sharp little zoom and a flash that makes every night out look like 1996.',
+          chips: ['Compact', 'Autofocus', 'Zoom'],
+          specs: [
+            ['Format', '35mm film'],
+            ['Lens', '38–90mm f/3.5–7.8'],
+            ['Exposure', 'Programmed AE'],
+            ['Flash', 'Built-in, red-eye'],
+            ['Weight', '285 g'],
+            ['Made', '1994']
+          ],
+          cond: ['Grade A · excellent', 'Clean LCD', 'Battery included'],
+          shots: ['p2', 'p1', 'p3'],
+          acc: [
+            ['a1', -0.64, 0.08, 10, 0.19],
+            ['a2', 0.64, -0.2, -26, 0.19],
+            ['a4', -0.44, -0.48, 70, 0.2],
+            ['a3', 0.52, 0.46, 0, 0.17]
+          ]
+        },
+        {
+          key: 'cam5', name: 'Kino 8', type: 'Super 8 cine', year: 1971, ap: 'f/1.8', price: 420, col: 1, scale: 1,
+          desc: 'Home movies the way they should feel: grainy, golden and a little shaky. Power zoom, auto exposure and a viewfinder that hums.',
+          chips: ['Super 8', 'Cine', 'Power zoom'],
+          specs: [
+            ['Format', 'Super 8 cartridge'],
+            ['Lens', '8–40mm f/1.8 zoom'],
+            ['Speeds', '18 / 24 fps'],
+            ['Metering', 'Through-the-lens'],
+            ['Weight', '1,240 g'],
+            ['Made', '1971']
+          ],
+          cond: ['Grade B+ · very good', 'Motor serviced', 'Zoom tested'],
+          shots: ['p3', 'p4', 'p2'],
+          acc: [
+            ['a6', -0.64, -0.2, 0, 0.24],
+            ['a8', 0.62, 0.36, 0, 0.17],
+            ['a4', 0.56, -0.46, 20, 0.22],
+            ['a2', -0.52, 0.46, -40, 0.18]
+          ]
+        },
+        {
+          key: 'cam6', name: 'Falta 6×9', type: 'Folding', year: 1953, ap: 'f/4.5', price: 560, col: 2, scale: 1.2,
+          desc: 'Unfold the bellows and you are holding the biggest negative that still fits in a coat pocket: eight huge frames on every roll.',
+          chips: ['Folding', '120 film', '6×9 negatives'],
+          specs: [
+            ['Format', '6×9 cm on 120'],
+            ['Lens', '105mm f/4.5'],
+            ['Shutter', 'Leaf · 1s – 1/250'],
+            ['Focus', 'Scale, front cell'],
+            ['Weight', '690 g'],
+            ['Made', '1953']
+          ],
+          cond: ['Grade A · excellent', 'Bellows light-tight', 'Shutter timed'],
+          shots: ['p1', 'p3', 'p4'],
+          acc: [
+            ['a7', 0.62, -0.24, 20, 0.22],
+            ['a5', -0.64, 0.1, -15, 0.24],
+            ['a6', 0.56, 0.44, 0, 0.22],
+            ['a3', -0.46, -0.48, 0, 0.16]
+          ]
+        }
+      ];
+
+      const EXTRA_ROWS = [
+        { name: 'Tomo Half', sub: 'Half-frame · 1965', price: 310, tag: 'Reserved', col: 0 },
+        { name: 'Brio 35', sub: 'Compact · 1989', price: 160, tag: 'In stock', col: 0 },
+        { name: 'Velo 400', sub: 'Instant · 1978', price: 190, tag: 'Sold out', col: 1 },
+        { name: 'Luma 6×7', sub: 'Medium format SLR · 1982', price: 1690, tag: 'Waitlist', col: 2 }
+      ];
+
+      const fmtPrice = n => `${n.toLocaleString('en-US')} €`;
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      const N = CAMERAS.length;
+
+      // ─── Cached Layout Metrics & State ────────────────────────────────────
+      let W = window.innerWidth;
+      let H = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let heroEl = document.getElementById('hero');
+      let heroTop = 0;
+      let benchTop = 0;
+      let benchHeight = 800;
+      let SEG = 0.8 * H;
+
+      // Ring geometry
+      let R, CX, CY, RI, IW, IH, DELTA;
+
+      function computeMetrics() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        SEG = 0.8 * H;
+        heroTop = heroEl.offsetTop;
+        benchTop = benchEl.offsetTop;
+        benchHeight = benchEl.offsetHeight || H;
+
+        if (W < 860) {
+          R = 1.5 * W;
+          CX = 0.5 * W;
+          CY = 0.5 * H + R;
+          IW = 0.74 * W;
+          RI = R - 0.2 * H;
+          DELTA = (0.92 * W) / RI;
+        } else {
+          R = 1.45 * W;
+          CX = 0.6 * W;
+          CY = 0.29 * H + R;
+          IW = 0.31 * W;
+          RI = R - 0.27 * H;
+          DELTA = (0.47 * W) / RI;
+        }
+        IH = IW * 0.672;
+      }
+
+      // ─── Static Disc & Dynamic Ring Canvases (Section 5) ──────────────────
+      const discCanvas = document.getElementById('discCanvas');
+      const discCtx = discCanvas.getContext('2d');
+      const ringCanvas = document.getElementById('ringCanvas');
+      const ringCtx = ringCanvas.getContext('2d');
+
+      function drawStaticDisc() {
+        discCanvas.width = Math.round(W * dpr);
+        discCanvas.height = Math.round(H * dpr);
+        ringCanvas.width = Math.round(W * dpr);
+        ringCanvas.height = Math.round(H * dpr);
+
+        const ctx = discCtx;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+
+        // Visible top arc of disc
+        ctx.save();
+        ctx.shadowColor = 'rgba(61, 123, 255, 0.28)';
+        ctx.shadowBlur = 120;
+        ctx.shadowOffsetY = -30;
+        const grad = ctx.createRadialGradient(CX, CY, R * 0.6, CX, CY, R);
+        grad.addColorStop(0, '#111216');
+        grad.addColorStop(1, '#15161a');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(CX, CY, R, -Math.PI, 0);
+        ctx.fill();
+        ctx.restore();
+
+        // Machining grooves every 4.5px on visible upper half
+        const minVisR = Math.max(200, CY - H - 80);
+        for (let r = minVisR; r <= R; r += 4.5) {
+          ctx.strokeStyle = `rgba(255,255,255,${0.018 + ((r % 9) / 9) * 0.012})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(CX, CY, r, -Math.PI * 0.85, -Math.PI * 0.15);
+          ctx.stroke();
+        }
+
+        // Fixed white light sweep at top
+        const sweep = ctx.createRadialGradient(CX, CY - R + 40, 10, CX, CY - R + 40, W * 0.34);
+        sweep.addColorStop(0, 'rgba(255,255,255,0.08)');
+        sweep.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = sweep;
+        ctx.beginPath();
+        ctx.arc(CX, CY, R, -Math.PI * 0.85, -Math.PI * 0.15);
+        ctx.fill();
+
+        // Two rim hairlines
+        [R - 1, R - 16].forEach(rr => {
+          ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(CX, CY, rr, -Math.PI * 0.85, -Math.PI * 0.15);
+          ctx.stroke();
+        });
+      }
+
+      let lastDrawnRot = NaN;
+      const RIM_PHRASE = 'APERTURE ROW · BERLIN · VINTAGE CAMERAS · SERVICED BY HAND · ';
+      const SCALE_TEXT = '∞ 10 5 3 2 1.5 1 m · 1.4 2 2.8 4 5.6 8 11 16 · ';
+
+      function drawRing(rotRad) {
+        if (Math.abs(rotRad - lastDrawnRot) < 1e-5) return;
+        lastDrawnRot = rotRad;
+
+        const ctx = ringCtx;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+
+        // Visible angle range around -PI/2
+        const halfSpan = Math.asin(Math.min(0.98, (Math.max(CX, W - CX) + 120) / R));
+        const aMin = -Math.PI / 2 - halfSpan;
+        const aMax = -Math.PI / 2 + halfSpan;
+
+        // 1. Knurled edge every 4.8px of arc
+        const stepKnurl = 4.8 / R;
+        const kStart = Math.floor((aMin - rotRad) / stepKnurl) * stepKnurl + rotRad;
+        ctx.strokeStyle = '#26282d';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        for (let a = kStart; a <= aMax; a += stepKnurl) {
+          const ca = Math.cos(a), sa = Math.sin(a);
+          ctx.moveTo(CX + ca * (R - 1), CY + sa * (R - 1));
+          ctx.lineTo(CX + ca * (R - 14), CY + sa * (R - 14));
+        }
+        ctx.stroke();
+
+        // 2. Tick scale every 1 deg, longer every 5 deg
+        const deg1 = Math.PI / 180;
+        const tStartDeg = Math.floor(((aMin - rotRad) / deg1));
+        const tEndDeg = Math.ceil(((aMax - rotRad) / deg1));
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let d = tStartDeg; d <= tEndDeg; d++) {
+          const a = d * deg1 + rotRad;
+          const ca = Math.cos(a), sa = Math.sin(a);
+          const inner = d % 5 === 0 ? R - 34 : R - 27;
+          ctx.moveTo(CX + ca * (R - 20), CY + sa * (R - 20));
+          ctx.lineTo(CX + ca * inner, CY + sa * inner);
+        }
+        ctx.stroke();
+
+        // 3. Engraved rim text along R-58
+        const rText = R - 58;
+        const fontPx = Math.max(13, 1.25 * W / 100);
+        ctx.font = `600 ${fontPx}px "Barlow Condensed", sans-serif`;
+        ctx.fillStyle = 'rgba(255,255,255,0.24)';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const charStepAngle = (fontPx * 0.95) / rText;
+        const cStartIdx = Math.floor((aMin - rotRad) / charStepAngle);
+        const cEndIdx = Math.ceil((aMax - rotRad) / charStepAngle);
+        const pLen = RIM_PHRASE.length;
+        for (let ci = cStartIdx; ci <= cEndIdx; ci++) {
+          const ch = RIM_PHRASE[((ci % pLen) + pLen) % pLen];
+          if (ch === ' ') continue;
+          const a = ci * charStepAngle + rotRad;
+          ctx.save();
+          ctx.translate(CX + Math.cos(a) * rText, CY + Math.sin(a) * rText);
+          ctx.rotate(a + Math.PI / 2);
+          ctx.fillText(ch, 0, 0);
+          ctx.restore();
+        }
+
+        // 4. Blue focus/aperture scale along R-96
+        const rBlue = R - 96;
+        ctx.font = `600 ${Math.max(11, fontPx * 0.85)}px "Barlow Semi Condensed", sans-serif`;
+        ctx.fillStyle = 'rgba(122,164,255,0.34)';
+        const bStepAngle = (fontPx * 0.8) / rBlue;
+        const bStart = Math.floor((aMin - rotRad) / bStepAngle);
+        const bEnd = Math.ceil((aMax - rotRad) / bStepAngle);
+        const sLen = SCALE_TEXT.length;
+        for (let bi = bStart; bi <= bEnd; bi++) {
+          const ch = SCALE_TEXT[((bi % sLen) + sLen) % sLen];
+          if (ch === ' ') continue;
+          const a = bi * bStepAngle + rotRad;
+          ctx.save();
+          ctx.translate(CX + Math.cos(a) * rBlue, CY + Math.sin(a) * rBlue);
+          ctx.rotate(a + Math.PI / 2);
+          ctx.fillText(ch, 0, 0);
+          ctx.restore();
+        }
+      }
+
+      // ─── Build Camera Slots & Accessories ─────────────────────────────────
+      const ringItemsEl = document.getElementById('ringItems');
+      const dotPagerEl = document.getElementById('dotPager');
+      const cameraSlots = [];
+      const dotButtons = [];
+
+      CAMERAS.forEach((cam, idx) => {
+        const slot = document.createElement('div');
+        slot.className = 'cam-slot';
+        slot.dataset.idx = String(idx);
+
+        const wrap = document.createElement('div');
+        wrap.className = 'cam-img-wrap';
+
+        const img = document.createElement('img');
+        img.className = 'cam-img';
+        img.src = imgUrl(cam.key, 1000);
+        img.alt = cam.name;
+        img.draggable = false;
+        wrap.appendChild(img);
+
+        const ret = document.createElement('div');
+        ret.className = 'reticle';
+        ret.innerHTML = `
+          <span class="ret-corner ret-tl"></span>
+          <span class="ret-corner ret-tr"></span>
+          <span class="ret-corner ret-bl"></span>
+          <span class="ret-corner ret-br"></span>
+          <span class="ret-center"></span>
+        `;
+        wrap.appendChild(ret);
+        slot.appendChild(wrap);
+
+        const accState = cam.acc.map(([aKey, ax, ay, aRot, aSize], aIdx) => {
+          const aImg = document.createElement('img');
+          aImg.className = 'acc-img';
+          aImg.src = imgUrl(aKey, 300);
+          aImg.alt = '';
+          aImg.draggable = false;
+          slot.appendChild(aImg);
+          return {
+            el: aImg,
+            ax, ay, aRot, aSize,
+            s: idx === 0 ? 1 : 0,
+            v: 0,
+            stiffness: 90 - 12 * aIdx,
+            damping: 13,
+            randDir: aIdx % 2 === 0 ? 1 : -1
+          };
+        });
+
+        slot.addEventListener('click', () => {
+          if (dragMoved) return;
+          if (idx === activeIdx) {
+            openDrawer(idx);
+          } else {
+            stepToCamera(idx);
+          }
+        });
+
+        ringItemsEl.appendChild(slot);
+        cameraSlots.push({ slot, img, accState, lastBlur: -1 });
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', cam.name);
+        dot.addEventListener('click', () => stepToCamera(idx));
+        dotPagerEl.appendChild(dot);
+        dotButtons.push(dot);
+      });
+
+      // ─── Copy Column & Active Camera Swap ─────────────────────────────────
+      const copyEl = document.getElementById('heroCopy');
+      const copyIdxText = document.getElementById('copyIdxText');
+      const idxFill = document.getElementById('idxFill');
+      const heroTitle = document.getElementById('heroTitle');
+      const heroSub = document.getElementById('heroSub');
+      const heroDesc = document.getElementById('heroDesc');
+      const heroChips = document.getElementById('heroChips');
+      const heroPrice = document.getElementById('heroPrice');
+      const heroBuyBtn = document.getElementById('heroBuyBtn');
+      const indexMarkEl = document.getElementById('indexMark');
+      const indexApEl = document.getElementById('indexAp');
+
+      let activeIdx = 0;
+      let swapTimer = null;
+      let scrambleTimer = null;
+
+      function applyCopyContent(idx) {
+        const cam = CAMERAS[idx];
+        copyIdxText.textContent = `${String(idx + 1).padStart(2, '0')} —— 06`;
+        idxFill.style.transform = `scaleX(${(idx + 1) / N})`;
+        heroTitle.textContent = cam.name;
+        heroSub.textContent = `${cam.type} · ${cam.year}`;
+        heroDesc.textContent = cam.desc;
+        heroChips.innerHTML = cam.chips.map(c => `<span class="chip label">${c}</span>`).join('');
+        heroPrice.textContent = fmtPrice(cam.price);
+        dotButtons.forEach((d, i) => d.classList.toggle('active', i === idx));
+        cameraSlots.forEach((cs, i) => cs.slot.classList.toggle('is-active', i === idx));
+      }
+
+      function scrambleAperture(targetText) {
+        clearInterval(scrambleTimer);
+        const chars = 'f/12345689.0';
+        const start = performance.now();
+        scrambleTimer = setInterval(() => {
+          if (performance.now() - start >= 300) {
+            clearInterval(scrambleTimer);
+            indexApEl.textContent = targetText;
+            return;
+          }
+          indexApEl.textContent = 'f/' + chars[Math.floor(Math.random() * chars.length)] + '.' + chars[Math.floor(Math.random() * chars.length)];
+        }, 45);
+      }
+
+      function onActiveChange(nextIdx) {
+        if (nextIdx === activeIdx) return;
+        activeIdx = nextIdx;
+        scrambleAperture(CAMERAS[nextIdx].ap);
+
+        clearTimeout(swapTimer);
+        heroTitle.style.transform = 'translateY(-108%)';
+        copyEl.classList.add('swapping');
+
+        swapTimer = setTimeout(() => {
+          swapTimer = null;
+          applyCopyContent(nextIdx);
+          heroTitle.style.transition = 'none';
+          heroTitle.style.transform = 'translateY(108%)';
+          heroTitle.offsetHeight;
+          heroTitle.style.transition = '';
+          heroTitle.style.transform = 'translateY(0)';
+          copyEl.classList.remove('swapping');
+        }, 300);
+      }
+
+      applyCopyContent(0);
+      heroBuyBtn.addEventListener('click', () => openDrawer(activeIdx));
+
+      // Cursor pill following active camera hover
+      const cursorPill = document.getElementById('cursorPill');
+      ringItemsEl.addEventListener('pointermove', e => {
+        const activeSlot = cameraSlots[activeIdx]?.slot;
+        if (activeSlot && activeSlot.contains(e.target)) {
+          cursorPill.style.left = `${e.clientX}px`;
+          cursorPill.style.top = `${e.clientY}px`;
+          cursorPill.classList.add('show');
+        } else {
+          cursorPill.classList.remove('show');
+        }
+      });
+      ringItemsEl.addEventListener('pointerleave', () => cursorPill.classList.remove('show'));
+
+      // ─── Scroll & Input Physics for Hero Ring ─────────────────────────────
+      let pos = 0;
+      let posS = 0;
+      let prevPosS = 0;
+      let wheelAccum = 0;
+      let wheelLockUntil = 0;
+      let snapTimer = null;
+      let tween = null; // { from, to, start, dur }
+      let dragState = null;
+      let dragMoved = false;
+      const ringHint = document.getElementById('ringHint');
+      let hintDismissed = false;
+
+      function dismissHint() {
+        if (!hintDismissed) {
+          hintDismissed = true;
+          ringHint.classList.add('hidden');
+        }
+      }
+
+      function stepToCamera(targetIdx) {
+        const idx = clamp(targetIdx, 0, N - 1);
+        dismissHint();
+        const targetScrollY = heroTop + idx * SEG;
+        window.scrollTo({ top: targetScrollY, behavior: 'smooth' });
+      }
+
+      // Mouse wheel: 1 gesture turns 1 camera inside hero
+      window.addEventListener('wheel', e => {
+        const y = window.scrollY;
+        const heroBottom = heroTop + (N - 1) * SEG;
+        if (y < heroTop - 5 || y > heroBottom + 5 || drawerOpen) return;
+
+        const curIdx = Math.round(pos);
+        const dy = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        if ((curIdx === 0 && dy < 0) || (curIdx === N - 1 && dy > 0)) {
+          return; // scroll normally at bounds
+        }
+        e.preventDefault();
+        dismissHint();
+
+        const now = performance.now();
+        if (now < wheelLockUntil) return;
+        wheelAccum += dy;
+        if (Math.abs(wheelAccum) > 24) {
+          const dir = Math.sign(wheelAccum);
+          wheelAccum = 0;
+          wheelLockUntil = now + 620;
+          const next = clamp(Math.round(pos) + dir, 0, N - 1);
+          tween = { from: pos, to: next, start: now, dur: 760 };
+          window.scrollTo({ top: heroTop + next * SEG, behavior: 'auto' });
+        }
+      }, { passive: false });
+
+      // Drag on hero stage
+      const heroStage = document.getElementById('heroStage');
+      heroStage.addEventListener('pointerdown', e => {
+        if (e.button !== 0 || drawerOpen) return;
+        dragMoved = false;
+        dragState = {
+          id: e.pointerId,
+          startX: e.clientX,
+          startPos: posS,
+          lastX: e.clientX,
+          lastTime: performance.now(),
+          vel: 0
+        };
+      });
+
+      window.addEventListener('pointermove', e => {
+        if (!dragState || dragState.id !== e.pointerId) return;
+        const dx = e.clientX - dragState.startX;
+        if (Math.abs(dx) > 6) {
+          dragMoved = true;
+          dismissHint();
+          tween = null;
+          const now = performance.now();
+          const dt = Math.max(8, now - dragState.lastTime) / 1000;
+          const nextPos = clamp(dragState.startPos - dx / (RI * DELTA), 0, N - 1);
+          dragState.vel = (nextPos - pos) / dt;
+          pos = nextPos;
+          posS = nextPos;
+          window.scrollTo({ top: heroTop + nextPos * SEG, behavior: 'auto' });
+          dragState.lastX = e.clientX;
+          dragState.lastTime = now;
+        }
+      });
+
+      window.addEventListener('pointerup', e => {
+        if (!dragState || dragState.id !== e.pointerId) return;
+        const wasMoved = dragMoved;
+        const vel = dragState.vel;
+        dragState = null;
+        if (wasMoved) {
+          const flung = clamp(pos + clamp(vel * 0.22, -1.2, 1.2), 0, N - 1);
+          const snapped = Math.round(flung);
+          tween = { from: posS, to: snapped, start: performance.now(), dur: 520 };
+          window.scrollTo({ top: heroTop + snapped * SEG, behavior: 'auto' });
+          setTimeout(() => { dragMoved = false; }, 50);
+        }
+      });
+
+      // Scroll snap after 170ms inside hero
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        const headerEl = document.getElementById('siteHeader');
+        headerEl.classList.toggle('scrolled', y > 40);
+
+        if (y >= heroTop && y <= heroTop + (N - 1) * SEG && !dragState && !tween) {
+          pos = clamp((y - heroTop) / SEG, 0, N - 1);
+          clearTimeout(snapTimer);
+          snapTimer = setTimeout(() => {
+            if (!dragState && !tween && window.scrollY >= heroTop && window.scrollY <= heroTop + (N - 1) * SEG) {
+              const target = Math.round(pos);
+              if (Math.abs(target - pos) > 0.01) {
+                stepToCamera(target);
+              }
+            }
+          }, 170);
+        }
+      }, { passive: true });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (lightboxOpen) closeLightbox();
+          else if (drawerOpen) closeDrawer();
+          return;
+        }
+        if (drawerOpen || lightboxOpen) return;
+        const y = window.scrollY;
+        if (y <= heroTop + (N - 1) * SEG + 50) {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            stepToCamera(activeIdx + 1);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            stepToCamera(activeIdx - 1);
+          } else if (e.key === 'Enter' && document.activeElement === document.body) {
+            e.preventDefault();
+            openDrawer(activeIdx);
+          }
+        }
+      });
+
+      // Smooth anchor navigation
+      document.querySelectorAll('[data-nav]').forEach(a => {
+        a.addEventListener('click', e => {
+          const href = a.getAttribute('href');
+          if (!href || !href.startsWith('#')) return;
+          e.preventDefault();
+          document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // ─── Section 6: Detail Drawer & Cart ──────────────────────────────────
+      const scrimEl = document.getElementById('scrim');
+      const drawerEl = document.getElementById('drawer');
+      const drawerClose = document.getElementById('drawerClose');
+      const drawerHeadLbl = document.getElementById('drawerHeadLbl');
+      const drawerPlate = document.getElementById('drawerPlate');
+      const drawerImg = document.getElementById('drawerImg');
+      const drawerTitle = document.getElementById('drawerTitle');
+      const drawerDesc = document.getElementById('drawerDesc');
+      const drawerSpecs = document.getElementById('drawerSpecs');
+      const drawerCond = document.getElementById('drawerCond');
+      const drawerKits = document.getElementById('drawerKits');
+      const warrantySwitch = document.getElementById('warrantySwitch');
+      const drawerShots = document.getElementById('drawerShots');
+      const addCartBtn = document.getElementById('addCartBtn');
+
+      let drawerOpen = false;
+      let drawerCamIdx = 0;
+      let selectedKit = 'only';
+      let warrantyOn = false;
+      let displayedPrice = 890;
+      let priceRaf = null;
+
+      function shooterExtra(price) {
+        return Math.round((price * 0.07 + 20) / 5) * 5;
+      }
+
+      function computeDrawerPrice() {
+        const cam = CAMERAS[drawerCamIdx];
+        return cam.price + (selectedKit === 'kit' ? shooterExtra(cam.price) : 0) + (warrantyOn ? 39 : 0);
+      }
+
+      function updateDrawerPriceAnimated() {
+        const target = computeDrawerPrice();
+        const start = displayedPrice;
+        const t0 = performance.now();
+        cancelAnimationFrame(priceRaf);
+        function step(now) {
+          const p = clamp((now - t0) / 450, 0, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const val = Math.round(start + (target - start) * eased);
+          displayedPrice = val;
+          addCartBtn.textContent = `ADD TO CART · ${fmtPrice(val)}`;
+          if (p < 1) priceRaf = requestAnimationFrame(step);
+        }
+        priceRaf = requestAnimationFrame(step);
+      }
+
+      function openDrawer(idx) {
+        drawerCamIdx = idx;
+        selectedKit = 'only';
+        warrantyOn = false;
+        warrantySwitch.classList.remove('on');
+        warrantySwitch.setAttribute('aria-pressed', 'false');
+
+        const cam = CAMERAS[idx];
+        displayedPrice = cam.price;
+        drawerHeadLbl.textContent = `${String(idx + 1).padStart(2, '0')} / 06 · ${cam.type}`;
+        drawerImg.src = imgUrl(cam.key, 700);
+        drawerImg.alt = cam.name;
+        drawerTitle.textContent = cam.name;
+        drawerDesc.textContent = cam.desc;
+
+        drawerSpecs.innerHTML = cam.specs
+          .map(([k, v]) => `<div class="spec-item"><span class="spec-k label">${k}</span><span class="spec-v">${v}</span></div>`)
+          .join('');
+
+        drawerCond.innerHTML = cam.cond
+          .map(c => `<span class="cond-chip"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#3d7bff"/><path d="M5 8.2l2 2 4-4.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${c}</span>`)
+          .join('');
+
+        const extra = shooterExtra(cam.price);
+        drawerKits.innerHTML = `
+          <button type="button" class="kit-card selected" data-kit="only">
+            <div class="kit-card-title">Camera only</div>
+            <div class="kit-card-sub">Serviced, with cap &amp; strap</div>
+          </button>
+          <button type="button" class="kit-card" data-kit="kit">
+            <div class="kit-card-title">Shooter kit</div>
+            <div class="kit-card-sub">+ case, 3 rolls, cable · +${extra} €</div>
+          </button>
+        `;
+        drawerKits.querySelectorAll('.kit-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedKit = btn.dataset.kit;
+            drawerKits.querySelectorAll('.kit-card').forEach(b => b.classList.toggle('selected', b === btn));
+            updateDrawerPriceAnimated();
+          });
+        });
+
+        drawerShots.innerHTML = cam.shots
+          .map(sk => `<button type="button" class="shot-thumb" data-shot="${sk}"><img src="${imgUrl(sk, 500)}" alt="Sample shot"></button>`)
+          .join('');
+        drawerShots.querySelectorAll('.shot-thumb').forEach(btn => {
+          btn.addEventListener('click', () => openLightbox(btn.dataset.shot, cam.name));
+        });
+
+        addCartBtn.classList.remove('added');
+        addCartBtn.textContent = `ADD TO CART · ${fmtPrice(cam.price)}`;
+
+        drawerOpen = true;
+        scrimEl.classList.add('open');
+        drawerEl.classList.add('open');
+        drawerEl.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeDrawer() {
+        drawerOpen = false;
+        scrimEl.classList.remove('open');
+        drawerEl.classList.remove('open');
+        drawerEl.setAttribute('aria-hidden', 'true');
+      }
+
+      drawerClose.addEventListener('click', closeDrawer);
+      scrimEl.addEventListener('click', closeDrawer);
+
+      drawerPlate.addEventListener('pointermove', e => {
+        const r = drawerPlate.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        drawerImg.style.transform = `rotateY(${(nx * 24).toFixed(1)}deg) rotateX(${(-ny * 20).toFixed(1)}deg)`;
+      });
+      drawerPlate.addEventListener('pointerleave', () => {
+        drawerImg.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+
+      warrantySwitch.addEventListener('click', () => {
+        warrantyOn = !warrantyOn;
+        warrantySwitch.classList.toggle('on', warrantyOn);
+        warrantySwitch.setAttribute('aria-pressed', String(warrantyOn));
+        updateDrawerPriceAnimated();
+      });
+
+      // Lightbox
+      const lightboxEl = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxName = document.getElementById('lightboxName');
+      let lightboxOpen = false;
+
+      function openLightbox(shotKey, camName) {
+        lightboxOpen = true;
+        lightboxImg.src = imgUrl(shotKey, 1200);
+        lightboxName.textContent = `SHOT ON ${camName}`;
+        lightboxEl.classList.add('open');
+        lightboxEl.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeLightbox() {
+        lightboxOpen = false;
+        lightboxEl.classList.remove('open');
+        lightboxEl.setAttribute('aria-hidden', 'true');
+      }
+
+      lightboxEl.addEventListener('click', closeLightbox);
+
+      // Cart & Add-to-cart Animation
+      const cart = [];
+      const cartPill = document.getElementById('cartPill');
+      const cartBadge = document.getElementById('cartBadge');
+      const cartDropdown = document.getElementById('cartDropdown');
+      const cartList = document.getElementById('cartList');
+      const cartTotal = document.getElementById('cartTotal');
+      const flashLayer = document.getElementById('flashLayer');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(html) {
+        toastEl.innerHTML = html;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+      }
+
+      function renderCart() {
+        cartBadge.textContent = String(cart.length);
+        if (cart.length === 0) {
+          cartList.innerHTML = `<div style="color:var(--mute);font-size:13px;padding:12px 0">Your bag is empty.</div>`;
+          cartTotal.textContent = '0 €';
+          return;
+        }
+        let sum = 0;
+        cartList.innerHTML = cart.map((item, idx) => {
+          sum += item.price;
+          return `
+            <div class="cart-item">
+              <img src="${imgUrl(item.key, 200)}" alt="${item.name}">
+              <div class="cart-item-info">
+                <div class="cart-item-title">${item.name}</div>
+                <div class="cart-item-sub">${item.opts}</div>
+              </div>
+              <span class="cart-item-price">${fmtPrice(item.price)}</span>
+              <button type="button" class="cart-remove" data-rm="${idx}" aria-label="Remove">✕</button>
+            </div>
+          `;
+        }).join('');
+        cartTotal.textContent = fmtPrice(sum);
+        cartList.querySelectorAll('.cart-remove').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            cart.splice(Number(btn.dataset.rm), 1);
+            renderCart();
+          });
+        });
+      }
+      renderCart();
+
+      cartPill.addEventListener('click', e => {
+        e.stopPropagation();
+        const open = !cartDropdown.classList.contains('open');
+        cartDropdown.classList.toggle('open', open);
+        cartDropdown.setAttribute('aria-hidden', String(!open));
+      });
+
+      window.addEventListener('click', e => {
+        if (!cartDropdown.contains(e.target) && e.target !== cartPill) {
+          cartDropdown.classList.remove('open');
+          cartDropdown.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      document.getElementById('checkoutBtn').addEventListener('click', () => {
+        showToast('<span>Demo store — checkout is switched off</span>');
+      });
+
+      addCartBtn.addEventListener('click', () => {
+        const cam = CAMERAS[drawerCamIdx];
+        const finalPrice = computeDrawerPrice();
+        const opts = [
+          selectedKit === 'kit' ? 'Shooter kit' : 'Camera only',
+          warrantyOn ? '24m warranty' : null
+        ].filter(Boolean).join(' · ');
+
+        // 1. White camera flash (0 -> .85 -> 0 over 420ms)
+        flashLayer.animate([
+          { opacity: 0 },
+          { opacity: 0.85, offset: 0.2 },
+          { opacity: 0 }
+        ], { duration: 420, easing: 'ease-out' });
+
+        // 2. Fly camera image along an arc into cart badge (900ms)
+        const srcRect = drawerImg.getBoundingClientRect();
+        const dstRect = cartBadge.getBoundingClientRect();
+        const flyer = document.createElement('img');
+        flyer.src = imgUrl(cam.key, 200);
+        flyer.style.cssText = `
+          position: fixed;
+          left: ${srcRect.left}px;
+          top: ${srcRect.top}px;
+          width: ${srcRect.width}px;
+          height: ${srcRect.height}px;
+          object-fit: contain;
+          z-index: 92;
+          pointer-events: none;
+        `;
+        document.body.appendChild(flyer);
+
+        const dx = dstRect.left + dstRect.width / 2 - (srcRect.left + srcRect.width / 2);
+        const dy = dstRect.top + dstRect.height / 2 - (srcRect.top + srcRect.height / 2);
+        flyer.animate([
+          { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+          { transform: `translate(${dx * 0.45}px, ${dy * 0.25 - 90}px) scale(0.5)`, opacity: 0.9, offset: 0.5 },
+          { transform: `translate(${dx}px, ${dy}px) scale(0.12)`, opacity: 0.2 }
+        ], { duration: 900, easing: 'cubic-bezier(.16,1,.3,1)' }).onfinish = () => flyer.remove();
+
+        // 3. Update & bump cart
+        cart.push({ key: cam.key, name: cam.name, opts, price: finalPrice });
+        renderCart();
+        cartPill.classList.remove('bump');
+        cartPill.offsetWidth;
+        cartPill.classList.add('bump');
+        setTimeout(() => cartPill.classList.remove('bump'), 450);
+
+        // 4. Button green
+        addCartBtn.classList.add('added');
+        addCartBtn.textContent = 'ADDED TO CART ✓';
+
+        // 5. Close drawer & show toast
+        setTimeout(() => {
+          closeDrawer();
+          const labelOpt = selectedKit === 'kit' ? 'shooter kit' : 'camera only';
+          showToast(`<img src="${imgUrl(cam.key, 200)}" alt=""><span>${cam.name} · ${labelOpt} added to cart</span>`);
+        }, 480);
+      });
+
+      // ─── Section 7: Bench (9-Blade Iris & Stats), Catalog, Visit ──────────
+      const irisTicks = document.getElementById('irisTicks');
+      const irisBlades = document.getElementById('irisBlades');
+      const irisSvg = document.getElementById('irisSvg');
+      const irisGlow = document.getElementById('irisGlow');
+      const irisReadout = document.getElementById('irisReadout');
+
+      // 48 ticks + f-stops
+      const F_STOPS = ['1.4', '2', '2.8', '4', '5.6', '8', '11', '16'];
+      for (let t = 0; t < 48; t++) {
+        const ang = (t / 48) * Math.PI * 2 - Math.PI / 2;
+        const r1 = 196;
+        const r2 = t % 6 === 0 ? 182 : 189;
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', (Math.cos(ang) * r1).toFixed(1));
+        line.setAttribute('y1', (Math.sin(ang) * r1).toFixed(1));
+        line.setAttribute('x2', (Math.cos(ang) * r2).toFixed(1));
+        line.setAttribute('y2', (Math.sin(ang) * r2).toFixed(1));
+        line.setAttribute('stroke', 'rgba(255,255,255,0.28)');
+        line.setAttribute('stroke-width', t % 6 === 0 ? '1.5' : '1');
+        irisTicks.appendChild(line);
+
+        if (t % 6 === 0) {
+          const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          const rt = 175;
+          txt.setAttribute('x', (Math.cos(ang) * rt).toFixed(1));
+          txt.setAttribute('y', (Math.sin(ang) * rt + 3).toFixed(1));
+          txt.setAttribute('text-anchor', 'middle');
+          txt.setAttribute('fill', '#7aa4ff');
+          txt.setAttribute('font-family', 'Barlow Semi Condensed, sans-serif');
+          txt.setAttribute('font-size', '10');
+          txt.setAttribute('letter-spacing', '0.08em');
+          txt.textContent = F_STOPS[t / 6];
+          irisTicks.appendChild(txt);
+        }
+      }
+
+      // 9-blade iris elements created ONCE (never rebuilt per frame)
+      const IR = 164;
+      const bladeEls = [];
+      for (let k = 0; k < 9; k++) {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        const inner = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', '0');
+        rect.setAttribute('y', '-220');
+        rect.setAttribute('width', '260');
+        rect.setAttribute('height', '440');
+        rect.setAttribute('fill', k % 2 === 0 ? 'url(#bladeGradA)' : 'url(#bladeGradB)');
+
+        const edge = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        edge.setAttribute('x1', '0');
+        edge.setAttribute('y1', '-220');
+        edge.setAttribute('x2', '0');
+        edge.setAttribute('y2', '220');
+        edge.setAttribute('stroke', 'rgba(255,255,255,0.22)');
+        edge.setAttribute('stroke-width', '1.2');
+
+        inner.appendChild(rect);
+        inner.appendChild(edge);
+        g.appendChild(inner);
+        irisBlades.appendChild(g);
+        bladeEls.push({ g, inner });
+      }
+
+      let irisHover = false;
+      let irisVisible = false;
+      let irisOpen = 0.25;
+      let lastIrisOpen = -1;
+
+      irisSvg.addEventListener('pointerenter', () => { irisHover = true; });
+      irisSvg.addEventListener('pointerleave', () => { irisHover = false; });
+
+      function updateIris(val) {
+        if (Math.abs(val - lastIrisOpen) < 0.002) return;
+        lastIrisOpen = val;
+        const ro = 14 + val * (IR - 30);
+        const twist = (1 - val) * 34;
+
+        for (let k = 0; k < 9; k++) {
+          const rotOuter = (k / 9) * 360 + twist;
+          bladeEls[k].g.setAttribute('transform', `rotate(${rotOuter.toFixed(2)}) translate(${ro.toFixed(2)}, 0)`);
+          bladeEls[k].inner.setAttribute('transform', `rotate(${(-twist * 1.6).toFixed(2)})`);
+        }
+
+        irisGlow.style.transform = `scale(${(0.65 + val * 0.55).toFixed(3)})`;
+        const stopIdx = Math.round((1 - val) * (F_STOPS.length - 1));
+        irisReadout.textContent = val > 0.86 ? `f/1.4 · WIDE OPEN` : `f/${F_STOPS[stopIdx]} · HOVER TO OPEN`;
+      }
+      updateIris(0.25);
+
+      // Catalog population
+      const cols = [
+        document.getElementById('catCol0'),
+        document.getElementById('catCol1'),
+        document.getElementById('catCol2')
+      ];
+
+      CAMERAS.forEach((cam, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cat-row';
+        btn.innerHTML = `
+          <div class="cat-thumb"><img src="${imgUrl(cam.key, 240)}" alt="${cam.name}"></div>
+          <div class="cat-meta">
+            <div class="cat-name">${cam.name}</div>
+            <div class="cat-sub label">${cam.type} · ${cam.year}</div>
+          </div>
+          <div class="cat-right">
+            <div class="cat-price">${fmtPrice(cam.price)}</div>
+            <div class="cat-tag label">In stock</div>
+          </div>
+        `;
+        btn.addEventListener('click', () => openDrawer(idx));
+        cols[cam.col].appendChild(btn);
+      });
+
+      EXTRA_ROWS.forEach(row => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cat-row';
+        const isAmber = row.tag !== 'In stock';
+        btn.innerHTML = `
+          <div class="cat-thumb"><span class="cat-thumb-empty display">—</span></div>
+          <div class="cat-meta">
+            <div class="cat-name">${row.name}</div>
+            <div class="cat-sub label">${row.sub}</div>
+          </div>
+          <div class="cat-right">
+            <div class="cat-price">${fmtPrice(row.price)}</div>
+            <div class="cat-tag label ${isAmber ? 'amber' : ''}">${row.tag}</div>
+          </div>
+        `;
+        btn.addEventListener('click', () => {
+          showToast(`<span>${row.name} — we'll email you when it's back on the shelf</span>`);
+        });
+        cols[row.col].appendChild(btn);
+      });
+
+      // Visit form
+      const visitDate = document.getElementById('visitDate');
+      const dPlus2 = new Date(Date.now() + 2 * 86400000);
+      visitDate.value = dPlus2.toISOString().slice(0, 10);
+
+      const visitForm = document.getElementById('visitForm');
+      const visitSubmit = document.getElementById('visitSubmit');
+      const bookedOverlay = document.getElementById('bookedOverlay');
+      const bookedDetails = document.getElementById('bookedDetails');
+      const bookedCode = document.getElementById('bookedCode');
+
+      visitForm.addEventListener('submit', e => {
+        e.preventDefault();
+        visitSubmit.classList.add('loading');
+        visitSubmit.disabled = true;
+        setTimeout(() => {
+          visitSubmit.classList.remove('loading');
+          visitSubmit.disabled = false;
+          const sess = document.getElementById('visitSession').value;
+          const dateVal = visitDate.value;
+          const timeVal = document.getElementById('visitTime').value;
+          bookedDetails.textContent = `${sess} · ${dateVal} at ${timeVal}`;
+          bookedCode.textContent = `AR-${Math.floor(1000 + Math.random() * 9000)}`;
+          bookedOverlay.classList.add('show');
+          bookedOverlay.setAttribute('aria-hidden', 'false');
+
+          setTimeout(() => {
+            bookedOverlay.classList.remove('show');
+            bookedOverlay.setAttribute('aria-hidden', 'true');
+            visitForm.reset();
+            visitDate.value = dPlus2.toISOString().slice(0, 10);
+          }, 6000);
+        }, 1100);
+      });
+
+      // IntersectionObservers: reveals, stat counters, bench iris visibility
+      let statsDone = false;
+      const benchEl = document.getElementById('bench');
+      const revObs = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.target === benchEl) {
+            irisVisible = en.isIntersecting;
+            if (en.isIntersecting && !statsDone) {
+              statsDone = true;
+              const statEls = document.querySelectorAll('#benchStats [data-count]');
+              const t0 = performance.now();
+              function tickStats(now) {
+                const p = clamp((now - t0) / 1600, 0, 1);
+                const eased = 1 - Math.pow(1 - p, 3);
+                statEls.forEach(el => {
+                  const target = Number(el.dataset.count);
+                  el.textContent = Math.round(target * eased).toLocaleString('en-US');
+                });
+                if (p < 1) requestAnimationFrame(tickStats);
+              }
+              requestAnimationFrame(tickStats);
+            }
+          }
+          if (en.target.classList.contains('reveal') && en.isIntersecting) {
+            en.target.classList.add('in');
+            revObs.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revObs.observe(benchEl);
+      document.querySelectorAll('.reveal').forEach(r => revObs.observe(r));
+
+      // ─── 120 FPS Main Loop (Performance-Gated) ────────────────────────────
+      const brandBlades = document.getElementById('brandBlades');
+      let lastMs = performance.now();
+
+      function tick(nowMs) {
+        const dt = clamp((nowMs - lastMs) / 1000, 0.004, 0.05);
+        lastMs = nowMs;
+
+        // Tween if active
+        if (tween) {
+          const t = clamp((nowMs - tween.start) / tween.dur, 0, 1);
+          const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          pos = tween.from + (tween.to - tween.from) * eased;
+          if (t >= 1) tween = null;
+        }
+
+        const heroScrolledPast = window.scrollY > heroTop + (N - 1) * SEG + H;
+
+        if (!heroScrolledPast) {
+          posS += (pos - posS) * (1 - Math.exp(-dt * 11));
+          const vel = (posS - prevPosS) / dt;
+          prevPosS = posS;
+
+          const nearest = clamp(Math.round(posS), 0, N - 1);
+          if (nearest !== activeIdx) {
+            onActiveChange(nearest);
+          }
+
+          const ringRot = -posS * DELTA;
+          drawRing(ringRot);
+          brandBlades.style.transform = `rotate(${((ringRot * 3 * 180) / Math.PI).toFixed(2)}deg)`;
+
+          // Index mark position
+          indexMarkEl.style.left = `${CX}px`;
+          indexMarkEl.style.top = `${CY - R - 10}px`;
+
+          const speedBlur = Math.round(Math.min(7, Math.abs(vel) * 2.6) * 2) / 2;
+
+          cameraSlots.forEach((cs, i) => {
+            const d = i - posS;
+            if (Math.abs(d) > 1.9) {
+              cs.slot.style.display = 'none';
+              return;
+            }
+            cs.slot.style.display = 'block';
+            const ang = -Math.PI / 2 + d * DELTA;
+            const x = CX + Math.cos(ang) * RI;
+            const y = CY + Math.sin(ang) * RI;
+            const cam = CAMERAS[i];
+            const op = 1 - Math.min(0.62, Math.abs(d) * 0.5);
+
+            cs.slot.style.width = `${IW}px`;
+            cs.slot.style.height = `${IH}px`;
+            cs.slot.style.opacity = op.toFixed(3);
+            cs.slot.style.transform = `translate3d(${(x - IW * 0.5).toFixed(1)}px, ${(y - IH * 0.5).toFixed(1)}px, 0) rotate(${((ang + Math.PI / 2) * 180 / Math.PI).toFixed(2)}deg)`;
+            cs.img.style.transform = `scale(${cam.scale})`;
+
+            // Update blur filter ONLY when moving/changed
+            if (speedBlur !== cs.lastBlur) {
+              cs.lastBlur = speedBlur;
+              cs.img.style.filter = speedBlur > 0
+                ? `drop-shadow(0 24px 26px rgba(0,0,0,.75)) blur(${speedBlur}px)`
+                : 'drop-shadow(0 24px 26px rgba(0,0,0,.75))';
+            }
+
+            // Accessories spring
+            const targetS = Math.max(0, 1 - Math.abs(d) * 1.15);
+            cs.accState.forEach((acc, aIdx) => {
+              acc.v += (acc.stiffness * (targetS - acc.s) - acc.damping * acc.v) * dt;
+              acc.s = clamp(acc.s + acc.v * dt, 0, 1.3);
+
+              const spread = 1 + (1 - acc.s) * 0.9;
+              const px = acc.ax * IW * spread;
+              const py = acc.ay * IW * spread;
+              const sway = Math.sin(nowMs * 0.0014 + aIdx * 1.7 + i) * 1.5;
+              const rot = acc.aRot + (1 - acc.s) * 80 * acc.randDir + sway;
+              const sz = acc.aSize * IW;
+
+              acc.el.style.width = `${sz.toFixed(1)}px`;
+              acc.el.style.height = `${sz.toFixed(1)}px`;
+              acc.el.style.opacity = clamp(acc.s * 1.4, 0, 1).toFixed(3);
+              acc.el.style.transform = `translate(-50%, -50%) translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg)`;
+            });
+          });
+        }
+
+        // Bench iris update ONLY while visible and changing
+        if (irisVisible) {
+          const bTop = benchTop - window.scrollY;
+          const scrollOpen = clamp((H - bTop) / (H + benchHeight * 0.4), 0.08, 0.85);
+          const targetOpen = irisHover ? 0.98 : scrollOpen;
+          irisOpen += (targetOpen - irisOpen) * (1 - Math.exp(-dt * 8));
+          updateIris(irisOpen);
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      computeMetrics();
+      drawStaticDisc();
+      drawRing(0);
+
+      window.addEventListener('resize', () => {
+        computeMetrics();
+        drawStaticDisc();
+        lastDrawnRot = NaN;
+        drawRing(-posS * DELTA);
+      });
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
