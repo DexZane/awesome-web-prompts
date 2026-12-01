@@ -1,20 +1,20 @@
 {
   "schema_version": 2,
   "stats": {
-    "total": 88,
-    "with_demo": 23,
+    "total": 91,
+    "with_demo": 26,
     "with_preview": 17,
     "by_scope": {
-      "page": 61,
+      "page": 64,
       "section": 25,
       "component": 2
     },
     "by_category": {
       "landing": 8,
       "ai-tech": 10,
-      "creative-motion": 9,
+      "creative-motion": 10,
       "portfolio-studio": 14,
-      "brand-lifestyle": 9,
+      "brand-lifestyle": 11,
       "industry-finance": 5,
       "system-auth": 6,
       "hero": 21,
@@ -23,7 +23,7 @@
       "ui-component": 2
     },
     "by_format": {
-      "prompt": 85,
+      "prompt": 88,
       "source-code": 3
     }
   },
@@ -2176,6 +2176,52 @@
       "preview_path": "collection/organic-odyssey/preview.png"
     },
     {
+      "id": "pancake-cafe",
+      "name": "Pancake Café",
+      "scope": "page",
+      "category": "brand-lifestyle",
+      "format": "prompt",
+      "tech_stack": [
+        "HTML5",
+        "CSS3",
+        "Vanilla JS",
+        "HTML5 Canvas 2D",
+        "requestVideoFrameCallback",
+        "Polar Blob Mask Compositing",
+        "Google Fonts"
+      ],
+      "tags": [
+        "Restaurant",
+        "Pancake Café",
+        "STACKS",
+        "Pinned Scroll Story",
+        "Video Frame Scrubbing",
+        "Canvas Compositing",
+        "Interactive Swatches",
+        "Shopping Cart"
+      ],
+      "recommended_ai": [
+        "Claude Fable 5.1",
+        "GPT-6 Astra",
+        "Gemini 3.8 Flash",
+        "Claude Code",
+        "Cursor"
+      ],
+      "description": {
+        "zh": "STACKS 美式酪乳松饼屋单屏固定滚动叙事落地页——三段 25fps AI 视频逐帧解码缓存与子帧混合、极坐标有机糖浆染色遮罩、三层松饼热点聚光暗化、旋转滚徽章与右侧滑动购物车",
+        "en": "STACKS buttermilk pancake café pinned scroll-story landing page with 25fps video frame caching and sub-frame blending, polar-blob syrup dye compositing, three-layer pancake hotspot dimming, rotating scroll badge, and slide-over cart drawer"
+      },
+      "author": "Community",
+      "source_url": "",
+      "path": "collection/pancake-cafe",
+      "has_prompt": true,
+      "prompt_path": "collection/pancake-cafe/prompt.md",
+      "has_demo": true,
+      "demo_path": "collection/pancake-cafe/index.html",
+      "has_preview": false,
+      "preview_path": null
+    },
+    {
       "id": "parallax",
       "name": "Parallax",
       "scope": "page",
@@ -2672,6 +2718,53 @@
       "demo_path": null,
       "has_preview": true,
       "preview_path": "collection/retro-futurist/preview.png"
+    },
+    {
+      "id": "robot-jellyfish",
+      "name": "Robot Jellyfish",
+      "scope": "page",
+      "category": "creative-motion",
+      "format": "prompt",
+      "tech_stack": [
+        "HTML5",
+        "CSS3",
+        "Vanilla JS",
+        "Three.js (0.170.0)",
+        "InstancedMesh",
+        "Custom Physical Fresnel Glass",
+        "Procedural Kinematics",
+        "Google Fonts"
+      ],
+      "tags": [
+        "3D",
+        "Robot Jellyfish",
+        "Medusa JF-4",
+        "Three.js",
+        "Procedural 3D",
+        "Field Simulator",
+        "Telemetry HUD",
+        "Exploded View"
+      ],
+      "recommended_ai": [
+        "Claude Fable 5.1",
+        "GPT-6 Astra",
+        "Gemini 3.8 Flash",
+        "Claude Code",
+        "Cursor"
+      ],
+      "description": {
+        "zh": "Medusa JF-4 仿生水母机器人 3D 现场工程拆解模拟器——零图片零模型文件纯 Three.js 程序化建模、224 节机械触手链条、25 秒循环拆解装配巡检与实时水声仪表 HUD",
+        "en": "Medusa JF-4 robotic jellyfish 3D field simulator built purely with procedural Three.js (zero images/models), 224 instanced tentacle links, a 25s scrubbable disassembly tour, and live telemetry HUD"
+      },
+      "author": "Community",
+      "source_url": "",
+      "path": "collection/robot-jellyfish",
+      "has_prompt": true,
+      "prompt_path": "collection/robot-jellyfish/prompt.md",
+      "has_demo": true,
+      "demo_path": "collection/robot-jellyfish/index.html",
+      "has_preview": false,
+      "preview_path": null
     },
     {
       "id": "runway-lookbook",
@@ -3175,6 +3268,52 @@
       "prompt_path": "collection/sparkform/prompt.md",
       "has_demo": false,
       "demo_path": null,
+      "has_preview": false,
+      "preview_path": null
+    },
+    {
+      "id": "spatial-closet",
+      "name": "Spatial Closet",
+      "scope": "page",
+      "category": "brand-lifestyle",
+      "format": "prompt",
+      "tech_stack": [
+        "HTML5",
+        "CSS3",
+        "Vanilla JS",
+        "CSS 3D Transforms",
+        "FLIP Animation",
+        "CSS Sprite Clipping",
+        "Google Fonts"
+      ],
+      "tags": [
+        "Dashboard",
+        "Spatial Closet",
+        "AR Concept",
+        "Spatial UI",
+        "3D Perspective",
+        "FLIP Animation",
+        "CSS Sprite",
+        "Fashion E-Commerce"
+      ],
+      "recommended_ai": [
+        "Claude Fable 5.1",
+        "GPT-6 Astra",
+        "Gemini 3.8 Flash",
+        "Claude Code",
+        "Cursor"
+      ],
+      "description": {
+        "zh": "Atelia 暗胡桃木衣帽间 AR 空间购物交互首屏——零 backdrop-filter 高性能渐变玻璃窗框、斜向攀升标签药丸、2×4 透视旋转商品墙、FLIP 飞出卡片与 4×2 孤立单品雪碧图精确裁剪",
+        "en": "Atelia AR spatial closet shopping hero inside a dark-walnut walk-in closet with zero-backdrop-filter tinted glass, climbing tab pills, rotated 2x4 tile wall, FLIP pop-out card, and clipped 4x2 product sprites"
+      },
+      "author": "Community",
+      "source_url": "",
+      "path": "collection/spatial-closet",
+      "has_prompt": true,
+      "prompt_path": "collection/spatial-closet/prompt.md",
+      "has_demo": true,
+      "demo_path": "collection/spatial-closet/index.html",
       "has_preview": false,
       "preview_path": null
     },

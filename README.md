@@ -8,14 +8,14 @@
 
 ## 简介
 
-当前共收录 **88** 个条目（完整页面 **61** · 页面区块 **25** · UI 组件 **2**），其中包含 **23** 个可直接打开的 `index.html` 演示。
+当前共收录 **91** 个条目（完整页面 **64** · 页面区块 **25** · UI 组件 **2**），其中包含 **26** 个可直接打开的 `index.html` 演示。
 
 - **Prompt** — 面向 Claude、GPT、Gemini、Cursor 等 AI 编程工具的结构化提示词，复制即可生成完整网页
 - **Source Code** — 开箱即用的网页源代码，可直接运行或作为二次开发起点
 
 ## 分类导航
 
-- **完整页面**: [Landing Pages](#landing-pages) (8) · [AI, SaaS & Tech](#ai-saas-tech) (10) · [Creative, 3D & Motion](#creative-3d-motion) (9) · [Portfolio, Agency & Culture](#portfolio-agency-culture) (14) · [Brand, Commerce & Lifestyle](#brand-commerce-lifestyle) (9) · [Fintech, Mobility & Industry](#fintech-mobility-industry) (5) · [Auth, Onboarding & 404](#auth-onboarding-404) (6)
+- **完整页面**: [Landing Pages](#landing-pages) (8) · [AI, SaaS & Tech](#ai-saas-tech) (10) · [Creative, 3D & Motion](#creative-3d-motion) (10) · [Portfolio, Agency & Culture](#portfolio-agency-culture) (14) · [Brand, Commerce & Lifestyle](#brand-commerce-lifestyle) (11) · [Fintech, Mobility & Industry](#fintech-mobility-industry) (5) · [Auth, Onboarding & 404](#auth-onboarding-404) (6)
 - **页面区块**: [Hero Sections](#hero-sections) (21) · [Footer Sections](#footer-sections) (3) · [Contact Sections](#contact-sections) (1)
 - **UI 组件**: [UI Components & Effects](#ui-components-effects) (2)
 
@@ -67,6 +67,7 @@
 | [CD Box Set](collection/box-set/) | Prompt | [HTML](collection/box-set/index.html) | Fable — Five Rooms 五碟装 CD 盒装专辑全滚动叙事落地页——Three.js 光盘装盒/合盖停泊/五列微型盘/开盖弹盘与巨型 F 字插槽吞盘、Canvas 等宽粒子背景排斥绿闪动效 | - |
 | [ConSentinel](collection/consentinel/) | Prompt | - | 单文件无依赖数字安全全视口页面，--u基准设计度量、WAAPI编排入场与视口宽高比三级响应式几何 | - |
 | [Nebula Hero](collection/nebula-hero/) | Prompt | [HTML](collection/nebula-hero/index.html) | Orbit 太空探索全屏英雄落地页——1563×1006 刚性 --u 度量系统、环行星 SVG 矢量图形、9s 循环星空视频、双行文本遮罩揭示与 1.7s 入场动画 | - |
+| [Robot Jellyfish](collection/robot-jellyfish/) | Prompt | [HTML](collection/robot-jellyfish/index.html) | Medusa JF-4 仿生水母机器人 3D 现场工程拆解模拟器——零图片零模型文件纯 Three.js 程序化建模、224 节机械触手链条、25 秒循环拆解装配巡检与实时水声仪表 HUD | - |
 | [Runway Lookbook](collection/runway-lookbook/) | Prompt | [HTML](collection/runway-lookbook/index.html) | Maison Vell 时尚秀场画册全视口页面——单状态变量 p 驱动、7 阶非线性空间深度插值表、双 SVG 精准切片雪碧图与流体拖拽吸附联动 | - |
 | [Space Planet](collection/space-planet/) | Prompt | - | 单文件无依赖沉浸式宇宙天体全视口页面，三大行星高清微动视频无缝切换、--u绝对设计度量与双侧透明切片微交互 | - |
 | [Space Voyage](collection/space-voyage/) | Prompt | [HTML](collection/space-voyage/index.html) | 星球穿越门户体验——全屏视频预加载器、Canvas 假透视圆角矩形门户、指针驱动视角倾斜、帧冻结转场、Mars/Earth/Venus 状态机 | - |
@@ -104,9 +105,11 @@
 | [Camera Shop](collection/camera-shop/) | Prompt | [HTML](collection/camera-shop/index.html) | APERTURE ROW 柏林复古胶片相机商店落地页——俯视巨型旋转镜头刻度盘 Hero（6 款相机及弹簧散落配件）、右侧 3D 倾斜详情抽屉与闪光飞入购物车、9 叶片 SVG 光圈联动、三栏在售目录与预约表单 | - |
 | [Harborlux](collection/harborlux/) | Prompt | [HTML](collection/harborlux/index.html) | HARBORLUX 奢华顶层豪宅 7.4 秒电影级转场 Hero 落地页——黑漆双门中心开启、俯瞰泳池航拍运镜回拉、多层纵深视差错落沉浮、无缝循环阴雨粒子与逐字浮现巨幕标题 | - |
 | [Moo-Moo Oat Milk](collection/moo-moo-oat-milk/) | Prompt | [HTML](collection/moo-moo-oat-milk/index.html) | MOO-MOO 燕麦奶双段式品牌落地页——彩虹逐字开场、Three.js 实时 3D 屋顶牛奶盒、隐形巨轮四风味插画切换，以及奶油穹顶固定滚动叙事与吸管气泡弹出动效 | - |
+| [Pancake Café](collection/pancake-cafe/) | Prompt | [HTML](collection/pancake-cafe/index.html) | STACKS 美式酪乳松饼屋单屏固定滚动叙事落地页——三段 25fps AI 视频逐帧解码缓存与子帧混合、极坐标有机糖浆染色遮罩、三层松饼热点聚光暗化、旋转滚徽章与右侧滑动购物车 | - |
 | [Protein Bars](collection/protein-bars/) | Prompt | [HTML](collection/protein-bars/index.html) | Stride 植物蛋白棒品牌四节全屏落地页——WebGL 3D 包装纸弧形轮播、一根 3D 棒全程穿越翻转/配料飓风/精确落卡，以及三件套组合购物构建器 | - |
 | [Reelmark](collection/reelmark/) | Prompt | [HTML](collection/reelmark/index.html) | Reelmark 短视频创作者交易市场全视口落地页——1440×1080 绝对度量、内圆柱三维曲面微积分卡片轮播、单视频 5×2 图集切片复用与惯性拖拽流体动效 | - |
 | [Smoothie Slider](collection/smoothie-slider/) | Prompt | [HTML](collection/smoothie-slider/index.html) | Blendy 纯天然果汁奶昔四风味全屏轮播 Hero 落地页——马卡龙平铺色块、雪碧图精准无缝切片、实测面板遮罩擦除与层级视差进场 | - |
+| [Spatial Closet](collection/spatial-closet/) | Prompt | [HTML](collection/spatial-closet/index.html) | Atelia 暗胡桃木衣帽间 AR 空间购物交互首屏——零 backdrop-filter 高性能渐变玻璃窗框、斜向攀升标签药丸、2×4 透视旋转商品墙、FLIP 飞出卡片与 4×2 孤立单品雪碧图精确裁剪 | - |
 | [TrueEarth](collection/true-earth/) | Prompt | - | 单文件无依赖海洋保护非营利组织全视口页面，珊瑚礁航拍视频卡片、图文镂空高亮与滑入式毛玻璃抽屉导航 | - |
 | [Vertex](collection/vertex/) | Prompt | - | 单文件无依赖电商SaaS全视口页面，1172×657缩放画布、37张卡片3D透视圆环圆柱与底部发光按钮 | - |
 

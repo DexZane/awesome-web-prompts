@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STACKS · Buttermilk pancakes</title>
+<style>
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/anton/v27/1Ptgg87LROyAm3Kz-C8.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2) format('woff2');
+}
+
+:root {
+  --bg: #FAF2D8;
+  --head: #B8501A;
+  --ink: #3F2E12;
+  --muted: #8A7A5C;
+  --paper: #FFFBEF;
+  --ease: cubic-bezier(.25,.75,.2,1);
+  --u: min(100vw / 1440, 100vh / 900);
+  --screens: 12.35;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+#story {
+  position: relative;
+  height: calc(var(--screens) * 100vh);
+}
+
+#stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+#scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(22 * var(--u)) calc(40 * var(--u));
+  pointer-events: none;
+}
+
+.nav a,
+.nav button {
+  pointer-events: auto;
+}
+
+.brand {
+  font-family: 'Anton', sans-serif;
+  font-size: calc(34 * var(--u));
+  letter-spacing: .01em;
+  color: var(--head);
+  line-height: 1;
+  text-decoration: none;
+}
+
+.cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  font-size: calc(17 * var(--u));
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.badge {
+  height: calc(28 * var(--u));
+  min-width: calc(28 * var(--u));
+  padding: 0 calc(8 * var(--u));
+  border-radius: 99px;
+  background: var(--head);
+  color: #fff;
+  font-size: calc(14 * var(--u));
+  font-weight: 600;
+  letter-spacing: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .45s var(--ease);
+}
+
+.badge.bump {
+  transform: scale(1.25);
+}
+
+.beat {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.beat.on {
+  pointer-events: auto;
+}
+
+.fx {
+  opacity: 0;
+  transform: translateY(calc(14 * var(--u)));
+  transition: opacity .3s ease-out, transform .5s var(--ease);
+  pointer-events: none;
+}
+
+.beat.on .fx {
+  opacity: 1;
+  transform: none;
+}
+
+.beat.on .fx.d1 {
+  transition-delay: .05s;
+}
+
+.beat.on .fx.d2 {
+  transition-delay: .10s;
+}
+
+.beat.on .fx.d3 {
+  transition-delay: .15s;
+}
+
+.beat.on button {
+  pointer-events: auto;
+}
+
+.eyebrow {
+  font-size: calc(15 * var(--u));
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.copy {
+  font-size: calc(17.5 * var(--u));
+  font-weight: 400;
+  line-height: 1.32;
+  color: var(--ink);
+}
+
+.big {
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--head);
+  line-height: .93;
+  letter-spacing: .005em;
+}
+
+.hero-top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  top: calc(50 * var(--u));
+  width: calc(560 * var(--u));
+  text-align: center;
+}
+
+.hero-top .copy {
+  margin-top: calc(12 * var(--u));
+}
+
+.beat-top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  top: calc(72 * var(--u));
+  width: calc(520 * var(--u));
+  text-align: center;
+}
+
+.beat-top .copy {
+  margin-top: calc(12 * var(--u));
+}
+
+.hero-head {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(22 * var(--u));
+  text-align: center;
+  font-size: calc(112 * var(--u));
+}
+
+.hero-head .line {
+  display: block;
+  overflow: hidden;
+  line-height: 1.08;
+  padding-top: .02em;
+  margin-bottom: -.12em;
+}
+
+.hero-head .line span {
+  display: block;
+  transform: translateY(105%);
+  transition: transform .45s var(--ease) 0s;
+}
+
+html.loaded [data-beat="hero"].on .hero-head .line span {
+  transform: translateY(0);
+  transition: transform 1s var(--ease) 0s;
+}
+
+html.loaded [data-beat="hero"].on .hero-head .line:nth-child(2) span {
+  transition-delay: .08s;
+}
+
+.scroll-badge {
+  position: absolute;
+  left: calc(40 * var(--u));
+  bottom: calc(36 * var(--u));
+  width: calc(128 * var(--u));
+  height: calc(128 * var(--u));
+  display: grid;
+  place-items: center;
+}
+
+.scroll-badge .ring-svg {
+  width: 100%;
+  height: 100%;
+  animation: spinBadge 14s linear infinite;
+}
+
+.scroll-badge .ring-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10.6px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  fill: var(--ink);
+}
+
+.badge-core {
+  position: absolute;
+  width: calc(56 * var(--u));
+  height: calc(56 * var(--u));
+  border-radius: 50%;
+  background: var(--head);
+  display: grid;
+  place-items: center;
+  transition: transform .5s var(--ease);
+}
+
+.scroll-badge:hover .badge-core {
+  transform: scale(1.08);
+}
+
+.badge-core svg {
+  width: 44%;
+  height: 44%;
+}
+
+@keyframes spinBadge {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(26 * var(--u));
+  text-align: center;
+  font-size: calc(112 * var(--u));
+}
+
+.title.sm {
+  font-size: calc(92 * var(--u));
+}
+
+.mob-br {
+  display: none;
+}
+
+.price {
+  position: absolute;
+  right: calc(40 * var(--u));
+  top: calc(84 * var(--u));
+  text-align: right;
+}
+
+.price .num {
+  font-family: 'Anton', sans-serif;
+  font-size: calc(46 * var(--u));
+  color: var(--head);
+  line-height: 1;
+}
+
+.price .sub {
+  font-size: calc(13 * var(--u));
+  color: var(--muted);
+  margin-top: calc(6 * var(--u));
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.swatches-wrap {
+  position: absolute;
+  left: calc(40 * var(--u));
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.swatches {
+  display: flex;
+  flex-direction: column;
+  gap: calc(14 * var(--u));
+}
+
+.swatches button {
+  position: relative;
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  border-radius: 50%;
+  transition: transform .45s var(--ease);
+}
+
+.swatches button:hover {
+  transform: scale(1.12);
+}
+
+.swatches button::after {
+  content: '';
+  position: absolute;
+  inset: calc(-6 * var(--u));
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  opacity: 0;
+  transform: scale(.8);
+  transition: opacity .3s ease-out, transform .45s var(--ease);
+  pointer-events: none;
+}
+
+.swatches button[aria-pressed="true"]::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.add-btn {
+  position: absolute;
+  right: calc(40 * var(--u));
+  bottom: calc(40 * var(--u));
+  width: calc(72 * var(--u));
+  height: calc(72 * var(--u));
+  border-radius: 50%;
+  background: var(--head);
+  color: #fff;
+  font-size: calc(13 * var(--u));
+  font-weight: 700;
+  letter-spacing: .1em;
+  display: grid;
+  place-items: center;
+}
+
+.beat.on .add-btn:hover {
+  transform: scale(1.07);
+}
+
+.hotspots {
+  position: absolute;
+  inset: 0;
+}
+
+.hotspot {
+  position: absolute;
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+}
+
+.hotspot .dot {
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  border-radius: 50%;
+  background: var(--head);
+  box-shadow: 0 0 0 calc(5 * var(--u)) rgba(184,80,26,.22);
+  transition: transform .4s var(--ease);
+}
+
+.hotspot:hover .dot,
+.hotspot.active .dot {
+  transform: scale(1.25);
+}
+
+#pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, calc(-100% + 6 * var(--u)));
+  background: var(--paper);
+  border: 1px solid rgba(63,46,18,.25);
+  border-radius: 99px;
+  padding: calc(6 * var(--u)) calc(14 * var(--u));
+  font-size: calc(13 * var(--u));
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  z-index: 12;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease-out, transform .45s var(--ease);
+}
+
+#pill.on {
+  opacity: 1;
+  transform: translate(-50%, -100%);
+}
+
+/* Cart drawer & veil */
+.veil {
+  position: fixed;
+  inset: 0;
+  background: rgba(184,80,26,.18);
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .45s ease;
+}
+
+body.cart-open .veil {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(420px, 92vw);
+  background: var(--paper);
+  z-index: 41;
+  padding: 28px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(102%);
+  transition: transform .65s cubic-bezier(.3,0,.15,1);
+}
+
+body.cart-open .drawer {
+  transform: translateX(0);
+}
+
+.drawer-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawer-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 34px;
+  font-weight: 400;
+  color: var(--head);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.drawer-close {
+  position: fixed;
+  top: 24px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  font-size: 22px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+
+.drawer-list {
+  flex: 1;
+  margin-top: 22px;
+  overflow-y: auto;
+}
+
+.drawer-empty {
+  font-size: 15px;
+  color: var(--muted);
+  padding: 18px 0;
+}
+
+.cart-row {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(63,46,18,.14);
+}
+
+.cart-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  background-color: var(--bg);
+  background-size: 330% auto;
+  background-position: 50% 64%;
+  background-repeat: no-repeat;
+}
+
+.cart-name {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.cart-variant {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.cart-price {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.drawer-foot {
+  border-top: 1px solid rgba(63,46,18,.14);
+}
+
+.drawer-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 16px 0;
+}
+
+.checkout-btn {
+  width: 100%;
+  height: 52px;
+  border-radius: 99px;
+  background: var(--head);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+  :root {
+    --u: calc(100vw / 430);
+  }
+
+  .nav {
+    padding: 16px 20px;
+  }
+
+  .brand {
+    font-size: 30px;
+  }
+
+  .cart-btn {
+    font-size: 14px;
+  }
+
+  .badge {
+    height: 24px;
+    min-width: 24px;
+    font-size: 12px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+  }
+
+  .copy {
+    font-size: 15px;
+  }
+
+  .hero-top,
+  .beat-top {
+    top: 72px;
+    width: calc(100vw - 40px);
+  }
+
+  .hero-head,
+  .title {
+    font-size: min(19vw, 104px);
+    bottom: max(28px, 4vh);
+  }
+
+  .title.sm {
+    font-size: min(11vw, 64px);
+  }
+
+  .mob-br {
+    display: inline;
+  }
+
+  .scroll-badge {
+    width: 92px;
+    height: 92px;
+    left: auto;
+    right: 18px;
+    bottom: auto;
+    top: calc(100vh - max(28px, 4vh) - 2 * min(19vw, 104px) - 110px);
+  }
+
+  .badge-core {
+    width: 40px;
+    height: 40px;
+  }
+
+  .price {
+    top: auto;
+    right: 20px;
+    bottom: calc(max(28px, 4vh) + min(19vw, 104px) + 22px);
+  }
+
+  .price .num {
+    font-size: 30px;
+  }
+
+  .price .sub {
+    font-size: 11px;
+  }
+
+  .swatches-wrap {
+    left: auto;
+    right: 20px;
+    top: auto;
+    bottom: calc(max(28px, 4vh) + min(19vw, 104px) + 22px + 92px);
+    transform: none;
+  }
+
+  .swatches {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .swatches button {
+    width: 28px;
+    height: 28px;
+  }
+
+  .add-btn {
+    width: 60px;
+    height: 60px;
+    right: auto;
+    left: 20px;
+    bottom: calc(max(28px, 4vh) + min(19vw, 104px) + 22px);
+    font-size: 11px;
+  }
+
+  #pill {
+    font-size: 11px;
+    padding: 5px 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+  .hero-head .line span {
+    transform: translateY(0) !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<section id="story">
+  <div id="stage">
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <header class="nav">
+      <a class="brand" href="./">STACKS</a>
+      <button class="cart-btn" type="button" id="openCart">
+        CART <span class="badge" id="cartBadge">0</span>
+      </button>
+    </header>
+
+    <!-- Beat 0: hero -->
+    <div class="beat on" data-beat="hero">
+      <div class="hero-top">
+        <p class="eyebrow fx">STACKS · BUTTERMILK PANCAKES</p>
+        <p class="copy fx d1">Two thick buttermilk rounds, slow-cooked on cast iron. Pour on the honey, sit back, stay a while.</p>
+      </div>
+
+      <button class="scroll-badge fx d2" type="button" id="scrollDown" aria-label="Scroll down">
+        <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <path id="badgePath" d="M 60,60 m -47,0 a 47,47 0 1,1 94,0 a 47,47 0 1,1 -94,0"/>
+          </defs>
+          <text class="ring-text">
+            <textPath href="#badgePath">ONE MORE BITE · SCROLL · ONE MORE BITE · SCROLL ·</textPath>
+          </text>
+        </svg>
+        <span class="badge-core" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <polyline points="6 13 12 19 18 13"/>
+          </svg>
+        </span>
+      </button>
+
+      <h1 class="big hero-head" aria-label="Hard to say no to.">
+        <span class="line"><span>HARD TO</span></span>
+        <span class="line"><span>SAY NO TO.</span></span>
+      </h1>
+    </div>
+
+    <!-- Beat 2: your turn -->
+    <div class="beat" data-beat="turn">
+      <h2 class="big title fx">YOUR TURN.</h2>
+    </div>
+
+    <!-- Beat 3: the double -->
+    <div class="beat" data-beat="two">
+      <div class="beat-top">
+        <p class="eyebrow fx">STACKS · THE DOUBLE</p>
+        <p class="copy fx d1">Two buttermilk rounds, butter on top. Pick a syrup and watch it soak right through.</p>
+      </div>
+
+      <div class="price fx d1">
+        <p class="num">€12.90</p>
+        <p class="sub">PER STACK · SERVES ONE</p>
+      </div>
+
+      <div class="swatches-wrap">
+        <div class="swatches fx d2" role="group" aria-label="Syrup">
+          <button type="button" data-syrup="honey" aria-label="Honey" aria-pressed="true" style="background:#F2C13F"></button>
+          <button type="button" data-syrup="vanilla" aria-label="Vanilla cream" aria-pressed="false" style="background:#E9D9C6"></button>
+          <button type="button" data-syrup="straw" aria-label="Strawberry" aria-pressed="false" style="background:#F4ACBB"></button>
+          <button type="button" data-syrup="cocoa" aria-label="Cocoa maple" aria-pressed="false" style="background:#8D5433"></button>
+        </div>
+      </div>
+
+      <button class="add-btn fx d3" type="button" data-add="two">ADD</button>
+      <h2 class="big title fx">STACKS TWO.</h2>
+    </div>
+
+    <!-- Beat 5: one more -->
+    <div class="beat" data-beat="more">
+      <div class="beat-top">
+        <p class="eyebrow fx">STACKS · THE TRIPLE</p>
+        <p class="copy fx d1">A third round, dropped on warm. Same honey, more of it. No regrets, no leftovers.</p>
+      </div>
+
+      <div class="price fx d1">
+        <p class="num">€16.40</p>
+        <p class="sub">PER STACK · SERVES ONE, BARELY</p>
+      </div>
+
+      <div class="hotspots fx d2">
+        <button class="hotspot" type="button" data-band="0" aria-label="Top pancake"><span class="dot"></span></button>
+        <button class="hotspot" type="button" data-band="1" aria-label="Middle pancake"><span class="dot"></span></button>
+        <button class="hotspot" type="button" data-band="2" aria-label="Bottom pancake"><span class="dot"></span></button>
+      </div>
+
+      <div id="pill" role="status" aria-live="polite"></div>
+
+      <button class="add-btn fx d3" type="button" data-add="more">ADD</button>
+      <h2 class="big title fx">ONE MORE.</h2>
+    </div>
+
+    <!-- Beat 7: told you -->
+    <div class="beat" data-beat="told">
+      <div class="price fx d1">
+        <p class="num">€16.40</p>
+        <p class="sub">PER STACK · SERVES ONE, BARELY</p>
+      </div>
+
+      <button class="add-btn fx d2" type="button" data-add="told">ADD</button>
+      <h2 class="big title sm fx">TOLD YOU.<br class="mob-br"> HARD TO SAY NO TO.</h2>
+    </div>
+  </div>
+</section>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" aria-label="Cart">
+  <div class="drawer-head">
+    <h2 class="drawer-title">CART</h2>
+    <button class="drawer-close" type="button" id="closeCart" aria-label="Close cart">✕</button>
+  </div>
+  <div class="drawer-list" id="cartList">
+    <p class="drawer-empty">Nothing on the plate yet.</p>
+  </div>
+  <div class="drawer-foot">
+    <div class="drawer-total">
+      <span>TOTAL</span>
+      <span id="cartTotal">€0.00</span>
+    </div>
+    <button class="checkout-btn" type="button" id="checkoutBtn">CHECKOUT</button>
+  </div>
+</aside>
+
+<script>
+(() => {
+  const STILLS = {
+    hero:    'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261201_064826_180e5be9-7b69-4397-b0bd-d42953e9bc8b.png&w=1920&q=85',
+    honey:   'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261201_064900_a814f648-5361-4144-8702-5565b0a058fe.png&w=1920&q=85',
+    vanilla: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261201_064938_9e351d09-258e-4b7c-bfef-c8ab63ce88c9.png&w=1920&q=85',
+    straw:   'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261201_064942_0eb4000d-6ed7-41c4-87c4-7c9a757fc0c6.png&w=1920&q=85',
+    cocoa:   'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261201_064946_f0d3ce72-1fae-423a-8000-889dd3cceae5.png&w=1920&q=85',
+    three:   'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261201_064950_55427a9a-006f-4ddd-a99f-02659141874a.png&w=1920&q=85',
+    seated:  'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261201_065031_edb169b4-37d5-4e4e-bb5f-94a23adad1b4.png&w=1920&q=85',
+  };
+
+  const CLIPS = [
+    {
+      url: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261201_071946_40ed96f8-fbe7-46a9-96bd-b30b1275eb54.mp4',
+      lastFrame: 105,
+      startStill: 'hero',
+      endStill: 'honey',
+    },
+    {
+      url: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261201_065031_63806a5c-4d8e-455c-b359-1b564cb85bdd.mp4',
+      lastFrame: 72,
+      startStill: 'honey',
+      endStill: 'three',
+    },
+    {
+      url: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261201_065112_8bec2082-ad59-4ac7-9821-9ae353a54f5c.mp4',
+      lastFrame: 70,
+      startStill: 'three',
+      endStill: 'seated',
+    },
+  ];
+
+  const SEGMENTS = [
+    { key: 'hero', len: 0.35, start: 0,     end: 0.35 },
+    { key: 'c1',   len: 2.6,  start: 0.35,  end: 2.95,  clip: 0, lastFrame: 105 },
+    { key: 'turn', len: 1.0,  start: 2.95,  end: 3.95 },
+    { key: 'two',  len: 1.8,  start: 3.95,  end: 5.75 },
+    { key: 'c2',   len: 1.5,  start: 5.75,  end: 7.25,  clip: 1, lastFrame: 72 },
+    { key: 'more', len: 1.8,  start: 7.25,  end: 9.05 },
+    { key: 'c3',   len: 1.4,  start: 9.05,  end: 10.45, clip: 2, lastFrame: 70 },
+    { key: 'told', len: 0.9,  start: 10.45, end: 11.35 },
+  ];
+  const TOTAL = 11.35;
+
+  const SYRUP_NAMES = {
+    honey: 'Honey',
+    vanilla: 'Vanilla cream',
+    straw: 'Strawberry',
+    cocoa: 'Cocoa maple',
+  };
+
+  const BANDS = [
+    { x: 1112, y: 470, yMin: 360, yMax: 578, label: 'FRESH OFF THE GRIDDLE' },
+    { x: 770,  y: 640, yMin: 578, yMax: 688, label: 'BUTTERMILK ROUND' },
+    { x: 1150, y: 752, yMin: 688, yMax: 800, label: 'HONEY SOAKED' },
+  ];
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.documentElement.style.setProperty('--screens', String(TOTAL + 1));
+
+  const storyEl = document.getElementById('story');
+  const stageEl = document.getElementById('stage');
+  const canvas = document.getElementById('scene');
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const pillEl = document.getElementById('pill');
+
+  const beatEls = {};
+  document.querySelectorAll('.beat[data-beat]').forEach(el => {
+    beatEls[el.dataset.beat] = el;
+  });
+  const hotspotBtns = Array.from(document.querySelectorAll('.hotspot'));
+  const swatchBtns = Array.from(document.querySelectorAll('.swatches button'));
+
+  let W = 0;
+  let H = 0;
+  let dpr = 1;
+  let needsRedraw = true;
+
+  function resizeCanvas() {
+    W = stageEl.clientWidth || window.innerWidth;
+    H = stageEl.clientHeight || window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.round(W * dpr));
+    canvas.height = Math.max(1, Math.round(H * dpr));
+    needsRedraw = true;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  // Image stills
+  const stills = {};
+  let loadedFlag = false;
+  function markLoaded() {
+    if (loadedFlag) return;
+    loadedFlag = true;
+    requestAnimationFrame(() => document.documentElement.classList.add('loaded'));
+  }
+  setTimeout(markLoaded, 1800);
+
+  Object.entries(STILLS).forEach(([key, url]) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      stills[key] = img;
+      if (key === 'hero') markLoaded();
+      needsRedraw = true;
+    };
+    img.src = url;
+  });
+
+  // Frame caches per clip
+  const frameCache = CLIPS.map(c => new Array(c.lastFrame + 1).fill(null));
+
+  async function cacheAllClips() {
+    if (reducedMotion) return;
+    const maxCW = window.innerWidth < 700 ? 960 : 1280;
+    const rawCW = Math.round(Math.max(window.innerWidth, window.innerHeight * 16 / 9) * Math.min(2, window.devicePixelRatio || 1));
+    const CW = clamp(rawCW, 854, maxCW);
+    const CH = Math.round(CW * 9 / 16);
+
+    const workCanvas = document.createElement('canvas');
+    workCanvas.width = CW;
+    workCanvas.height = CH;
+    const workCtx = workCanvas.getContext('2d', { alpha: false });
+
+    for (let cIdx = 0; cIdx < CLIPS.length; cIdx++) {
+      await cacheSingleClip(cIdx, CLIPS[cIdx], CW, CH, workCanvas, workCtx);
+    }
+  }
+
+  function grabFrame(video, idx, cache, workCanvas, workCtx, CW, CH) {
+    if (idx < 0 || idx >= cache.length || cache[idx]) return;
+    workCtx.drawImage(video, 0, 0, CW, CH);
+    workCanvas.toBlob(blob => {
+      if (!blob || cache[idx]) return;
+      const objUrl = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        const done = () => {
+          cache[idx] = img;
+          needsRedraw = true;
+        };
+        if (img.decode) img.decode().then(done, done);
+        else done();
+      };
+      img.src = objUrl;
+    }, 'image/jpeg', 0.88);
+  }
+
+  function seekTo(video, time) {
+    return new Promise(resolve => {
+      const onSeeked = () => {
+        video.removeEventListener('seeked', onSeeked);
+        resolve();
+      };
+      video.addEventListener('seeked', onSeeked);
+      video.currentTime = time;
+    });
+  }
+
+  async function cacheSingleClip(cIdx, clip, CW, CH, workCanvas, workCtx) {
+    const cache = frameCache[cIdx];
+    const video = document.createElement('video');
+    video.muted = true;
+    video.playsInline = true;
+    video.crossOrigin = 'anonymous';
+    video.preload = 'auto';
+    video.src = clip.url;
+
+    try {
+      await new Promise((resolve, reject) => {
+        if (video.readyState >= 1) return resolve();
+        const ok = () => { cleanup(); resolve(); };
+        const err = () => { cleanup(); reject(new Error('Video load failed')); };
+        const t = setTimeout(() => { cleanup(); resolve(); }, 15000);
+        function cleanup() {
+          clearTimeout(t);
+          video.removeEventListener('loadeddata', ok);
+          video.removeEventListener('error', err);
+        }
+        video.addEventListener('loadeddata', ok);
+        video.addEventListener('error', err);
+        video.load();
+      });
+
+      if ('requestVideoFrameCallback' in video) {
+        await new Promise(resolve => {
+          let finished = false;
+          let rvfcId = null;
+          const finish = () => {
+            if (finished) return;
+            finished = true;
+            clearTimeout(safetyTimer);
+            if (rvfcId !== null && video.cancelVideoFrameCallback) {
+              try { video.cancelVideoFrameCallback(rvfcId); } catch (_) {}
+            }
+            video.removeEventListener('ended', finish);
+            video.pause();
+            resolve();
+          };
+          const safetyTimer = setTimeout(finish, 20000);
+          video.addEventListener('ended', finish);
+
+          const step = (_now, meta) => {
+            if (finished) return;
+            const idx = Math.round(meta.mediaTime * 25);
+            grabFrame(video, clamp(idx, 0, clip.lastFrame), cache, workCanvas, workCtx, CW, CH);
+            if (meta.mediaTime * 25 >= clip.lastFrame + 0.5 || video.ended) {
+              finish();
+              return;
+            }
+            rvfcId = video.requestVideoFrameCallback(step);
+          };
+
+          rvfcId = video.requestVideoFrameCallback(step);
+          video.play().catch(finish);
+        });
+      }
+
+      // Fill any missing slots via seeking
+      video.pause();
+      for (let n = 0; n <= clip.lastFrame; n++) {
+        if (!cache[n]) {
+          await seekTo(video, (n + 0.5) / 25);
+          grabFrame(video, n, cache, workCanvas, workCtx, CW, CH);
+        }
+      }
+    } catch (_) {
+      // Stills remain as graceful fallback
+    } finally {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
+  }
+
+  cacheAllClips();
+
+  // Stage rect & feathering
+  function getStageRect() {
+    let s, w, h, x, y;
+    if (W / H >= 1.15 && W > 820) {
+      s = (0.92 * H) / 1080;
+      w = 1920 * s;
+      h = 1080 * s;
+      x = (W - w) / 2;
+      y = (H - h) / 2 - 0.035 * H;
+    } else {
+      const k = W < 600 ? 2.45 : 1.95;
+      s = Math.min((W * k) / 1920, (H * 1.05) / 1080);
+      w = 1920 * s;
+      h = 1080 * s;
+      x = (W - w) / 2;
+      y = (H - h) / 2;
+    }
+    return { x, y, w, h, s };
+  }
+
+  function featherEdges(R) {
+    if (R.x > 0) {
+      const fw = R.w * 0.20;
+      const g = ctx.createLinearGradient(R.x, 0, R.x + fw, 0);
+      g.addColorStop(0, '#FAF2D8');
+      g.addColorStop(1, 'rgba(250,242,216,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(R.x - 1, R.y - 1, fw + 1, R.h + 2);
+    }
+    if (R.x + R.w < W) {
+      const fw = R.w * 0.20;
+      const rx = R.x + R.w;
+      const g = ctx.createLinearGradient(rx - fw, 0, rx, 0);
+      g.addColorStop(0, 'rgba(250,242,216,0)');
+      g.addColorStop(1, '#FAF2D8');
+      ctx.fillStyle = g;
+      ctx.fillRect(rx - fw, R.y - 1, fw + 1, R.h + 2);
+    }
+    if (R.y > 0) {
+      const fh = R.h * 0.08;
+      const g = ctx.createLinearGradient(0, R.y, 0, R.y + fh);
+      g.addColorStop(0, '#FAF2D8');
+      g.addColorStop(1, 'rgba(250,242,216,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(R.x - 1, R.y - 1, R.w + 2, fh + 1);
+    }
+    if (R.y + R.h < H) {
+      const fh = R.h * 0.08;
+      const by = R.y + R.h;
+      const g = ctx.createLinearGradient(0, by - fh, 0, by);
+      g.addColorStop(0, 'rgba(250,242,216,0)');
+      g.addColorStop(1, '#FAF2D8');
+      ctx.fillStyle = g;
+      ctx.fillRect(R.x - 1, by - fh, R.w + 2, fh + 1);
+    }
+  }
+
+  function findNearestFrame(arr, idx) {
+    if (!arr) return null;
+    if (arr[idx]) return arr[idx];
+    for (let d = 1; d <= 11; d++) {
+      if (idx - d >= 0 && arr[idx - d]) return arr[idx - d];
+      if (idx + d < arr.length && arr[idx + d]) return arr[idx + d];
+    }
+    return null;
+  }
+
+  function drawFrameImage(img, R) {
+    if (!img) return;
+    ctx.drawImage(img, R.x, R.y, R.w, R.h);
+  }
+
+  function drawScrubbedClip(clipIdx, p, R) {
+    const clip = CLIPS[clipIdx];
+    const cache = frameCache[clipIdx];
+    const f = clamp(p, 0, 1) * clip.lastFrame;
+    const lo = Math.floor(f);
+    const hi = Math.min(clip.lastFrame, lo + 1);
+    const frac = f - lo;
+
+    const imgA = findNearestFrame(cache, lo);
+    const imgB = findNearestFrame(cache, hi);
+
+    if (imgA) {
+      drawFrameImage(imgA, R);
+      if (imgB && imgB !== imgA && frac > 0.002) {
+        ctx.save();
+        ctx.globalAlpha = frac;
+        drawFrameImage(imgB, R);
+        ctx.restore();
+      }
+      return;
+    }
+    if (imgB) {
+      drawFrameImage(imgB, R);
+      return;
+    }
+    drawFrameImage(stills[p < 0.5 ? clip.startStill : clip.endStill], R);
+  }
+
+  // Syrup dye compositing
+  let currentSyrup = 'honey';
+  const dye = {
+    active: false,
+    from: 'honey',
+    to: 'honey',
+    startTime: 0,
+    dur: 760,
+    seed: 0,
+  };
+
+  const maskCanvas = document.createElement('canvas');
+  const maskCtx = maskCanvas.getContext('2d');
+  const compCanvas = document.createElement('canvas');
+  const compCtx = compCanvas.getContext('2d');
+
+  function setPressedSwatch(syrup) {
+    swatchBtns.forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.syrup === syrup));
+    });
+  }
+
+  function resetSyrupToHoney() {
+    currentSyrup = 'honey';
+    dye.active = false;
+    dye.from = 'honey';
+    dye.to = 'honey';
+    setPressedSwatch('honey');
+    needsRedraw = true;
+  }
+
+  swatchBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.syrup;
+      if (!next) return;
+      if (reducedMotion) {
+        currentSyrup = next;
+        dye.active = false;
+        setPressedSwatch(next);
+        needsRedraw = true;
+        return;
+      }
+      let fromKey = currentSyrup;
+      if (dye.active) {
+        const elapsed = performance.now() - dye.startTime;
+        fromKey = elapsed / dye.dur >= 0.5 ? dye.to : dye.from;
+      }
+      if (next === fromKey && !dye.active) return;
+      currentSyrup = next;
+      dye.active = true;
+      dye.from = fromKey;
+      dye.to = next;
+      dye.startTime = performance.now();
+      dye.seed = Math.random() * Math.PI * 2;
+      setPressedSwatch(next);
+      needsRedraw = true;
+    });
+  });
+
+  function drawDyeScene(now, R) {
+    if (!dye.active) {
+      drawFrameImage(stills[currentSyrup] || stills.honey, R);
+      return;
+    }
+    const t = clamp((now - dye.startTime) / dye.dur, 0, 1);
+    const fromImg = stills[dye.from] || stills.honey;
+    const toImg = stills[dye.to] || stills.honey;
+
+    drawFrameImage(fromImg, R);
+
+    const cw = Math.max(1, Math.round(R.w * dpr));
+    const ch = Math.max(1, Math.round(R.h * dpr));
+    const mw = Math.max(1, Math.round(cw / 3));
+    const mh = Math.max(1, Math.round(ch / 3));
+
+    if (maskCanvas.width !== mw || maskCanvas.height !== mh) {
+      maskCanvas.width = mw;
+      maskCanvas.height = mh;
+    }
+    if (compCanvas.width !== cw || compCanvas.height !== ch) {
+      compCanvas.width = cw;
+      compCanvas.height = ch;
+    }
+
+    const e = t * (1.15 - 0.15 * t);
+    const baseR = 0.185 * mw * e;
+    const cx = mw * 0.5;
+    const cy = mh * 0.60;
+    const blurPx = Math.max(2, 0.012 * mw);
+
+    maskCtx.clearRect(0, 0, mw, mh);
+    maskCtx.save();
+    maskCtx.filter = `blur(${blurPx}px)`;
+    maskCtx.fillStyle = '#ffffff';
+    maskCtx.beginPath();
+    for (let i = 0; i < 72; i++) {
+      const a = (i / 72) * Math.PI * 2;
+      const wobble = 1
+        + 0.16 * Math.sin(5 * a + dye.seed + 5 * t)
+        + 0.09 * Math.sin(9 * a - 1.7 * dye.seed - 3.4 * t)
+        + 0.05 * Math.sin(14 * a + 0.6 * dye.seed);
+      const r = baseR * wobble;
+      const px = cx + Math.cos(a) * r * 1.25;
+      const py = cy + Math.sin(a) * r * 0.9;
+      if (i === 0) maskCtx.moveTo(px, py);
+      else maskCtx.lineTo(px, py);
+    }
+    maskCtx.closePath();
+    maskCtx.fill();
+    maskCtx.restore();
+
+    if (toImg) {
+      compCtx.globalCompositeOperation = 'source-over';
+      compCtx.clearRect(0, 0, cw, ch);
+      compCtx.drawImage(toImg, 0, 0, cw, ch);
+      compCtx.globalCompositeOperation = 'destination-in';
+      compCtx.drawImage(maskCanvas, 0, 0, cw, ch);
+      compCtx.globalCompositeOperation = 'source-over';
+      ctx.drawImage(compCanvas, R.x, R.y, R.w, R.h);
+    }
+
+    if (t >= 1) {
+      dye.active = false;
+    }
+    needsRedraw = true;
+  }
+
+  // Beat 5 hover dimming & hotspots
+  let hoverBand = -1;
+  let lastDimBand = -1;
+  let dim = 0;
+  let activeBeat = 'hero';
+
+  function updateHotspotsAndPill(R) {
+    hotspotBtns.forEach((btn, idx) => {
+      const b = BANDS[idx];
+      btn.style.left = `${R.x + (b.x / 1920) * R.w}px`;
+      btn.style.top = `${R.y + (b.y / 1080) * R.h}px`;
+      btn.classList.toggle('active', activeBeat === 'more' && hoverBand === idx);
+    });
+
+    if (activeBeat === 'more' && hoverBand >= 0) {
+      const b = BANDS[hoverBand];
+      const cx = R.x + (962.5 / 1920) * R.w;
+      const ty = R.y + (b.yMin / 1080) * R.h + 6;
+      pillEl.style.left = `${cx}px`;
+      pillEl.style.top = `${ty}px`;
+      if (pillEl.textContent !== b.label) pillEl.textContent = b.label;
+      pillEl.classList.add('on');
+    } else {
+      pillEl.classList.remove('on');
+    }
+  }
+
+  function setHoverBand(idx) {
+    if (hoverBand === idx) return;
+    hoverBand = idx;
+    if (idx >= 0) lastDimBand = idx;
+    needsRedraw = true;
+  }
+
+  hotspotBtns.forEach(btn => {
+    const idx = Number(btn.dataset.band);
+    btn.addEventListener('mouseenter', () => setHoverBand(idx));
+    btn.addEventListener('mouseleave', () => {
+      if (hoverBand === idx) setHoverBand(-1);
+    });
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      setHoverBand(hoverBand === idx ? -1 : idx);
+    });
+  });
+
+  stageEl.addEventListener('mousemove', e => {
+    if (activeBeat !== 'more') return;
+    if (e.target && e.target.closest('.hotspot')) return;
+    const rect = stageEl.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    const R = getStageRect();
+    const fx = ((mx - R.x) / R.w) * 1920;
+    const fy = ((my - R.y) / R.h) * 1080;
+    if (fx >= 680 && fx <= 1245 && fy >= 360 && fy <= 800) {
+      const idx = fy < 578 ? 0 : fy < 688 ? 1 : 2;
+      setHoverBand(idx);
+    } else {
+      setHoverBand(-1);
+    }
+  });
+
+  stageEl.addEventListener('mouseleave', () => setHoverBand(-1));
+
+  // Scroll tracking & beats
+  let target = 0;
+  let shown = 0;
+  let lastTargetRead = -1;
+
+  function computeTarget() {
+    const maxScroll = storyEl.offsetHeight - window.innerHeight;
+    if (maxScroll <= 0) return 0;
+    const top = storyEl.getBoundingClientRect().top;
+    return clamp(-top / maxScroll, 0, 1) * TOTAL;
+  }
+
+  function getBeatForTarget(t) {
+    if (t < 0.35 + 0.10 * 2.6) return 'hero';
+    if (t >= 2.95 - 0.06 * 2.6 && t < 3.95 - 0.25 * 1.0) return 'turn';
+    if (t >= 3.95 && t < 5.75 + 0.08 * 1.5) return 'two';
+    if (t >= 7.25 - 0.04 * 1.5 && t < 9.05 + 0.08 * 1.4) return 'more';
+    if (t >= 10.45 - 0.08 * 1.4) return 'told';
+    return null;
+  }
+
+  function applyBeat(next) {
+    if (next === activeBeat) return;
+    if (activeBeat && beatEls[activeBeat]) {
+      beatEls[activeBeat].classList.remove('on');
+    }
+    activeBeat = next;
+    if (activeBeat && beatEls[activeBeat]) {
+      beatEls[activeBeat].classList.add('on');
+    }
+    if (activeBeat !== 'more') {
+      hoverBand = -1;
+      pillEl.classList.remove('on');
+    }
+    needsRedraw = true;
+  }
+
+  window.addEventListener('scroll', () => {
+    needsRedraw = true;
+  }, { passive: true });
+
+  // Scroll down badge
+  document.getElementById('scrollDown').addEventListener('click', () => {
+    const maxScroll = storyEl.offsetHeight - window.innerHeight;
+    const y = (2.95 / TOTAL) * maxScroll;
+    window.scrollTo({ top: y, behavior: reducedMotion ? 'auto' : 'smooth' });
+  });
+
+  // Cart drawer logic
+  const cart = [];
+  const badgeEl = document.getElementById('cartBadge');
+  const cartListEl = document.getElementById('cartList');
+  const cartTotalEl = document.getElementById('cartTotal');
+
+  function openCart() {
+    document.body.classList.add('cart-open');
+  }
+  function closeCart() {
+    document.body.classList.remove('cart-open');
+  }
+
+  document.getElementById('openCart').addEventListener('click', openCart);
+  document.getElementById('closeCart').addEventListener('click', closeCart);
+  document.getElementById('veil').addEventListener('click', closeCart);
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeCart();
+  });
+
+  function renderCart() {
+    badgeEl.textContent = String(cart.length);
+    if (cart.length === 0) {
+      cartListEl.innerHTML = '<p class="drawer-empty">Nothing on the plate yet.</p>';
+      cartTotalEl.textContent = '€0.00';
+      return;
+    }
+    let sum = 0;
+    cartListEl.innerHTML = '';
+    cart.forEach(item => {
+      sum += item.price;
+      const row = document.createElement('div');
+      row.className = 'cart-row';
+
+      const thumb = document.createElement('div');
+      thumb.className = 'cart-thumb';
+      thumb.style.backgroundImage = `url("${STILLS[item.thumb]}")`;
+
+      const info = document.createElement('div');
+      const name = document.createElement('div');
+      name.className = 'cart-name';
+      name.textContent = item.name;
+      const variant = document.createElement('div');
+      variant.className = 'cart-variant';
+      variant.textContent = item.variant;
+      info.appendChild(name);
+      info.appendChild(variant);
+
+      const price = document.createElement('div');
+      price.className = 'cart-price';
+      price.textContent = `€${item.price.toFixed(2)}`;
+
+      row.appendChild(thumb);
+      row.appendChild(info);
+      row.appendChild(price);
+      cartListEl.appendChild(row);
+    });
+    cartTotalEl.textContent = `€${sum.toFixed(2)}`;
+  }
+
+  let bumpTimer = null;
+  document.querySelectorAll('[data-add]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const kind = btn.dataset.add;
+      if (kind === 'two') {
+        cart.push({
+          name: 'STACKS TWO',
+          variant: `${SYRUP_NAMES[currentSyrup]} · 2 rounds`,
+          price: 12.90,
+          thumb: currentSyrup,
+        });
+      } else {
+        cart.push({
+          name: 'STACKS ONE MORE',
+          variant: 'Honey · 3 rounds',
+          price: 16.40,
+          thumb: 'three',
+        });
+      }
+      renderCart();
+      badgeEl.classList.add('bump');
+      clearTimeout(bumpTimer);
+      bumpTimer = setTimeout(() => badgeEl.classList.remove('bump'), 300);
+      openCart();
+    });
+  });
+
+  document.getElementById('checkoutBtn').addEventListener('click', () => {
+    if (cart.length === 0) return;
+    cart.length = 0;
+    renderCart();
+    closeCart();
+  });
+
+  // Render loop
+  let lastTime = performance.now();
+
+  function render(now) {
+    requestAnimationFrame(render);
+    const dt = Math.min(now - lastTime, 64);
+    lastTime = now;
+
+    target = computeTarget();
+    if (Math.abs(target - lastTargetRead) > 0.0001) {
+      lastTargetRead = target;
+      needsRedraw = true;
+    }
+
+    const factor = reducedMotion ? 1 : 1 - Math.exp(-dt / 150);
+    if (Math.abs(target - shown) > 0.0005) {
+      shown += (target - shown) * factor;
+      if (Math.abs(target - shown) <= 0.0005) shown = target;
+      needsRedraw = true;
+    } else if (shown !== target) {
+      shown = target;
+      needsRedraw = true;
+    }
+
+    applyBeat(getBeatForTarget(target));
+
+    if (shown >= 5.75 + 0.02 && (currentSyrup !== 'honey' || dye.active)) {
+      resetSyrupToHoney();
+    }
+
+    const dimTarget = activeBeat === 'more' && hoverBand >= 0 ? 1 : 0;
+    const dimStep = reducedMotion ? 1 : 1 - Math.pow(0.82, dt / 16.667);
+    if (Math.abs(dimTarget - dim) > 0.003) {
+      dim += (dimTarget - dim) * dimStep;
+      if (Math.abs(dimTarget - dim) <= 0.003) dim = dimTarget;
+      needsRedraw = true;
+    } else if (dim !== dimTarget) {
+      dim = dimTarget;
+      needsRedraw = true;
+    }
+
+    if (dye.active) needsRedraw = true;
+    if (!needsRedraw) return;
+    needsRedraw = false;
+
+    const R = getStageRect();
+    updateHotspotsAndPill(R);
+
+    ctx.save();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = '#FAF2D8';
+    ctx.fillRect(0, 0, W, H);
+
+    if (shown <= 0.35) {
+      drawFrameImage(stills.hero, R);
+    } else if (shown < 2.95) {
+      drawScrubbedClip(0, (shown - 0.35) / 2.6, R);
+    } else if (shown < 5.75) {
+      if (currentSyrup !== 'honey' || dye.active) {
+        drawDyeScene(now, R);
+      } else {
+        drawFrameImage(stills.honey, R);
+      }
+    } else if (shown < 7.25) {
+      drawScrubbedClip(1, (shown - 5.75) / 1.5, R);
+    } else if (shown < 9.05) {
+      const held = findNearestFrame(frameCache[1], CLIPS[1].lastFrame);
+      drawFrameImage(held || stills.three, R);
+    } else if (shown < 10.45) {
+      drawScrubbedClip(2, (shown - 9.05) / 1.4, R);
+    } else {
+      const held = findNearestFrame(frameCache[2], CLIPS[2].lastFrame);
+      drawFrameImage(held || stills.seated, R);
+    }
+
+    featherEdges(R);
+
+    if (dim > 0.002 && lastDimBand >= 0) {
+      const b = BANDS[lastDimBand];
+      const sx = fx => R.x + (fx / 1920) * R.w;
+      const sy = fy => R.y + (fy / 1080) * R.h;
+      const sw = fw => (fw / 1920) * R.w;
+      const sh = fh => (fh / 1080) * R.h;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(sx(540), sy(330), sw(1385 - 540), sh(860 - 330));
+      ctx.rect(sx(680), sy(b.yMin), sw(1245 - 680), sh(b.yMax - b.yMin));
+      ctx.fillStyle = `rgba(250,242,216,${0.55 * dim})`;
+      ctx.fill('evenodd');
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>

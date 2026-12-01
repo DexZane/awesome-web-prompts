@@ -8,14 +8,14 @@
 
 ## About
 
-Currently curating **88** entries (**61** Full Pages · **25** Page Sections · **2** UI Components), including **23** runnable `index.html` demos.
+Currently curating **91** entries (**64** Full Pages · **25** Page Sections · **2** UI Components), including **26** runnable `index.html` demos.
 
 - **Prompt** — Structured instructions for AI coding tools (Claude, GPT, Gemini, Cursor) to generate complete web UIs
 - **Source Code** — Ready-to-run web implementations you can preview directly or build upon
 
 ## Categories
 
-- **Full Pages**: [Landing Pages](#landing-pages) (8) · [AI, SaaS & Tech](#ai-saas-tech) (10) · [Creative, 3D & Motion](#creative-3d-motion) (9) · [Portfolio, Agency & Culture](#portfolio-agency-culture) (14) · [Brand, Commerce & Lifestyle](#brand-commerce-lifestyle) (9) · [Fintech, Mobility & Industry](#fintech-mobility-industry) (5) · [Auth, Onboarding & 404](#auth-onboarding-404) (6)
+- **Full Pages**: [Landing Pages](#landing-pages) (8) · [AI, SaaS & Tech](#ai-saas-tech) (10) · [Creative, 3D & Motion](#creative-3d-motion) (10) · [Portfolio, Agency & Culture](#portfolio-agency-culture) (14) · [Brand, Commerce & Lifestyle](#brand-commerce-lifestyle) (11) · [Fintech, Mobility & Industry](#fintech-mobility-industry) (5) · [Auth, Onboarding & 404](#auth-onboarding-404) (6)
 - **Page Sections**: [Hero Sections](#hero-sections) (21) · [Footer Sections](#footer-sections) (3) · [Contact Sections](#contact-sections) (1)
 - **UI Components**: [UI Components & Effects](#ui-components-effects) (2)
 
@@ -67,6 +67,7 @@ Immersive 3D experiences, scroll-driven editorial storytelling, space visuals, a
 | [CD Box Set](collection/box-set/) | Prompt | [HTML](collection/box-set/index.html) | Fable — Five Rooms 5-CD box set scroll-choreographed landing page with Three.js photoreal discs and clear jewel case, neon-reactive scattered monospace particle field, and slot-loading giant F | - |
 | [ConSentinel](collection/consentinel/) | Prompt | - | Single-file zero-dependency digital security hero featuring --u reference unit scaling, WAAPI entrance choreography, and aspect-ratio driven responsive geometry | - |
 | [Nebula Hero](collection/nebula-hero/) | Prompt | [HTML](collection/nebula-hero/index.html) | Orbit space product full-viewport hero landing page featuring a rigid 1563×1006 --u scaling system, ringed planet vector SVG, 9s looping nebula video, dual-line text mask reveal, and a 1.7s choreographed entrance timeline | - |
+| [Robot Jellyfish](collection/robot-jellyfish/) | Prompt | [HTML](collection/robot-jellyfish/index.html) | Medusa JF-4 robotic jellyfish 3D field simulator built purely with procedural Three.js (zero images/models), 224 instanced tentacle links, a 25s scrubbable disassembly tour, and live telemetry HUD | - |
 | [Runway Lookbook](collection/runway-lookbook/) | Prompt | [HTML](collection/runway-lookbook/index.html) | Maison Vell fashion runway lookbook full-viewport page featuring single-variable p driving, 7-stop depth table interpolation, dual SVG sprite sheet cropping, and fluid drag-snap synchronization | - |
 | [Space Planet](collection/space-planet/) | Prompt | - | Single-file zero-dependency immersive space hero with seamless 3-planet video switching, --u reference unit scaling, and interactive planet cut-outs | - |
 | [Space Voyage](collection/space-voyage/) | Prompt | [HTML](collection/space-voyage/index.html) | Cinematic space portal experience with video preloader, canvas fake-perspective rounded-rect portal, pointer tilt, freeze-frame transition, and Mars/Earth/Venus state machine | - |
@@ -104,9 +105,11 @@ E-commerce, food & drink, luxury real estate, travel planning, creator platforms
 | [Camera Shop](collection/camera-shop/) | Prompt | [HTML](collection/camera-shop/index.html) | APERTURE ROW Berlin vintage camera shop landing page featuring a top-down rotating lens-ring hero with spring-loaded accessories, 3D-tilting product drawer with flash-and-fly cart flow, 9-blade SVG aperture iris, 3-column catalog, and session booking | - |
 | [Harborlux](collection/harborlux/) | Prompt | [HTML](collection/harborlux/index.html) | HARBORLUX luxury penthouse 7.4-second cinematic intro hero — black lacquer doors opening, aerial-to-skyline tilt video transition, multi-layer parallax depth, seamless rain loop crossfading, and letter-by-letter rising headline. | - |
 | [Moo-Moo Oat Milk](collection/moo-moo-oat-milk/) | Prompt | [HTML](collection/moo-moo-oat-milk/index.html) | MOO-MOO oat milk 2-section brand landing page featuring a rainbow typed intro, real-time Three.js 3D gable-top carton, giant invisible-wheel flavour carousel, and a pinned cream-dome scroll ring with cap pop, rising straw, and bubbles | - |
+| [Pancake Café](collection/pancake-cafe/) | Prompt | [HTML](collection/pancake-cafe/index.html) | STACKS buttermilk pancake café pinned scroll-story landing page with 25fps video frame caching and sub-frame blending, polar-blob syrup dye compositing, three-layer pancake hotspot dimming, rotating scroll badge, and slide-over cart drawer | - |
 | [Protein Bars](collection/protein-bars/) | Prompt | [HTML](collection/protein-bars/index.html) | Stride plant protein bar 4-section landing page with a real-time 3D bar wrapper carousel, one travelling bar that flips through the inside section, storms through its own ingredients, and lands exactly on its shop card, plus a 3-pack builder | - |
 | [Reelmark](collection/reelmark/) | Prompt | [HTML](collection/reelmark/index.html) | Reelmark short-form video creator marketplace full-viewport hero featuring 1440x1080 unit metrics, internal cylinder curved carousel, single-video 5x2 sprite atlas, and momentum fling physics | - |
 | [Smoothie Slider](collection/smoothie-slider/) | Prompt | [HTML](collection/smoothie-slider/index.html) | Blendy real fruit smoothie 4-flavour full-viewport hero slider featuring pastel backdrops, CSS sprite background crops, measured panel wipe transitions, and parallax layers | - |
+| [Spatial Closet](collection/spatial-closet/) | Prompt | [HTML](collection/spatial-closet/index.html) | Atelia AR spatial closet shopping hero inside a dark-walnut walk-in closet with zero-backdrop-filter tinted glass, climbing tab pills, rotated 2x4 tile wall, FLIP pop-out card, and clipped 4x2 product sprites | - |
 | [TrueEarth](collection/true-earth/) | Prompt | - | Single-file zero-dependency ocean conservation nonprofit hero, aerial reef video card, image-filled headline highlight, and frosted glass nav sheet | - |
 | [Vertex](collection/vertex/) | Prompt | - | Single-file zero-dependency e-commerce SaaS hero with 1172x657 scaled canvas, 37-card 3D perspective cylinder ring, and bottom-glow buttons | - |
 

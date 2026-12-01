@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Atelia — Spatial Closet</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.higgs.ai" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300&family=Inter:wght@300;400;500&family=Montserrat:wght@500;600&display=swap">
+  <style>
+    :root {
+      --tile: rgba(112, 101, 94, 0.66);
+      --tile-hi: rgba(150, 139, 131, 0.84);
+      --frame: rgba(133, 122, 114, 0.80);
+      --edge: rgba(255, 255, 255, 0.22);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #1a120c;
+      color: #ffffff;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    #room {
+      position: fixed;
+      inset: -2%;
+      background: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261114_023843_9fce0893-294b-4ede-8abb-5962c0f6f88a.png&w=2400&q=86") center / cover no-repeat;
+      will-change: transform;
+    }
+
+    #shade {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(120% 95% at 50% 45%, transparent 55%, rgba(10, 6, 3, 0.42) 100%);
+      pointer-events: none;
+    }
+
+    .corner {
+      position: fixed;
+      font-weight: 300;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .corner-tl {
+      left: 3.1vw;
+      top: 4.4vh;
+      font-size: clamp(16px, 1.5vw, 27px);
+    }
+
+    .corner-bl {
+      left: 3.1vw;
+      bottom: 4.4vh;
+      font-size: clamp(14px, 1.25vw, 22px);
+    }
+
+    .corner-br {
+      right: 3.1vw;
+      bottom: 4.4vh;
+      font-size: clamp(14px, 1.25vw, 22px);
+    }
+
+    /* Scene 16:9 container */
+    #scene {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(100vw, 177.78vh);
+      height: min(56.25vw, 100vh);
+      --u: calc(min(100vw, 177.78vh) / 100);
+      perspective: calc(var(--u) * 140);
+      z-index: 10;
+    }
+
+    #plane {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transform: rotateY(var(--py, 0deg)) rotateX(var(--px, 0deg));
+    }
+
+    .glass-surface {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 40%), var(--tile);
+      border: 1px solid var(--edge);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 24px 50px -26px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ─── Section 4: Featured Window ──────────────────────────────────────── */
+    #win {
+      position: absolute;
+      left: 19.4%;
+      top: 20.5%;
+      width: 32.4%;
+      height: 58%;
+      transform-origin: left center;
+      transform: rotateY(-7deg) rotateZ(-0.8deg);
+      transform-style: preserve-3d;
+    }
+
+    .win-frame {
+      position: absolute;
+      inset: 0;
+      border-radius: calc(var(--u) * 1.45);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.16), transparent 35%), var(--frame);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.38),
+        0 34px 70px -22px rgba(0, 0, 0, 0.72);
+    }
+
+    .photo-area {
+      position: absolute;
+      left: 2.6%;
+      right: 2.6%;
+      top: 3.4%;
+      bottom: 3.4%;
+      border-radius: calc(var(--u) * 0.55);
+      overflow: hidden;
+      background: #2b211b;
+    }
+
+    .ed-layer,
+    .cat-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+      pointer-events: none;
+    }
+
+    .ed-layer {
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    .ed-layer.active,
+    .cat-layer.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cat-layer {
+      background: radial-gradient(70% 80% at 35% 50%, #8a7d70, #5c5047 60%, #3f352e);
+    }
+
+    .cat-sprite-wrap {
+      position: absolute;
+      left: 5%;
+      top: 14%;
+      width: 40%;
+      height: 68%;
+      filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.45));
+      transform: translateY(6%);
+      transition: transform 0.7s ease;
+    }
+
+    .cat-layer.active .cat-sprite-wrap {
+      transform: translateY(0);
+    }
+
+    .sprite {
+      position: absolute;
+      inset: 0;
+      background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261114_023841_93d89f89-7be4-4b0c-8b6c-6fbb7cf46112.png&w=1400&q=86");
+      background-repeat: no-repeat;
+    }
+
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(18, 12, 8, 0.55), rgba(18, 12, 8, 0.1) 55%, transparent),
+        linear-gradient(0deg, rgba(18, 12, 8, 0.35), transparent 45%);
+      pointer-events: none;
+    }
+
+    .caption {
+      position: absolute;
+      left: 4.5%;
+      bottom: 8.5%;
+      z-index: 4;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .caption.out {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .caption.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .kicker {
+      font-size: calc(var(--u) * 0.5);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: calc(var(--u) * 0.45);
+    }
+
+    .headline {
+      margin: 0;
+      font-family: 'Fraunces', serif;
+      font-weight: 300;
+      font-size: calc(var(--u) * 2.15);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+    }
+
+    .side {
+      position: absolute;
+      left: 49%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44%;
+      z-index: 4;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    .cat-layer.active .side {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .side-actions {
+      display: flex;
+      gap: calc(var(--u) * 0.65);
+      margin-top: calc(var(--u) * 1.1);
+    }
+
+    .pill-btn {
+      height: calc(var(--u) * 2.1);
+      padding: 0 calc(var(--u) * 1.05);
+      border-radius: 999px;
+      font-size: calc(var(--u) * 0.65);
+      font-weight: 500;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.25s, border-color 0.25s;
+    }
+
+    .pill-white {
+      background: #ffffff;
+      color: #1a120c;
+    }
+
+    .pill-white:hover {
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    .pill-outline {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+    }
+
+    .pill-outline:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* Tabs */
+    #tabs {
+      position: absolute;
+      left: 3%;
+      bottom: 100%;
+      margin-bottom: calc(var(--u) * 1.15);
+      display: flex;
+      gap: calc(var(--u) * 0.9);
+      align-items: flex-end;
+      transform: rotateZ(-4deg);
+      transform-origin: left bottom;
+    }
+
+    .tab-pill {
+      position: relative;
+      height: calc(var(--u) * 2.05);
+      padding: 0 calc(var(--u) * 1.25);
+      margin-bottom: calc(var(--u) * 0.35);
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: calc(var(--u) * 0.55);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 40%), var(--tile);
+      border: 1px solid var(--edge);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 14px 28px -18px rgba(0, 0, 0, 0.65);
+      white-space: nowrap;
+      transition: all 0.5s cubic-bezier(0.3, 1.25, 0.5, 1);
+    }
+
+    .tab-pill:hover {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 40%), var(--tile-hi);
+      color: #ffffff;
+    }
+
+    .tab-pill.active {
+      height: calc(var(--u) * 3.1);
+      padding: 0 calc(var(--u) * 1.7);
+      margin-bottom: 0;
+      font-weight: 600;
+      font-size: calc(var(--u) * 1.05);
+      letter-spacing: 0.12em;
+      color: #ffffff;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 40%), var(--tile-hi);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .tab-stem {
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      margin-left: calc(var(--u) * -0.8);
+      width: calc(var(--u) * 1.6);
+      height: calc(var(--u) * 1.25);
+      background: var(--frame);
+      border-left: 1px solid rgba(255, 255, 255, 0.26);
+      border-right: 1px solid rgba(255, 255, 255, 0.26);
+      transform-origin: bottom center;
+      transform: scaleY(0);
+      transition: transform 0.5s cubic-bezier(0.3, 1.25, 0.5, 1);
+      pointer-events: none;
+    }
+
+    .tab-pill.active .tab-stem {
+      transform: scaleY(1);
+    }
+
+    /* ─── Section 5: Tile Wall ────────────────────────────────────────────── */
+    #wall {
+      position: absolute;
+      left: 52.2%;
+      top: 2.5%;
+      width: 28.6%;
+      height: 88%;
+      transform-origin: left center;
+      transform: rotateY(-24deg);
+      transform-style: preserve-3d;
+    }
+
+    .wall-tile {
+      position: absolute;
+      border-radius: calc(var(--u) * 1.05);
+      transition:
+        transform 0.45s cubic-bezier(0.25, 1.3, 0.45, 1),
+        background 0.35s ease,
+        opacity 0.25s ease;
+    }
+
+    .wall-tile:hover {
+      transform: translateZ(calc(var(--u) * 2.4));
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 40%), var(--tile-hi);
+    }
+
+    .wall-tile.is-popped {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .tile-sprite-wrap {
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      top: 10%;
+      bottom: 30%;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+      pointer-events: none;
+    }
+
+    .tile-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 11%;
+      text-align: center;
+      font-weight: 400;
+      font-size: calc(var(--u) * 0.78);
+      pointer-events: none;
+    }
+
+    /* ─── Section 6: Pop-out Card ─────────────────────────────────────────── */
+    #pop {
+      position: absolute;
+      z-index: 30;
+      left: 45.3%;
+      top: 41%;
+      width: 18.2%;
+      height: 28.5%;
+      border-radius: calc(var(--u) * 1.25);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.18), transparent 40%), var(--tile-hi);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.38),
+        0 34px 70px -20px rgba(0, 0, 0, 0.78);
+      text-align: center;
+      will-change: transform, opacity;
+      cursor: pointer;
+    }
+
+    .pop-sprite-wrap {
+      position: absolute;
+      left: 18%;
+      right: 18%;
+      top: 8%;
+      bottom: 34%;
+      filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.42));
+      pointer-events: none;
+    }
+
+    .pop-name {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 17%;
+      font-weight: 500;
+      font-size: calc(var(--u) * 1.25);
+      line-height: 1.1;
+      pointer-events: none;
+    }
+
+    .pop-count {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 8%;
+      font-weight: 400;
+      font-size: calc(var(--u) * 0.72);
+      color: rgba(255, 255, 255, 0.8);
+      pointer-events: none;
+    }
+
+    .pop-arrow {
+      position: absolute;
+      right: 9%;
+      top: 8%;
+      font-size: calc(var(--u) * 1.0);
+      font-weight: 300;
+      opacity: 0.9;
+      transition: transform 0.3s ease;
+      pointer-events: none;
+    }
+
+    #pop:hover .pop-arrow {
+      transform: translate(3px, -3px);
+    }
+
+    /* ─── Section 8: Portrait Responsive <= 1:1 ───────────────────────────── */
+    @media (max-aspect-ratio: 1/1) {
+      #scene {
+        width: 100vw;
+        height: 100vh;
+        --u: calc(100vw / 52);
+        perspective: none;
+      }
+
+      #win {
+        left: 5%;
+        top: 14%;
+        width: 90%;
+        height: 34%;
+        transform: none;
+      }
+
+      #wall {
+        left: 6%;
+        top: 56%;
+        width: 88%;
+        height: 40%;
+        transform: none;
+      }
+
+      #pop {
+        left: 56%;
+        top: 30%;
+        width: 38%;
+        height: 24%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="room"></div>
+  <div id="shade"></div>
+
+  <div class="corner corner-tl">Atelia</div>
+  <div class="corner corner-bl">AR Concept</div>
+  <div class="corner corner-br">2026</div>
+
+  <div id="scene">
+    <div id="plane">
+      <div id="win">
+        <div id="tabs">
+          <button type="button" class="tab-pill" data-tab="0">TRENDING<span class="tab-stem"></span></button>
+          <button type="button" class="tab-pill active" data-tab="1">COLLECTIONS<span class="tab-stem"></span></button>
+          <button type="button" class="tab-pill" data-tab="2">EXPLORE<span class="tab-stem"></span></button>
+        </div>
+
+        <div class="win-frame"></div>
+
+        <div class="photo-area">
+          <!-- Editorial layers: 0=e2 (Trending), 1=e1 (Collections), 2=e3 (Explore) -->
+          <div class="ed-layer" data-ed="0" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261114_023840_1717a76f-b56b-4b5e-8fc9-b37f35f4bc5d.png&w=1400&q=86')"></div>
+          <div class="ed-layer active" data-ed="1" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261114_023840_7405e42a-f5b5-4fc5-875d-3465a2919c7f.png&w=1400&q=86')"></div>
+          <div class="ed-layer" data-ed="2" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261114_023840_614d8b2e-873e-490c-970a-0292c1076ace.png&w=1400&q=86')"></div>
+
+          <!-- Category layer -->
+          <div class="cat-layer" id="catLayer">
+            <div class="cat-sprite-wrap">
+              <div class="sprite" id="catSprite"></div>
+            </div>
+            <div class="side">
+              <div class="kicker" id="catKicker">Category · 345 items</div>
+              <h2 class="headline" id="catHeadline">Clothing</h2>
+              <div class="side-actions">
+                <button type="button" class="pill-btn pill-white" id="shopNowBtn">Shop now</button>
+                <button type="button" class="pill-btn pill-outline" id="backBtn">← Back</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="photo-overlay"></div>
+
+          <div class="caption" id="edCaption">
+            <div class="kicker" id="capKicker">Featured collections</div>
+            <h1 class="headline" id="capHeadline">Change of season,<br>change of clothes</h1>
+          </div>
+        </div>
+      </div>
+
+      <div id="wall"></div>
+    </div>
+
+    <div id="pop" role="button" tabindex="0" aria-label="Clothing, 345 items">
+      <div class="pop-arrow">↗</div>
+      <div class="pop-sprite-wrap">
+        <div class="sprite" id="popSprite"></div>
+      </div>
+      <div class="pop-name" id="popName">Clothing</div>
+      <div class="pop-count" id="popCount">345 items</div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const SHEET_W = 2048;
+      const SHEET_H = 1360;
+
+      const BOXES = {
+        brooch: [36, 132, 469, 580],
+        boot: [546, 152, 993, 567],
+        blouse: [1045, 89, 1519, 622],
+        tote: [1623, 67, 1983, 624],
+        redBag: [43, 753, 479, 1239],
+        beigeBag: [550, 753, 986, 1239],
+        coat: [1066, 681, 1498, 1297],
+        sandal: [1576, 818, 2008, 1207]
+      };
+
+      const TILES = [
+        { id: 'jewelry', name: 'Jewelry', count: 128, box: 'brooch', slot: [0, 9, 46, 19] },
+        { id: 'outerwear', name: 'Outerwear', count: 87, box: 'coat', slot: [0, 30, 46, 19] },
+        { id: 'clothing', name: 'Clothing', count: 345, box: 'blouse', slot: [0, 51, 46, 19] },
+        { id: 'editorial', name: 'Editorial', count: 24, box: 'redBag', slot: [0, 72, 46, 19] },
+        { id: 'shoes', name: 'Shoes', count: 212, box: 'boot', slot: [52, 2, 48, 22] },
+        { id: 'accessories', name: 'Accessories', count: 96, box: 'tote', slot: [52, 26, 48, 22] },
+        { id: 'bags', name: 'Bags', count: 158, box: 'beigeBag', slot: [52, 52, 48, 22] },
+        { id: 'sale', name: 'Sale', count: 63, box: 'sandal', slot: [52, 76, 48, 22] }
+      ];
+
+      const TABS = [
+        { kicker: 'Trending now', headline: 'Warm coats,<br>cold mornings' },
+        { kicker: 'Featured collections', headline: 'Change of season,<br>change of clothes' },
+        { kicker: 'Explore the night', headline: 'After dark,<br>dressed in silk' }
+      ];
+
+      // ─── Sprite Containment & Clipping (Section 1) ────────────────────────
+      const spriteBindings = [];
+
+      function applySprite(el, boxKey) {
+        const elW = el.offsetWidth;
+        const elH = el.offsetHeight;
+        if (!elW || !elH) return;
+        const [x0, y0, x1, y1] = BOXES[boxKey];
+        const boxW = x1 - x0;
+        const boxH = y1 - y0;
+        const k = Math.min(elW / boxW, elH / boxH);
+
+        const bgW = SHEET_W * k;
+        const bgH = SHEET_H * k;
+        const sw = boxW * k;
+        const sh = boxH * k;
+        const dx = (elW - sw) * 0.5;
+        const dy = (elH - sh) * 0.5;
+        const bgX = dx - x0 * k;
+        const bgY = dy - y0 * k;
+
+        el.style.backgroundSize = `${bgW.toFixed(2)}px ${bgH.toFixed(2)}px`;
+        el.style.backgroundPosition = `${bgX.toFixed(2)}px ${bgY.toFixed(2)}px`;
+        el.style.clipPath = `inset(${dy.toFixed(2)}px ${dx.toFixed(2)}px ${dy.toFixed(2)}px ${dx.toFixed(2)}px)`;
+      }
+
+      function refreshAllSprites() {
+        for (const item of spriteBindings) {
+          applySprite(item.el, item.box);
+        }
+      }
+
+      // ─── Build Tile Wall ──────────────────────────────────────────────────
+      const wallEl = document.getElementById('wall');
+      const tileEls = new Map();
+      let poppedId = 'clothing';
+      let currentTab = 1;
+      let categoryOpen = false;
+
+      TILES.forEach(t => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'wall-tile glass-surface';
+        if (t.id === poppedId) btn.classList.add('is-popped');
+        btn.style.left = `${t.slot[0]}%`;
+        btn.style.top = `${t.slot[1]}%`;
+        btn.style.width = `${t.slot[2]}%`;
+        btn.style.height = `${t.slot[3]}%`;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'tile-sprite-wrap';
+        const sp = document.createElement('div');
+        sp.className = 'sprite';
+        wrap.appendChild(sp);
+
+        const lbl = document.createElement('div');
+        lbl.className = 'tile-label';
+        lbl.textContent = t.name;
+
+        btn.appendChild(wrap);
+        btn.appendChild(lbl);
+        btn.addEventListener('click', () => selectTile(t));
+
+        wallEl.appendChild(btn);
+        tileEls.set(t.id, btn);
+        spriteBindings.push({ el: sp, box: t.box });
+      });
+
+      // Pop-out card & Category sprite bindings
+      const popEl = document.getElementById('pop');
+      const popSprite = document.getElementById('popSprite');
+      const popName = document.getElementById('popName');
+      const popCount = document.getElementById('popCount');
+      const catLayer = document.getElementById('catLayer');
+      const catSprite = document.getElementById('catSprite');
+      const catKicker = document.getElementById('catKicker');
+      const catHeadline = document.getElementById('catHeadline');
+
+      const popBinding = { el: popSprite, box: 'blouse' };
+      const catBinding = { el: catSprite, box: 'blouse' };
+      spriteBindings.push(popBinding, catBinding);
+
+      // ─── Tabs & Window Switching ──────────────────────────────────────────
+      const tabBtns = Array.from(document.querySelectorAll('.tab-pill'));
+      const edLayers = Array.from(document.querySelectorAll('.ed-layer'));
+      const edCaption = document.getElementById('edCaption');
+      const capKicker = document.getElementById('capKicker');
+      const capHeadline = document.getElementById('capHeadline');
+      let captionTimer = null;
+
+      function showEditorialTab(tabIdx, animateCaption = true) {
+        currentTab = ((tabIdx % 3) + 3) % 3;
+        categoryOpen = false;
+        catLayer.classList.remove('active');
+        edCaption.classList.remove('hidden');
+
+        tabBtns.forEach((b, i) => b.classList.toggle('active', i === currentTab));
+        edLayers.forEach((l, i) => l.classList.toggle('active', i === currentTab));
+
+        const info = TABS[currentTab];
+        clearTimeout(captionTimer);
+        if (animateCaption) {
+          edCaption.classList.add('out');
+          captionTimer = setTimeout(() => {
+            capKicker.textContent = info.kicker;
+            capHeadline.innerHTML = info.headline;
+            edCaption.classList.remove('out');
+          }, 300);
+        } else {
+          capKicker.textContent = info.kicker;
+          capHeadline.innerHTML = info.headline;
+          edCaption.classList.remove('out');
+        }
+      }
+
+      function openCategory(tile) {
+        categoryOpen = true;
+        edLayers.forEach(l => l.classList.remove('active'));
+        edCaption.classList.add('hidden');
+        catKicker.textContent = `Category · ${tile.count} items`;
+        catHeadline.textContent = tile.name;
+        catBinding.box = tile.box;
+        applySprite(catSprite, tile.box);
+        catLayer.classList.add('active');
+      }
+
+      let popFlipAnim = null;
+
+      function selectTile(tile) {
+        const clickedEl = tileEls.get(tile.id);
+        const fromRect = clickedEl.getBoundingClientRect();
+
+        // Swap hidden tile in wall
+        const prevEl = tileEls.get(poppedId);
+        if (prevEl) prevEl.classList.remove('is-popped');
+        poppedId = tile.id;
+        clickedEl.classList.add('is-popped');
+
+        // Fill pop-out card
+        popName.textContent = tile.name;
+        popCount.textContent = `${tile.count} items`;
+        popEl.setAttribute('aria-label', `${tile.name}, ${tile.count} items`);
+        popBinding.box = tile.box;
+        applySprite(popSprite, tile.box);
+
+        // FLIP from clicked tile's screen rect to #pop's place
+        if (popFlipAnim) popFlipAnim.cancel();
+        const toRect = popEl.getBoundingClientRect();
+        const dx = (fromRect.left + fromRect.width * 0.5) - (toRect.left + toRect.width * 0.5);
+        const dy = (fromRect.top + fromRect.height * 0.5) - (toRect.top + toRect.height * 0.5);
+        const sx = fromRect.width / Math.max(1, toRect.width);
+        const sy = fromRect.height / Math.max(1, toRect.height);
+
+        popFlipAnim = popEl.animate([
+          {
+            transform: `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`,
+            opacity: 0.6
+          },
+          {
+            transform: `translate3d(${(curX * 14).toFixed(2)}px, ${(curY * 8).toFixed(2)}px, 0) scale(1, 1)`,
+            opacity: 1
+          }
+        ], {
+          duration: 650,
+          easing: 'cubic-bezier(0.2, 0.85, 0.25, 1.05)'
+        });
+
+        openCategory(tile);
+      }
+
+      popEl.addEventListener('click', () => {
+        const activeTile = TILES.find(t => t.id === poppedId);
+        if (activeTile) openCategory(activeTile);
+      });
+
+      popEl.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const activeTile = TILES.find(t => t.id === poppedId);
+          if (activeTile) openCategory(activeTile);
+        }
+      });
+
+      tabBtns.forEach((btn, i) => {
+        btn.addEventListener('click', () => showEditorialTab(i, true));
+      });
+
+      document.getElementById('backBtn').addEventListener('click', () => {
+        showEditorialTab(currentTab, true);
+      });
+
+      document.getElementById('shopNowBtn').addEventListener('click', () => {
+        const activeTile = TILES.find(t => t.id === poppedId);
+        if (activeTile) openCategory(activeTile);
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && categoryOpen) {
+          showEditorialTab(currentTab, true);
+        } else if (e.key === 'ArrowLeft') {
+          showEditorialTab(currentTab - 1, true);
+        } else if (e.key === 'ArrowRight') {
+          showEditorialTab(currentTab + 1, true);
+        }
+      });
+
+      // ─── Section 7: Cursor Parallax (writes styles ONLY while moving) ─────
+      const planeEl = document.getElementById('plane');
+      const roomEl = document.getElementById('room');
+      let targetX = 0;
+      let targetY = 0;
+      let curX = 0;
+      let curY = 0;
+      let parallaxRaf = null;
+
+      function stepParallax() {
+        const dx = targetX - curX;
+        const dy = targetY - curY;
+        if (Math.abs(dx) < 0.0002 && Math.abs(dy) < 0.0002) {
+          curX = targetX;
+          curY = targetY;
+          parallaxRaf = null;
+          return;
+        }
+        curX += dx * 0.06;
+        curY += dy * 0.06;
+
+        planeEl.style.setProperty('--py', `${(curX * 5).toFixed(3)}deg`);
+        planeEl.style.setProperty('--px', `${(-curY * 3).toFixed(3)}deg`);
+        roomEl.style.transform = `translate3d(${(-curX * 18).toFixed(2)}px, ${(-curY * 10).toFixed(2)}px, 0)`;
+        popEl.style.transform = `translate3d(${(curX * 14).toFixed(2)}px, ${(curY * 8).toFixed(2)}px, 0)`;
+
+        parallaxRaf = requestAnimationFrame(stepParallax);
+      }
+
+      window.addEventListener('pointermove', e => {
+        targetX = e.clientX / window.innerWidth - 0.5;
+        targetY = e.clientY / window.innerHeight - 0.5;
+        if (!parallaxRaf) {
+          parallaxRaf = requestAnimationFrame(stepParallax);
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', refreshAllSprites);
+      refreshAllSprites();
+    })();
+  </script>
+</body>
+</html>
