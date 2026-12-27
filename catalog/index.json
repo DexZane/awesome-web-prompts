@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
   "stats": {
-    "total": 91,
+    "total": 92,
     "with_demo": 26,
-    "with_preview": 17,
+    "with_preview": 18,
     "by_scope": {
       "page": 64,
       "section": 25,
-      "component": 2
+      "component": 3
     },
     "by_category": {
       "landing": 8,
@@ -20,10 +20,10 @@
       "hero": 21,
       "footer": 3,
       "contact": 1,
-      "ui-component": 2
+      "ui-component": 3
     },
     "by_format": {
-      "prompt": 88,
+      "prompt": 89,
       "source-code": 3
     }
   },
@@ -1492,6 +1492,44 @@
       "demo_path": "collection/gold-standard/index.html",
       "has_preview": false,
       "preview_path": null
+    },
+    {
+      "id": "goldfish-follow-cursor",
+      "name": "Goldfish Follow Cursor",
+      "scope": "component",
+      "category": "ui-component",
+      "format": "prompt",
+      "tech_stack": [
+        "HTML5",
+        "CSS3",
+        "Vanilla JS",
+        "Canvas 2D",
+        "Google Fonts"
+      ],
+      "tags": [
+        "Component",
+        "Cursor Follow",
+        "Goldfish",
+        "Water Ripple",
+        "Canvas",
+        "Interactive"
+      ],
+      "recommended_ai": [
+        "Claude Code"
+      ],
+      "description": {
+        "zh": "夜色池塘中 11 条长尾金鱼跟随光标游动——点击投喂，水波折射池底光影，单文件 Canvas 2D，无需图片与第三方库",
+        "en": "Night pond where 11 veil-tailed goldfish follow the cursor, with click-to-feed and ripples that bend the light on the pond floor, in one Canvas 2D file with no images or libraries"
+      },
+      "author": "Motion Palette",
+      "source_url": "https://motionsites.tech/effects/goldfish-follow-cursor/",
+      "path": "collection/goldfish-follow-cursor",
+      "has_prompt": true,
+      "prompt_path": "collection/goldfish-follow-cursor/prompt.md",
+      "has_demo": false,
+      "demo_path": null,
+      "has_preview": true,
+      "preview_path": "collection/goldfish-follow-cursor/preview.png"
     },
     {
       "id": "harborlux",

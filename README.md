@@ -8,7 +8,7 @@
 
 ## 简介
 
-当前共收录 **91** 个条目（完整页面 **64** · 页面区块 **25** · UI 组件 **2**），其中包含 **26** 个可直接打开的 `index.html` 演示。
+当前共收录 **92** 个条目（完整页面 **64** · 页面区块 **25** · UI 组件 **3**），其中包含 **26** 个可直接打开的 `index.html` 演示。
 
 - **Prompt** — 面向 Claude、GPT、Gemini、Cursor 等 AI 编程工具的结构化提示词，复制即可生成完整网页
 - **Source Code** — 开箱即用的网页源代码，可直接运行或作为二次开发起点
@@ -17,7 +17,7 @@
 
 - **完整页面**: [Landing Pages](#landing-pages) (8) · [AI, SaaS & Tech](#ai-saas-tech) (10) · [Creative, 3D & Motion](#creative-3d-motion) (10) · [Portfolio, Agency & Culture](#portfolio-agency-culture) (14) · [Brand, Commerce & Lifestyle](#brand-commerce-lifestyle) (11) · [Fintech, Mobility & Industry](#fintech-mobility-industry) (5) · [Auth, Onboarding & 404](#auth-onboarding-404) (6)
 - **页面区块**: [Hero Sections](#hero-sections) (21) · [Footer Sections](#footer-sections) (3) · [Contact Sections](#contact-sections) (1)
-- **UI 组件**: [UI Components & Effects](#ui-components-effects) (2)
+- **UI 组件**: [UI Components & Effects](#ui-components-effects) (3)
 
 ## 目录
 
@@ -199,6 +199,7 @@
 | 名称 | 类型 | 演示 | 说明 | 预览 |
 |------|------|------|-------------|---------|
 | [Animated Cards](collection/animated-cards/) | Prompt | - | 3D 悬浮银行卡片圆柱轮播，支持鼠标视差倾斜、实体厚度切片与双面翻转卡面 | - |
+| [Goldfish Follow Cursor](collection/goldfish-follow-cursor/) | Prompt | - | 夜色池塘中 11 条长尾金鱼跟随光标游动——点击投喂，水波折射池底光影，单文件 Canvas 2D，无需图片与第三方库 | ![](collection/goldfish-follow-cursor/preview.png) |
 | [Scroll Expansion Hero](collection/scroll-expansion-hero/) | Source Code | - | 滚轮与触控驱动的沉浸式媒体展开组件，支持视频与图片平滑放大、文字视差混合与双模态切换 | - |
 
 ## 项目结构

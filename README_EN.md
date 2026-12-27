@@ -8,7 +8,7 @@
 
 ## About
 
-Currently curating **91** entries (**64** Full Pages · **25** Page Sections · **2** UI Components), including **26** runnable `index.html` demos.
+Currently curating **92** entries (**64** Full Pages · **25** Page Sections · **3** UI Components), including **26** runnable `index.html` demos.
 
 - **Prompt** — Structured instructions for AI coding tools (Claude, GPT, Gemini, Cursor) to generate complete web UIs
 - **Source Code** — Ready-to-run web implementations you can preview directly or build upon
@@ -17,7 +17,7 @@ Currently curating **91** entries (**64** Full Pages · **25** Page Sections · 
 
 - **Full Pages**: [Landing Pages](#landing-pages) (8) · [AI, SaaS & Tech](#ai-saas-tech) (10) · [Creative, 3D & Motion](#creative-3d-motion) (10) · [Portfolio, Agency & Culture](#portfolio-agency-culture) (14) · [Brand, Commerce & Lifestyle](#brand-commerce-lifestyle) (11) · [Fintech, Mobility & Industry](#fintech-mobility-industry) (5) · [Auth, Onboarding & 404](#auth-onboarding-404) (6)
 - **Page Sections**: [Hero Sections](#hero-sections) (21) · [Footer Sections](#footer-sections) (3) · [Contact Sections](#contact-sections) (1)
-- **UI Components**: [UI Components & Effects](#ui-components-effects) (2)
+- **UI Components**: [UI Components & Effects](#ui-components-effects) (3)
 
 ## Index
 
@@ -199,6 +199,7 @@ Standalone reusable UI components, 3D volumetric card carousels, and scroll-expa
 | Name | Format | Demo | Description | Preview |
 |------|------|------|-------------|---------|
 | [Animated Cards](collection/animated-cards/) | Prompt | - | 3D horizontal cylinder card carousel with mouse parallax tilt, volumetric thickness layers, and dual-face flip | - |
+| [Goldfish Follow Cursor](collection/goldfish-follow-cursor/) | Prompt | - | Night pond where 11 veil-tailed goldfish follow the cursor, with click-to-feed and ripples that bend the light on the pond floor, in one Canvas 2D file with no images or libraries | ![](collection/goldfish-follow-cursor/preview.png) |
 | [Scroll Expansion Hero](collection/scroll-expansion-hero/) | Source Code | - | Wheel and touch-driven immersive scroll-expanding media hero with smooth video/image expansion, text blend parallax, and dual-mode toggle | - |
 
 ## Structure
