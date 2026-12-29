@@ -8,14 +8,14 @@
 
 ## About
 
-Currently curating **91** entries (**64** Full Pages · **25** Page Sections · **2** UI Components), including **26** runnable `index.html` demos.
+Currently curating **95** entries (**68** Full Pages · **25** Page Sections · **2** UI Components), including **30** runnable `index.html` demos.
 
 - **Prompt** — Structured instructions for AI coding tools (Claude, GPT, Gemini, Cursor) to generate complete web UIs
 - **Source Code** — Ready-to-run web implementations you can preview directly or build upon
 
 ## Categories
 
-- **Full Pages**: [Landing Pages](#landing-pages) (8) · [AI, SaaS & Tech](#ai-saas-tech) (10) · [Creative, 3D & Motion](#creative-3d-motion) (10) · [Portfolio, Agency & Culture](#portfolio-agency-culture) (14) · [Brand, Commerce & Lifestyle](#brand-commerce-lifestyle) (11) · [Fintech, Mobility & Industry](#fintech-mobility-industry) (5) · [Auth, Onboarding & 404](#auth-onboarding-404) (6)
+- **Full Pages**: [Landing Pages](#landing-pages) (8) · [AI, SaaS & Tech](#ai-saas-tech) (10) · [Creative, 3D & Motion](#creative-3d-motion) (10) · [Portfolio, Agency & Culture](#portfolio-agency-culture) (16) · [Brand, Commerce & Lifestyle](#brand-commerce-lifestyle) (13) · [Fintech, Mobility & Industry](#fintech-mobility-industry) (5) · [Auth, Onboarding & 404](#auth-onboarding-404) (6)
 - **Page Sections**: [Hero Sections](#hero-sections) (21) · [Footer Sections](#footer-sections) (3) · [Contact Sections](#contact-sections) (1)
 - **UI Components**: [UI Components & Effects](#ui-components-effects) (2)
 
@@ -83,12 +83,14 @@ Personal portfolios, creative agencies, cultural museum exhibitions, art galleri
 | [3D Portfolio](collection/3d-portfolio/) | Prompt | - | 3D creator portfolio with magnetic hover, infinite marquee, and sticky stacking cards | ![](collection/3d-portfolio/preview.png) |
 | [Atrium MTL](collection/atrium-mtl/) | Prompt | [HTML](collection/atrium-mtl/index.html) | ATRIUM MTL Montreal brutalist architecture and photography archive full-viewport hero featuring floating white header card, oversized typography text-mask reveal, 6-column staggered seamless infinite mosaic marquee, and choreographed WAAPI handoff | - |
 | [AXON](collection/axon/) | Prompt | [HTML](collection/axon/index.html) | AXON motion research hub full-screen dark landing page featuring a 262k GPGPU particle cloud sculpted by SDF, cursor fluid simulation turbulence, and monospace editorial UI | - |
+| [Book Archive](collection/book-archive/) | Source Code | [HTML](collection/book-archive/index.html) | Folio™ Archive 3D book archive source code featuring 12 invented books rendered in Three.js with row/shelf views, pull-out inspection, cover opening, readable pages, Raycaster interaction, and embedded fonts | - |
 | [Digital Director](collection/digital-director/) | Prompt | - | Pixel-perfect full-viewport portfolio landing page for Digital Director Adam Roberts with basis33 bitmap font, background video, and award chips | - |
 | [Experiments Gallery](collection/experiments-gallery/) | Prompt | [HTML](collection/experiments-gallery/index.html) | VEKTOR LAB WebGL curved-gallery experiments hub featuring a 10-card smile-warped strip, 5x7 block-reveal shaders, scrambling monospace title, glass-rim refraction/dispersion post-process, and RGB drifting border lights | - |
 | [Gold Standard](collection/gold-standard/) | Prompt | [HTML](collection/gold-standard/index.html) | SOSCALE gold standard full-viewport hero landing page featuring SVG evenodd text cutout video mask, rigid 1280 --u scaling system, focal-point video positioning algorithm, and Web Animations API choreographed entrance | - |
 | [Nature Portfolio](collection/nature-portfolio/) | Prompt | [HTML](collection/nature-portfolio/index.html) | Wildlife photography archive with Fibonacci photo sphere, 16vh scroll dolly, FLIP lightbox, flat grid, fullscreen menu, and custom cursor | - |
 | [Neo Museum (NHM)](collection/neo-museum/) | Prompt | - | Immersive Natural History Museum (NHM) multi-section website featuring SVG polygon letter entrance, SVG filter sand-dissolve chapter transitions, and dark/light section flow. | - |
 | [Parallax](collection/parallax/) | Prompt | [HTML](collection/parallax/index.html) | PARALLAX full-viewport portfolio landing page featuring 1280x800 dual scale system (--sc / --u), 12 precision SVG arc ring lines, choreographed WAAPI entrance timeline, and responsive micro-interactions | - |
+| [Photo Well](collection/photo-well/) | Source Code | [HTML](collection/photo-well/index.html) | Stillwater interactive 3D photo well source code featuring nine quiet photographs floating in a custom-shader pond at the bottom of a well, scroll descent, rain toggle, time-of-day slider, and procedural Web Audio ambience | - |
 | [Playful Idea](collection/playful-idea/) | Prompt | - | Single-page creative studio footer with lavender character video background, pointer gaze scrubbing interaction, and 3-column minimalist layout | - |
 | [Portfolio Cosmic](collection/portfolio-cosmic/) | Prompt | - | Premium dark portfolio with HLS background and complex GSAP scroll parallax | - |
 | [Print Ring (OMBRY)](collection/print-ring/) | Prompt | [HTML](collection/print-ring/index.html) | OMBRY night-portrait photography portfolio on a zero-dependency WebGL2 3D print ring — 14 cloth-physics prints swaying and flaring with speed, pitch-to-overhead drag, rail-straightening project view, ink-soak photo transition, and liquid-drop theme wipe | - |
@@ -103,6 +105,7 @@ E-commerce, food & drink, luxury real estate, travel planning, creator platforms
 |------|------|------|-------------|---------|
 | [AI Trip Planner (Wandor)](collection/ai-trip-planner/) | Prompt | - | Full-viewport AI travel hero page for Wandor with video background, frosted glass prompt card, and Special Elite branding | - |
 | [Camera Shop](collection/camera-shop/) | Prompt | [HTML](collection/camera-shop/index.html) | APERTURE ROW Berlin vintage camera shop landing page featuring a top-down rotating lens-ring hero with spring-loaded accessories, 3D-tilting product drawer with flash-and-fly cart flow, 9-blade SVG aperture iris, 3-column catalog, and session booking | - |
+| [Glass Ornaments](collection/glass-ornaments/) | Source Code | [HTML](collection/glass-ornaments/index.html) | The Wishing Tree glass Christmas ornaments shop source code featuring a WebGL2 glass tree turning in snow with depth-of-field post-processing, scroll-driven 3D Ruby Snowflake/Candy Cane/Glass Mandarin showcases, catalogue shelf, and demo order form | - |
 | [Harborlux](collection/harborlux/) | Prompt | [HTML](collection/harborlux/index.html) | HARBORLUX luxury penthouse 7.4-second cinematic intro hero — black lacquer doors opening, aerial-to-skyline tilt video transition, multi-layer parallax depth, seamless rain loop crossfading, and letter-by-letter rising headline. | - |
 | [Moo-Moo Oat Milk](collection/moo-moo-oat-milk/) | Prompt | [HTML](collection/moo-moo-oat-milk/index.html) | MOO-MOO oat milk 2-section brand landing page featuring a rainbow typed intro, real-time Three.js 3D gable-top carton, giant invisible-wheel flavour carousel, and a pinned cream-dome scroll ring with cap pop, rising straw, and bubbles | - |
 | [Pancake Café](collection/pancake-cafe/) | Prompt | [HTML](collection/pancake-cafe/index.html) | STACKS buttermilk pancake café pinned scroll-story landing page with 25fps video frame caching and sub-frame blending, polar-blob syrup dye compositing, three-layer pancake hotspot dimming, rotating scroll badge, and slide-over cart drawer | - |
@@ -110,6 +113,7 @@ E-commerce, food & drink, luxury real estate, travel planning, creator platforms
 | [Reelmark](collection/reelmark/) | Prompt | [HTML](collection/reelmark/index.html) | Reelmark short-form video creator marketplace full-viewport hero featuring 1440x1080 unit metrics, internal cylinder curved carousel, single-video 5x2 sprite atlas, and momentum fling physics | - |
 | [Smoothie Slider](collection/smoothie-slider/) | Prompt | [HTML](collection/smoothie-slider/index.html) | Blendy real fruit smoothie 4-flavour full-viewport hero slider featuring pastel backdrops, CSS sprite background crops, measured panel wipe transitions, and parallax layers | - |
 | [Spatial Closet](collection/spatial-closet/) | Prompt | [HTML](collection/spatial-closet/index.html) | Atelia AR spatial closet shopping hero inside a dark-walnut walk-in closet with zero-backdrop-filter tinted glass, climbing tab pills, rotated 2x4 tile wall, FLIP pop-out card, and clipped 4x2 product sprites | - |
+| [Toy Crowd](collection/toy-crowd/) | Prompt | [HTML](collection/toy-crowd/index.html) | FIGGO collectible vinyl-toy street lookbook hero with 8-figure parallax crowd, magnetic VIEW cursor, WAAPI colour flood, drop-in paper receipt, WebGL chroma-keyed 360° draggable turntable videos, and staggered SETS grid | - |
 | [TrueEarth](collection/true-earth/) | Prompt | - | Single-file zero-dependency ocean conservation nonprofit hero, aerial reef video card, image-filled headline highlight, and frosted glass nav sheet | - |
 | [Vertex](collection/vertex/) | Prompt | - | Single-file zero-dependency e-commerce SaaS hero with 1172x657 scaled canvas, 37-card 3D perspective cylinder ring, and bottom-glow buttons | - |
 

@@ -8,14 +8,14 @@
 
 ## 简介
 
-当前共收录 **91** 个条目（完整页面 **64** · 页面区块 **25** · UI 组件 **2**），其中包含 **26** 个可直接打开的 `index.html` 演示。
+当前共收录 **95** 个条目（完整页面 **68** · 页面区块 **25** · UI 组件 **2**），其中包含 **30** 个可直接打开的 `index.html` 演示。
 
 - **Prompt** — 面向 Claude、GPT、Gemini、Cursor 等 AI 编程工具的结构化提示词，复制即可生成完整网页
 - **Source Code** — 开箱即用的网页源代码，可直接运行或作为二次开发起点
 
 ## 分类导航
 
-- **完整页面**: [Landing Pages](#landing-pages) (8) · [AI, SaaS & Tech](#ai-saas-tech) (10) · [Creative, 3D & Motion](#creative-3d-motion) (10) · [Portfolio, Agency & Culture](#portfolio-agency-culture) (14) · [Brand, Commerce & Lifestyle](#brand-commerce-lifestyle) (11) · [Fintech, Mobility & Industry](#fintech-mobility-industry) (5) · [Auth, Onboarding & 404](#auth-onboarding-404) (6)
+- **完整页面**: [Landing Pages](#landing-pages) (8) · [AI, SaaS & Tech](#ai-saas-tech) (10) · [Creative, 3D & Motion](#creative-3d-motion) (10) · [Portfolio, Agency & Culture](#portfolio-agency-culture) (16) · [Brand, Commerce & Lifestyle](#brand-commerce-lifestyle) (13) · [Fintech, Mobility & Industry](#fintech-mobility-industry) (5) · [Auth, Onboarding & 404](#auth-onboarding-404) (6)
 - **页面区块**: [Hero Sections](#hero-sections) (21) · [Footer Sections](#footer-sections) (3) · [Contact Sections](#contact-sections) (1)
 - **UI 组件**: [UI Components & Effects](#ui-components-effects) (2)
 
@@ -83,12 +83,14 @@
 | [3D Portfolio](collection/3d-portfolio/) | Prompt | - | 3D 创作者作品集，包含磁性悬停、无限走马灯与粘性卡片堆叠等多种高阶交互 | ![](collection/3d-portfolio/preview.png) |
 | [Atrium MTL](collection/atrium-mtl/) | Prompt | [HTML](collection/atrium-mtl/index.html) | ATRIUM MTL 蒙特利尔野兽派建筑与艺术摄影档案馆——悬浮白卡导航栏、超大粗衬线文字遮罩揭示、六列错位无缝垂直滚动漫游马赛克与 WAAPI 精准入场交接系统 | - |
 | [AXON](collection/axon/) | Prompt | [HTML](collection/axon/index.html) | AXON 动态研究实验室全屏暗黑落地页——26 万 GPGPU 粒子雕塑、Navier-Stokes 流体模拟光标涡流扰动与 Monospace 极简排版 | - |
+| [Book Archive](collection/book-archive/) | Source Code | [HTML](collection/book-archive/index.html) | Folio™ Archive 3D 书籍档案库源码——12 本原创 3D 书籍，支持横向滚轮浏览、切换书架视图、取出翻转查看封底、翻开封面阅读内页，内建 Index 目录与进度加载 | - |
 | [Digital Director](collection/digital-director/) | Prompt | - | 创意总监/工程师 Adam Roberts 全屏作品集，像素位图字体混排 + 背景视频 + 四列信息网格 + 获奖芯片 | - |
 | [Experiments Gallery](collection/experiments-gallery/) | Prompt | [HTML](collection/experiments-gallery/index.html) | VEKTOR LAB 创意编码工作室 WebGL 弧形实验画廊——10 张海报微笑曲线排布、5×7 方块故障揭示、随机乱码标题定格、玻璃边缘折射色散后处理与三通道边缘游走流光 | - |
 | [Gold Standard](collection/gold-standard/) | Prompt | [HTML](collection/gold-standard/index.html) | SOSCALE 黄金标准全视口英雄落地页——SVG 文字遮罩镂空视频背景、1280 刚性 --u 度量系统、JS 焦点锚定封面自适应算法、Web Animations API 阶梯起落入场动效 | - |
 | [Nature Portfolio](collection/nature-portfolio/) | Prompt | [HTML](collection/nature-portfolio/index.html) | 野生动物摄影档案馆，Fibonacci 球体排布21张照片、16vh 滚动推进镜头、FLIP 灯箱、全屏菜单与自定义光标 | - |
 | [Neo Museum (NHM)](collection/neo-museum/) | Prompt | - | 自然历史博物馆 (NHM) 沉浸式前沿多章节落地页，SVG 多边形字形入场、SVG 滤镜沙化过渡动效与黑白无缝分段切换。 | - |
 | [Parallax](collection/parallax/) | Prompt | [HTML](collection/parallax/index.html) | PARALLAX 全视口作品集落地页——1280×800 双重缩放系统（--sc / --u）、12 条高精度圆弧环线 SVG 遮罩层、WAAPI 物理出场编排动效与响应式微交互 | - |
+| [Photo Well](collection/photo-well/) | Source Code | [HTML](collection/photo-well/index.html) | Stillwater 井底摄影池源码——9 张静谧摄影浮于 WebGL 自定义着色器水面，支持滚动下潜井底打捞照片、Rain 雨幕开关、时间滑块调光与 Web Audio 环境声 | - |
 | [Playful Idea](collection/playful-idea/) | Prompt | - | 创意工作室单页页脚，薰衣草毛绒玩偶视频背景、指针凝视视线视频帧洗刷交互与三栏极简排版 | - |
 | [Portfolio Cosmic](collection/portfolio-cosmic/) | Prompt | - | 高阶暗黑个人作品集，内置 HLS 视频流背景与 GSAP 深度视差滚动探索区 | - |
 | [Print Ring (OMBRY)](collection/print-ring/) | Prompt | [HTML](collection/print-ring/index.html) | OMBRY 夜间人像摄影 3D 挂画圆环作品集——纯原生 WebGL2 零依赖实现，14 幅垂悬照片随转速摇曳外飘、垂直拖拽俯瞰成环、点击拉直轨道并卷起邻作、墨水渗透切图与液滴式明暗主题扩散 | - |
@@ -103,6 +105,7 @@
 |------|------|------|-------------|---------|
 | [AI Trip Planner (Wandor)](collection/ai-trip-planner/) | Prompt | - | Wandor AI 旅游行程规划全屏 Hero 页，带视频背景、顶部白色渐变遮罩与液态毛玻璃提示卡片 | - |
 | [Camera Shop](collection/camera-shop/) | Prompt | [HTML](collection/camera-shop/index.html) | APERTURE ROW 柏林复古胶片相机商店落地页——俯视巨型旋转镜头刻度盘 Hero（6 款相机及弹簧散落配件）、右侧 3D 倾斜详情抽屉与闪光飞入购物车、9 叶片 SVG 光圈联动、三栏在售目录与预约表单 | - |
+| [Glass Ornaments](collection/glass-ornaments/) | Source Code | [HTML](collection/glass-ornaments/index.html) | The Wishing Tree 玻璃圣诞挂饰电商源码——WebGL2 实时玻璃圣诞树与景深散景后处理、随滚动飞离并逐一呈现红宝石雪花/糖果拐杖/玻璃橘子 3D 挂饰、目录货架与演示订单表单 | - |
 | [Harborlux](collection/harborlux/) | Prompt | [HTML](collection/harborlux/index.html) | HARBORLUX 奢华顶层豪宅 7.4 秒电影级转场 Hero 落地页——黑漆双门中心开启、俯瞰泳池航拍运镜回拉、多层纵深视差错落沉浮、无缝循环阴雨粒子与逐字浮现巨幕标题 | - |
 | [Moo-Moo Oat Milk](collection/moo-moo-oat-milk/) | Prompt | [HTML](collection/moo-moo-oat-milk/index.html) | MOO-MOO 燕麦奶双段式品牌落地页——彩虹逐字开场、Three.js 实时 3D 屋顶牛奶盒、隐形巨轮四风味插画切换，以及奶油穹顶固定滚动叙事与吸管气泡弹出动效 | - |
 | [Pancake Café](collection/pancake-cafe/) | Prompt | [HTML](collection/pancake-cafe/index.html) | STACKS 美式酪乳松饼屋单屏固定滚动叙事落地页——三段 25fps AI 视频逐帧解码缓存与子帧混合、极坐标有机糖浆染色遮罩、三层松饼热点聚光暗化、旋转滚徽章与右侧滑动购物车 | - |
@@ -110,6 +113,7 @@
 | [Reelmark](collection/reelmark/) | Prompt | [HTML](collection/reelmark/index.html) | Reelmark 短视频创作者交易市场全视口落地页——1440×1080 绝对度量、内圆柱三维曲面微积分卡片轮播、单视频 5×2 图集切片复用与惯性拖拽流体动效 | - |
 | [Smoothie Slider](collection/smoothie-slider/) | Prompt | [HTML](collection/smoothie-slider/index.html) | Blendy 纯天然果汁奶昔四风味全屏轮播 Hero 落地页——马卡龙平铺色块、雪碧图精准无缝切片、实测面板遮罩擦除与层级视差进场 | - |
 | [Spatial Closet](collection/spatial-closet/) | Prompt | [HTML](collection/spatial-closet/index.html) | Atelia 暗胡桃木衣帽间 AR 空间购物交互首屏——零 backdrop-filter 高性能渐变玻璃窗框、斜向攀升标签药丸、2×4 透视旋转商品墙、FLIP 飞出卡片与 4×2 孤立单品雪碧图精确裁剪 | - |
+| [Toy Crowd](collection/toy-crowd/) | Prompt | [HTML](collection/toy-crowd/index.html) | FIGGO 潮玩盲盒街头群像电商首屏——8 位潮玩手办视差群像、悬停圆形 VIEW 光标、点击触发全屏色斑扩散与撕拉小票、WebGL 实时绿/紫幕抠像 360° 可拖拽转台视频，以及 FIGURES/SETS 交错网格切换 | - |
 | [TrueEarth](collection/true-earth/) | Prompt | - | 单文件无依赖海洋保护非营利组织全视口页面，珊瑚礁航拍视频卡片、图文镂空高亮与滑入式毛玻璃抽屉导航 | - |
 | [Vertex](collection/vertex/) | Prompt | - | 单文件无依赖电商SaaS全视口页面，1172×657缩放画布、37张卡片3D透视圆环圆柱与底部发光按钮 | - |
 

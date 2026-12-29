@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
   "stats": {
-    "total": 91,
-    "with_demo": 26,
+    "total": 95,
+    "with_demo": 30,
     "with_preview": 17,
     "by_scope": {
-      "page": 64,
+      "page": 68,
       "section": 25,
       "component": 2
     },
@@ -13,8 +13,8 @@
       "landing": 8,
       "ai-tech": 10,
       "creative-motion": 10,
-      "portfolio-studio": 14,
-      "brand-lifestyle": 11,
+      "portfolio-studio": 16,
+      "brand-lifestyle": 13,
       "industry-finance": 5,
       "system-auth": 6,
       "hero": 21,
@@ -23,8 +23,8 @@
       "ui-component": 2
     },
     "by_format": {
-      "prompt": 88,
-      "source-code": 3
+      "prompt": 89,
+      "source-code": 6
     }
   },
   "taxonomy": {
@@ -825,6 +825,53 @@
       "preview_path": "collection/bold-studio/preview.png"
     },
     {
+      "id": "book-archive",
+      "name": "Book Archive",
+      "scope": "page",
+      "category": "portfolio-studio",
+      "format": "source-code",
+      "tech_stack": [
+        "HTML5",
+        "CSS3",
+        "Vanilla JS (ES Module)",
+        "Three.js (0.160.0)",
+        "WebGL",
+        "CanvasTexture",
+        "Raycaster",
+        "Base64 Embedded Fonts"
+      ],
+      "tags": [
+        "Books",
+        "Book Archive",
+        "Folio",
+        "3D Books",
+        "Three.js",
+        "Interactive Shelf",
+        "Readable Page",
+        "Archive"
+      ],
+      "recommended_ai": [
+        "Claude Fable 5.1",
+        "GPT-6 Astra",
+        "Gemini 3.8 Flash",
+        "Claude Code",
+        "Cursor"
+      ],
+      "description": {
+        "zh": "Folio™ Archive 3D 书籍档案库源码——12 本原创 3D 书籍，支持横向滚轮浏览、切换书架视图、取出翻转查看封底、翻开封面阅读内页，内建 Index 目录与进度加载",
+        "en": "Folio™ Archive 3D book archive source code featuring 12 invented books rendered in Three.js with row/shelf views, pull-out inspection, cover opening, readable pages, Raycaster interaction, and embedded fonts"
+      },
+      "author": "Community",
+      "source_url": "",
+      "path": "collection/book-archive",
+      "has_prompt": false,
+      "prompt_path": null,
+      "has_demo": true,
+      "demo_path": "collection/book-archive/index.html",
+      "has_preview": false,
+      "preview_path": null
+    },
+    {
       "id": "box-set",
       "name": "CD Box Set",
       "scope": "page",
@@ -1445,6 +1492,54 @@
       "prompt_path": "collection/fun-404-page/prompt.md",
       "has_demo": false,
       "demo_path": null,
+      "has_preview": false,
+      "preview_path": null
+    },
+    {
+      "id": "glass-ornaments",
+      "name": "Glass Ornaments",
+      "scope": "page",
+      "category": "brand-lifestyle",
+      "format": "source-code",
+      "tech_stack": [
+        "HTML5",
+        "CSS3",
+        "Vanilla JS (ES Module)",
+        "Three.js (0.188.0)",
+        "WebGL2",
+        "FullScreenQuad Post-Processing",
+        "MeshPhysicalMaterial",
+        "Base64 Embedded Fonts"
+      ],
+      "tags": [
+        "Holiday",
+        "Glass Ornaments",
+        "The Wishing Tree",
+        "Christmas",
+        "Three.js",
+        "WebGL2",
+        "Depth of Field",
+        "Scroll Choreography",
+        "E-commerce"
+      ],
+      "recommended_ai": [
+        "Claude Fable 5.1",
+        "GPT-6 Astra",
+        "Gemini 3.8 Flash",
+        "Claude Code",
+        "Cursor"
+      ],
+      "description": {
+        "zh": "The Wishing Tree 玻璃圣诞挂饰电商源码——WebGL2 实时玻璃圣诞树与景深散景后处理、随滚动飞离并逐一呈现红宝石雪花/糖果拐杖/玻璃橘子 3D 挂饰、目录货架与演示订单表单",
+        "en": "The Wishing Tree glass Christmas ornaments shop source code featuring a WebGL2 glass tree turning in snow with depth-of-field post-processing, scroll-driven 3D Ruby Snowflake/Candy Cane/Glass Mandarin showcases, catalogue shelf, and demo order form"
+      },
+      "author": "Community",
+      "source_url": "",
+      "path": "collection/glass-ornaments",
+      "has_prompt": false,
+      "prompt_path": null,
+      "has_demo": true,
+      "demo_path": "collection/glass-ornaments/index.html",
       "has_preview": false,
       "preview_path": null
     },
@@ -2262,6 +2357,53 @@
       "prompt_path": "collection/parallax/prompt.md",
       "has_demo": true,
       "demo_path": "collection/parallax/index.html",
+      "has_preview": false,
+      "preview_path": null
+    },
+    {
+      "id": "photo-well",
+      "name": "Photo Well",
+      "scope": "page",
+      "category": "portfolio-studio",
+      "format": "source-code",
+      "tech_stack": [
+        "HTML5",
+        "CSS3",
+        "Vanilla JS (ES Module)",
+        "Three.js (0.160.0)",
+        "WebGL Custom Shaders",
+        "Web Audio API",
+        "Raycaster",
+        "Base64 Embedded Fonts"
+      ],
+      "tags": [
+        "Photography",
+        "Photo Well",
+        "Stillwater",
+        "Three.js",
+        "Interactive Pond",
+        "Rain Toggle",
+        "Time of Day",
+        "Generative Audio"
+      ],
+      "recommended_ai": [
+        "Claude Fable 5.1",
+        "GPT-6 Astra",
+        "Gemini 3.8 Flash",
+        "Claude Code",
+        "Cursor"
+      ],
+      "description": {
+        "zh": "Stillwater 井底摄影池源码——9 张静谧摄影浮于 WebGL 自定义着色器水面，支持滚动下潜井底打捞照片、Rain 雨幕开关、时间滑块调光与 Web Audio 环境声",
+        "en": "Stillwater interactive 3D photo well source code featuring nine quiet photographs floating in a custom-shader pond at the bottom of a well, scroll descent, rain toggle, time-of-day slider, and procedural Web Audio ambience"
+      },
+      "author": "Community",
+      "source_url": "",
+      "path": "collection/photo-well",
+      "has_prompt": false,
+      "prompt_path": null,
+      "has_demo": true,
+      "demo_path": "collection/photo-well/index.html",
       "has_preview": false,
       "preview_path": null
     },
@@ -3467,6 +3609,52 @@
       "prompt_path": "collection/tenlas-footer/prompt.md",
       "has_demo": false,
       "demo_path": null,
+      "has_preview": false,
+      "preview_path": null
+    },
+    {
+      "id": "toy-crowd",
+      "name": "Toy Crowd",
+      "scope": "page",
+      "category": "brand-lifestyle",
+      "format": "prompt",
+      "tech_stack": [
+        "HTML5",
+        "CSS3",
+        "Vanilla JS",
+        "WebGL Chroma Key",
+        "WAAPI",
+        "requestVideoFrameCallback",
+        "Google Fonts"
+      ],
+      "tags": [
+        "Ecommerce",
+        "Toy Crowd",
+        "FIGGO",
+        "Vinyl Figures",
+        "360 Turntable",
+        "Chroma Key",
+        "Editorial Lookbook",
+        "Interactive Receipt"
+      ],
+      "recommended_ai": [
+        "Claude Fable 5.1",
+        "GPT-6 Astra",
+        "Gemini 3.8 Flash",
+        "Claude Code",
+        "Cursor"
+      ],
+      "description": {
+        "zh": "FIGGO 潮玩盲盒街头群像电商首屏——8 位潮玩手办视差群像、悬停圆形 VIEW 光标、点击触发全屏色斑扩散与撕拉小票、WebGL 实时绿/紫幕抠像 360° 可拖拽转台视频，以及 FIGURES/SETS 交错网格切换",
+        "en": "FIGGO collectible vinyl-toy street lookbook hero with 8-figure parallax crowd, magnetic VIEW cursor, WAAPI colour flood, drop-in paper receipt, WebGL chroma-keyed 360° draggable turntable videos, and staggered SETS grid"
+      },
+      "author": "Community",
+      "source_url": "",
+      "path": "collection/toy-crowd",
+      "has_prompt": true,
+      "prompt_path": "collection/toy-crowd/prompt.md",
+      "has_demo": true,
+      "demo_path": "collection/toy-crowd/index.html",
       "has_preview": false,
       "preview_path": null
     },
