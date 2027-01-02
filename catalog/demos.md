@@ -1,6 +1,6 @@
 # Runnable HTML Demos
 
-> 共收录 **30** 个包含独立可运行 `index.html` 的网页演示。
+> 共收录 **34** 个包含独立可运行 `index.html` 的网页演示。
 
 [返回中文主页](../README.md) | [English Index](../README_EN.md) | [JSON Registry](index.json)
 
@@ -12,6 +12,8 @@
 | [Book Archive](../collection/book-archive/) | Full Pages | Portfolio, Agency & Culture | HTML5, CSS3, Vanilla JS (ES Module) | [index.html](../collection/book-archive/index.html) | Folio™ Archive 3D 书籍档案库源码——12 本原创 3D 书籍，支持横向滚轮浏览、切换书架视图、取出翻转查看封底、翻开封面阅读内页，内建 Index 目录与进度加载 |
 | [CD Box Set](../collection/box-set/) | Full Pages | Creative, 3D & Motion | HTML5, CSS3, Vanilla JS | [index.html](../collection/box-set/index.html) | Fable — Five Rooms 五碟装 CD 盒装专辑全滚动叙事落地页——Three.js 光盘装盒/合盖停泊/五列微型盘/开盖弹盘与巨型 F 字插槽吞盘、Canvas 等宽粒子背景排斥绿闪动效 |
 | [Camera Shop](../collection/camera-shop/) | Full Pages | Brand, Commerce & Lifestyle | HTML5, CSS3, Vanilla JS | [index.html](../collection/camera-shop/index.html) | APERTURE ROW 柏林复古胶片相机商店落地页——俯视巨型旋转镜头刻度盘 Hero（6 款相机及弹簧散落配件）、右侧 3D 倾斜详情抽屉与闪光飞入购物车、9 叶片 SVG 光圈联动、三栏在售目录与预约表单 |
+| [Chirp](../collection/chirp/) | Full Pages | Fintech, Mobility & Industry | HTML5, CSS3, Vanilla JS | [index.html](../collection/chirp/index.html) | Chirp 青少年零花钱银行卡品牌首屏源码——戴眼镜绿毛熊与小黄鸡吉祥物实时视频画布、顶部导航与内嵌 Mona Sans 字体 |
+| [Eveee](../collection/eveee/) | Full Pages | AI, SaaS & Tech | HTML5, CSS3, Vanilla JS | [index.html](../collection/eveee/index.html) | Eveee AI 口语陪练教育落地页源码——内含品牌吉祥物开场预加载、WebGL 视频帧实时合成、Plus Jakarta Sans/TikTok Sans 内嵌字体与简介区块 |
 | [Experiments Gallery](../collection/experiments-gallery/) | Full Pages | Portfolio, Agency & Culture | HTML5, CSS3, Vanilla JS | [index.html](../collection/experiments-gallery/index.html) | VEKTOR LAB 创意编码工作室 WebGL 弧形实验画廊——10 张海报微笑曲线排布、5×7 方块故障揭示、随机乱码标题定格、玻璃边缘折射色散后处理与三通道边缘游走流光 |
 | [Freight Scroll Hero](../collection/freight-scroll-hero/) | Full Pages | Fintech, Mobility & Industry | HTML5, CSS3, Vanilla JS | [index.html](../collection/freight-scroll-hero/index.html) | 全视口滚动驱动货运物流 Hero 落地页——高频关键帧航拍货运列车纯滚轮时间轴抓取、中轴对称镜像排版、双阶相机攀升映射与云层过渡客户口碑引言墙 |
 | [Glass Ornaments](../collection/glass-ornaments/) | Full Pages | Brand, Commerce & Lifestyle | HTML5, CSS3, Vanilla JS (ES Module) | [index.html](../collection/glass-ornaments/index.html) | The Wishing Tree 玻璃圣诞挂饰电商源码——WebGL2 实时玻璃圣诞树与景深散景后处理、随滚动飞离并逐一呈现红宝石雪花/糖果拐杖/玻璃橘子 3D 挂饰、目录货架与演示订单表单 |
@@ -27,9 +29,11 @@
 | [Print Ring (OMBRY)](../collection/print-ring/) | Full Pages | Portfolio, Agency & Culture | HTML5, CSS3, Vanilla JS | [index.html](../collection/print-ring/index.html) | OMBRY 夜间人像摄影 3D 挂画圆环作品集——纯原生 WebGL2 零依赖实现，14 幅垂悬照片随转速摇曳外飘、垂直拖拽俯瞰成环、点击拉直轨道并卷起邻作、墨水渗透切图与液滴式明暗主题扩散 |
 | [Protein Bars](../collection/protein-bars/) | Full Pages | Brand, Commerce & Lifestyle | HTML5, CSS3, Vanilla JS | [index.html](../collection/protein-bars/index.html) | Stride 植物蛋白棒品牌四节全屏落地页——WebGL 3D 包装纸弧形轮播、一根 3D 棒全程穿越翻转/配料飓风/精确落卡，以及三件套组合购物构建器 |
 | [Reelmark](../collection/reelmark/) | Full Pages | Brand, Commerce & Lifestyle | HTML5, CSS3, Vanilla JS | [index.html](../collection/reelmark/index.html) | Reelmark 短视频创作者交易市场全视口落地页——1440×1080 绝对度量、内圆柱三维曲面微积分卡片轮播、单视频 5×2 图集切片复用与惯性拖拽流体动效 |
+| [Rimholt](../collection/rimholt/) | Full Pages | Portfolio, Agency & Culture | HTML5, CSS3, Vanilla JS (ES Module) | [index.html](../collection/rimholt/index.html) | Rimholt CGI 与视效工作室玻璃螺旋作品集源码——Three.js 0.170.0 自定义着色器与 SVG 引导线、Work/Project/About 三视图切换及内嵌 Geist 字体 |
 | [Robot Jellyfish](../collection/robot-jellyfish/) | Full Pages | Creative, 3D & Motion | HTML5, CSS3, Vanilla JS | [index.html](../collection/robot-jellyfish/index.html) | Medusa JF-4 仿生水母机器人 3D 现场工程拆解模拟器——零图片零模型文件纯 Three.js 程序化建模、224 节机械触手链条、25 秒循环拆解装配巡检与实时水声仪表 HUD |
 | [Runway Lookbook](../collection/runway-lookbook/) | Full Pages | Creative, 3D & Motion | HTML5, CSS3, Vanilla JS | [index.html](../collection/runway-lookbook/index.html) | Maison Vell 时尚秀场画册全视口页面——单状态变量 p 驱动、7 阶非线性空间深度插值表、双 SVG 精准切片雪碧图与流体拖拽吸附联动 |
 | [Shelf Hero](../collection/shelf-hero/) | Full Pages | Portfolio, Agency & Culture | HTML5, CSS3, Vanilla JS | [index.html](../collection/shelf-hero/index.html) | Leon Vasari 电影作品集 3D VHS 磁带架全视口 Hero 页面——端对端无缝循环书架、三维翻转封面、墨水晕染展开详情页与物理惯性交互 |
+| [Skarvo](../collection/skarvo/) | Full Pages | Portfolio, Agency & Culture | HTML5, CSS3, Vanilla JS (ES Module) | [index.html](../collection/skarvo/index.html) | Skarvo 3D 滑雪板穿行作品集源码——内置打包 Three.js 与 WebGL2，滚动驱动滑雪板滑过六个网站项目，支持拖拽甩板做动作、价格与结语多区块 |
 | [Smart Home](../collection/smart-home/) | Full Pages | AI, SaaS & Tech | HTML5, CSS3, Vanilla JS | [index.html](../collection/smart-home/index.html) | HAVEN visionOS 风格空间智能家居控制面板——全屏北欧日光客厅视频背景实时调光、3D 鼠标视差毛玻璃浮窗、弹簧房间标签栏、可拖拽薄荷绿温控旋钮与音乐播放器 |
 | [Smoothie Slider](../collection/smoothie-slider/) | Full Pages | Brand, Commerce & Lifestyle | HTML5, CSS3, Vanilla JS | [index.html](../collection/smoothie-slider/index.html) | Blendy 纯天然果汁奶昔四风味全屏轮播 Hero 落地页——马卡龙平铺色块、雪碧图精准无缝切片、实测面板遮罩擦除与层级视差进场 |
 | [Space Voyage](../collection/space-voyage/) | Full Pages | Creative, 3D & Motion | HTML5, CSS3, Vanilla JS | [index.html](../collection/space-voyage/index.html) | 星球穿越门户体验——全屏视频预加载器、Canvas 假透视圆角矩形门户、指针驱动视角倾斜、帧冻结转场、Mars/Earth/Venus 状态机 |

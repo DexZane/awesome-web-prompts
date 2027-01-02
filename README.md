@@ -8,14 +8,14 @@
 
 ## 简介
 
-当前共收录 **95** 个条目（完整页面 **68** · 页面区块 **25** · UI 组件 **2**），其中包含 **30** 个可直接打开的 `index.html` 演示。
+当前共收录 **99** 个条目（完整页面 **72** · 页面区块 **25** · UI 组件 **2**），其中包含 **34** 个可直接打开的 `index.html` 演示。
 
 - **Prompt** — 面向 Claude、GPT、Gemini、Cursor 等 AI 编程工具的结构化提示词，复制即可生成完整网页
 - **Source Code** — 开箱即用的网页源代码，可直接运行或作为二次开发起点
 
 ## 分类导航
 
-- **完整页面**: [Landing Pages](#landing-pages) (8) · [AI, SaaS & Tech](#ai-saas-tech) (10) · [Creative, 3D & Motion](#creative-3d-motion) (10) · [Portfolio, Agency & Culture](#portfolio-agency-culture) (16) · [Brand, Commerce & Lifestyle](#brand-commerce-lifestyle) (13) · [Fintech, Mobility & Industry](#fintech-mobility-industry) (5) · [Auth, Onboarding & 404](#auth-onboarding-404) (6)
+- **完整页面**: [Landing Pages](#landing-pages) (8) · [AI, SaaS & Tech](#ai-saas-tech) (11) · [Creative, 3D & Motion](#creative-3d-motion) (10) · [Portfolio, Agency & Culture](#portfolio-agency-culture) (18) · [Brand, Commerce & Lifestyle](#brand-commerce-lifestyle) (13) · [Fintech, Mobility & Industry](#fintech-mobility-industry) (6) · [Auth, Onboarding & 404](#auth-onboarding-404) (6)
 - **页面区块**: [Hero Sections](#hero-sections) (21) · [Footer Sections](#footer-sections) (3) · [Contact Sections](#contact-sections) (1)
 - **UI 组件**: [UI Components & Effects](#ui-components-effects) (2)
 
@@ -51,6 +51,7 @@
 | [AI Runtime](collection/ai-runtime/) | Prompt | - | 单屏沉浸式全景视频背景 AI 落地页，采用复古点阵字体与精细的统计计数器动画。 | - |
 | [Cyber Layer](collection/cyber-layer/) | Prompt | - | 单文件无依赖网络安全暗黑单屏落地页，双层调色 LUT 滤镜视频背景、Space Grotesk 字体排版与 WAAPI 逐帧进场动效。 | - |
 | [Cyber Ronin](collection/cyber-ronin/) | Prompt | - | 单文件无依赖赛博朋克全视口Hero落地页，双层画面鼠标聚光灯探照揭示、逐词上浮动画与6级响应式断点体系。 | - |
+| [Eveee](collection/eveee/) | Source Code | [HTML](collection/eveee/index.html) | Eveee AI 口语陪练教育落地页源码——内含品牌吉祥物开场预加载、WebGL 视频帧实时合成、Plus Jakarta Sans/TikTok Sans 内嵌字体与简介区块 | - |
 | [Fastshot](collection/fastshot/) | Prompt | - | 单文件无依赖极简高质感 AI 应用生成平台 Fastshot 落地页，全屏晨曦视频背景、像素级精准 Composer 提示词卡片与三端自适应架构。 | - |
 | [Intelligent Performance](collection/intelligent-performance/) | Prompt | - | 单文件无依赖SaaS高性能全视口营销舞台，双端自适应视频背景、LED点阵字型生成器与3张429×554毛玻璃指标卡 | - |
 | [Quantum Core (Apogee)](collection/quantum-core/) | Prompt | - | 深空星云视频背景 + 毛玻璃营收增长图表卡片 + 纯 CSS 逐条生长柱状图，Apogee 数据智能 Hero 落地页 | - |
@@ -94,7 +95,9 @@
 | [Playful Idea](collection/playful-idea/) | Prompt | - | 创意工作室单页页脚，薰衣草毛绒玩偶视频背景、指针凝视视线视频帧洗刷交互与三栏极简排版 | - |
 | [Portfolio Cosmic](collection/portfolio-cosmic/) | Prompt | - | 高阶暗黑个人作品集，内置 HLS 视频流背景与 GSAP 深度视差滚动探索区 | - |
 | [Print Ring (OMBRY)](collection/print-ring/) | Prompt | [HTML](collection/print-ring/index.html) | OMBRY 夜间人像摄影 3D 挂画圆环作品集——纯原生 WebGL2 零依赖实现，14 幅垂悬照片随转速摇曳外飘、垂直拖拽俯瞰成环、点击拉直轨道并卷起邻作、墨水渗透切图与液滴式明暗主题扩散 | - |
+| [Rimholt](collection/rimholt/) | Source Code | [HTML](collection/rimholt/index.html) | Rimholt CGI 与视效工作室玻璃螺旋作品集源码——Three.js 0.170.0 自定义着色器与 SVG 引导线、Work/Project/About 三视图切换及内嵌 Geist 字体 | - |
 | [Shelf Hero](collection/shelf-hero/) | Prompt | [HTML](collection/shelf-hero/index.html) | Leon Vasari 电影作品集 3D VHS 磁带架全视口 Hero 页面——端对端无缝循环书架、三维翻转封面、墨水晕染展开详情页与物理惯性交互 | - |
+| [Skarvo](collection/skarvo/) | Source Code | [HTML](collection/skarvo/index.html) | Skarvo 3D 滑雪板穿行作品集源码——内置打包 Three.js 与 WebGL2，滚动驱动滑雪板滑过六个网站项目，支持拖拽甩板做动作、价格与结语多区块 | - |
 | [Talent Collective](collection/talent-collective/) | Prompt | - | 极简的全屏创意工作室人才展示页面，包含无缝切换的背景人像、渐变遮罩和纯粹的CSS交互。 | - |
 
 #### Brand, Commerce & Lifestyle
@@ -123,6 +126,7 @@
 
 | 名称 | 类型 | 演示 | 说明 | 预览 |
 |------|------|------|-------------|---------|
+| [Chirp](collection/chirp/) | Source Code | [HTML](collection/chirp/index.html) | Chirp 青少年零花钱银行卡品牌首屏源码——戴眼镜绿毛熊与小黄鸡吉祥物实时视频画布、顶部导航与内嵌 Mona Sans 字体 | - |
 | [Cordex](collection/cordex/) | Prompt | - | 单文件无依赖工业线缆防护品牌落地页，全关键帧All-Intra视频滚动逐帧洗刷与多场景规格联动 | - |
 | [Freight Scroll Hero](collection/freight-scroll-hero/) | Prompt | [HTML](collection/freight-scroll-hero/index.html) | 全视口滚动驱动货运物流 Hero 落地页——高频关键帧航拍货运列车纯滚轮时间轴抓取、中轴对称镜像排版、双阶相机攀升映射与云层过渡客户口碑引言墙 | - |
 | [Logistics Freight](collection/logistics-freight/) | Prompt | [HTML](collection/logistics-freight/index.html) | Logistics Freight 现代货运物流全视口英雄落地页——鸟瞰货运列车全屏视频背景、@font-face 紧凑无衬线字体度量修正、沿列车中轴对称镜像排版与 1.8 秒无回环平滑入场动效 | - |

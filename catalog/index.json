@@ -1,21 +1,21 @@
 {
   "schema_version": 2,
   "stats": {
-    "total": 95,
-    "with_demo": 30,
+    "total": 99,
+    "with_demo": 34,
     "with_preview": 17,
     "by_scope": {
-      "page": 68,
+      "page": 72,
       "section": 25,
       "component": 2
     },
     "by_category": {
       "landing": 8,
-      "ai-tech": 10,
+      "ai-tech": 11,
       "creative-motion": 10,
-      "portfolio-studio": 16,
+      "portfolio-studio": 18,
       "brand-lifestyle": 13,
-      "industry-finance": 5,
+      "industry-finance": 6,
       "system-auth": 6,
       "hero": 21,
       "footer": 3,
@@ -24,7 +24,7 @@
     },
     "by_format": {
       "prompt": 89,
-      "source-code": 6
+      "source-code": 10
     }
   },
   "taxonomy": {
@@ -1003,6 +1003,51 @@
       "preview_path": null
     },
     {
+      "id": "chirp",
+      "name": "Chirp",
+      "scope": "page",
+      "category": "industry-finance",
+      "format": "source-code",
+      "tech_stack": [
+        "HTML5",
+        "CSS3",
+        "Vanilla JS",
+        "WebGL Video Canvas",
+        "requestVideoFrameCallback",
+        "GSAP",
+        "Base64 Embedded Fonts"
+      ],
+      "tags": [
+        "Finance",
+        "Chirp",
+        "Fintech",
+        "Kids Banking",
+        "Mascot Hero",
+        "Interactive Video",
+        "Allowance Card"
+      ],
+      "recommended_ai": [
+        "Claude Fable 5.1",
+        "GPT-6 Astra",
+        "Gemini 3.8 Flash",
+        "Claude Code",
+        "Cursor"
+      ],
+      "description": {
+        "zh": "Chirp 青少年零花钱银行卡品牌首屏源码——戴眼镜绿毛熊与小黄鸡吉祥物实时视频画布、顶部导航与内嵌 Mona Sans 字体",
+        "en": "Chirp kids pocket-money card and app fintech hero source code featuring a live WebGL mascot video canvas (green bear with yellow chick), embedded Mona Sans font, and responsive navigation"
+      },
+      "author": "Community",
+      "source_url": "",
+      "path": "collection/chirp",
+      "has_prompt": false,
+      "prompt_path": null,
+      "has_demo": true,
+      "demo_path": "collection/chirp/index.html",
+      "has_preview": false,
+      "preview_path": null
+    },
+    {
       "id": "consentinel",
       "name": "ConSentinel",
       "scope": "page",
@@ -1320,6 +1365,51 @@
       "prompt_path": "collection/digital-director/prompt.md",
       "has_demo": false,
       "demo_path": null,
+      "has_preview": false,
+      "preview_path": null
+    },
+    {
+      "id": "eveee",
+      "name": "Eveee",
+      "scope": "page",
+      "category": "ai-tech",
+      "format": "source-code",
+      "tech_stack": [
+        "HTML5",
+        "CSS3",
+        "Vanilla JS",
+        "WebGL Video Canvas",
+        "requestVideoFrameCallback",
+        "GSAP",
+        "Base64 Embedded Fonts"
+      ],
+      "tags": [
+        "Education",
+        "Eveee",
+        "AI Tutor",
+        "Language Learning",
+        "Mascot Preloader",
+        "Hero",
+        "Interactive Video"
+      ],
+      "recommended_ai": [
+        "Claude Fable 5.1",
+        "GPT-6 Astra",
+        "Gemini 3.8 Flash",
+        "Claude Code",
+        "Cursor"
+      ],
+      "description": {
+        "zh": "Eveee AI 口语陪练教育落地页源码——内含品牌吉祥物开场预加载、WebGL 视频帧实时合成、Plus Jakarta Sans/TikTok Sans 内嵌字体与简介区块",
+        "en": "Eveee AI language tutor education page source code featuring a mascot preloader intro, WebGL video canvas via requestVideoFrameCallback, GSAP motion, embedded fonts, and about section"
+      },
+      "author": "Community",
+      "source_url": "",
+      "path": "collection/eveee",
+      "has_prompt": false,
+      "prompt_path": null,
+      "has_demo": true,
+      "demo_path": "collection/eveee/index.html",
       "has_preview": false,
       "preview_path": null
     },
@@ -2862,6 +2952,53 @@
       "preview_path": "collection/retro-futurist/preview.png"
     },
     {
+      "id": "rimholt",
+      "name": "Rimholt",
+      "scope": "page",
+      "category": "portfolio-studio",
+      "format": "source-code",
+      "tech_stack": [
+        "HTML5",
+        "CSS3",
+        "Vanilla JS (ES Module)",
+        "Three.js (0.170.0)",
+        "WebGL",
+        "ShaderMaterial",
+        "Raycaster",
+        "Base64 Embedded Fonts"
+      ],
+      "tags": [
+        "Portfolio",
+        "Rimholt",
+        "CGI Studio",
+        "VFX",
+        "Glass Spiral",
+        "Three.js",
+        "Multi-View SPA",
+        "Creative Agency"
+      ],
+      "recommended_ai": [
+        "Claude Fable 5.1",
+        "GPT-6 Astra",
+        "Gemini 3.8 Flash",
+        "Claude Code",
+        "Cursor"
+      ],
+      "description": {
+        "zh": "Rimholt CGI 与视效工作室玻璃螺旋作品集源码——Three.js 0.170.0 自定义着色器与 SVG 引导线、Work/Project/About 三视图切换及内嵌 Geist 字体",
+        "en": "Rimholt CGI and VFX studio glass-spiral portfolio source code powered by Three.js 0.170.0 custom shaders, SVG leader lines, Work/Project/About multi-view navigation, and embedded Geist fonts"
+      },
+      "author": "Community",
+      "source_url": "",
+      "path": "collection/rimholt",
+      "has_prompt": false,
+      "prompt_path": null,
+      "has_demo": true,
+      "demo_path": "collection/rimholt/index.html",
+      "has_preview": false,
+      "preview_path": null
+    },
+    {
       "id": "robot-jellyfish",
       "name": "Robot Jellyfish",
       "scope": "page",
@@ -3116,6 +3253,53 @@
       "prompt_path": "collection/signal-id/prompt.md",
       "has_demo": false,
       "demo_path": null,
+      "has_preview": false,
+      "preview_path": null
+    },
+    {
+      "id": "skarvo",
+      "name": "Skarvo",
+      "scope": "page",
+      "category": "portfolio-studio",
+      "format": "source-code",
+      "tech_stack": [
+        "HTML5",
+        "CSS3",
+        "Vanilla JS (ES Module)",
+        "Three.js (Bundled)",
+        "WebGL2",
+        "ShaderMaterial",
+        "MeshPhysicalMaterial",
+        "Base64 Embedded Fonts"
+      ],
+      "tags": [
+        "Portfolio",
+        "Skarvo",
+        "Snowboard",
+        "3D Interactive",
+        "Three.js",
+        "WebGL2",
+        "Scroll Choreography",
+        "Creative Developer"
+      ],
+      "recommended_ai": [
+        "Claude Fable 5.1",
+        "GPT-6 Astra",
+        "Gemini 3.8 Flash",
+        "Claude Code",
+        "Cursor"
+      ],
+      "description": {
+        "zh": "Skarvo 3D 滑雪板穿行作品集源码——内置打包 Three.js 与 WebGL2，滚动驱动滑雪板滑过六个网站项目，支持拖拽甩板做动作、价格与结语多区块",
+        "en": "Skarvo interactive 3D snowboard portfolio source code bundling Three.js/WebGL2 where scrolling rides a draggable trick board through six web projects, with custom shaders, pricing, and embedded fonts"
+      },
+      "author": "Community",
+      "source_url": "",
+      "path": "collection/skarvo",
+      "has_prompt": false,
+      "prompt_path": null,
+      "has_demo": true,
+      "demo_path": "collection/skarvo/index.html",
       "has_preview": false,
       "preview_path": null
     },

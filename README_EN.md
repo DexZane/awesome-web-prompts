@@ -8,14 +8,14 @@
 
 ## About
 
-Currently curating **95** entries (**68** Full Pages · **25** Page Sections · **2** UI Components), including **30** runnable `index.html` demos.
+Currently curating **99** entries (**72** Full Pages · **25** Page Sections · **2** UI Components), including **34** runnable `index.html` demos.
 
 - **Prompt** — Structured instructions for AI coding tools (Claude, GPT, Gemini, Cursor) to generate complete web UIs
 - **Source Code** — Ready-to-run web implementations you can preview directly or build upon
 
 ## Categories
 
-- **Full Pages**: [Landing Pages](#landing-pages) (8) · [AI, SaaS & Tech](#ai-saas-tech) (10) · [Creative, 3D & Motion](#creative-3d-motion) (10) · [Portfolio, Agency & Culture](#portfolio-agency-culture) (16) · [Brand, Commerce & Lifestyle](#brand-commerce-lifestyle) (13) · [Fintech, Mobility & Industry](#fintech-mobility-industry) (5) · [Auth, Onboarding & 404](#auth-onboarding-404) (6)
+- **Full Pages**: [Landing Pages](#landing-pages) (8) · [AI, SaaS & Tech](#ai-saas-tech) (11) · [Creative, 3D & Motion](#creative-3d-motion) (10) · [Portfolio, Agency & Culture](#portfolio-agency-culture) (18) · [Brand, Commerce & Lifestyle](#brand-commerce-lifestyle) (13) · [Fintech, Mobility & Industry](#fintech-mobility-industry) (6) · [Auth, Onboarding & 404](#auth-onboarding-404) (6)
 - **Page Sections**: [Hero Sections](#hero-sections) (21) · [Footer Sections](#footer-sections) (3) · [Contact Sections](#contact-sections) (1)
 - **UI Components**: [UI Components & Effects](#ui-components-effects) (2)
 
@@ -51,6 +51,7 @@ AI systems, SaaS cloud platforms, data intelligence, cybersecurity, and modern t
 | [AI Runtime](collection/ai-runtime/) | Prompt | - | Single-viewport immersive video background AI landing page featuring retro dot-matrix typography and animated stat counters. | - |
 | [Cyber Layer](collection/cyber-layer/) | Prompt | - | Self-contained single-viewport cybersecurity dark landing page with dual color-graded LUT video background, Space Grotesk typography, and choreographed WAAPI entrance timeline. | - |
 | [Cyber Ronin](collection/cyber-ronin/) | Prompt | - | Self-contained full-viewport cyberpunk hero section featuring cursor spotlight dual-image reveal, word-pull-up typography, and 6-tier responsive architecture. | - |
+| [Eveee](collection/eveee/) | Source Code | [HTML](collection/eveee/index.html) | Eveee AI language tutor education page source code featuring a mascot preloader intro, WebGL video canvas via requestVideoFrameCallback, GSAP motion, embedded fonts, and about section | - |
 | [Fastshot](collection/fastshot/) | Prompt | - | Self-contained single-viewport AI app builder Fastshot landing page with dawn video background, pixel-precise composer card, and 3-tier responsive architecture. | - |
 | [Intelligent Performance](collection/intelligent-performance/) | Prompt | - | Single-file zero-dependency SaaS marketing stage, responsive dual CloudFront video backgrounds, LED dot matrix font generator, and three 429x554 glass metric cards | - |
 | [Quantum Core (Apogee)](collection/quantum-core/) | Prompt | - | Deep space nebula video background + glassmorphic revenue growth card + pure CSS bar grow animation, Apogee data intelligence hero landing page | - |
@@ -94,7 +95,9 @@ Personal portfolios, creative agencies, cultural museum exhibitions, art galleri
 | [Playful Idea](collection/playful-idea/) | Prompt | - | Single-page creative studio footer with lavender character video background, pointer gaze scrubbing interaction, and 3-column minimalist layout | - |
 | [Portfolio Cosmic](collection/portfolio-cosmic/) | Prompt | - | Premium dark portfolio with HLS background and complex GSAP scroll parallax | - |
 | [Print Ring (OMBRY)](collection/print-ring/) | Prompt | [HTML](collection/print-ring/index.html) | OMBRY night-portrait photography portfolio on a zero-dependency WebGL2 3D print ring — 14 cloth-physics prints swaying and flaring with speed, pitch-to-overhead drag, rail-straightening project view, ink-soak photo transition, and liquid-drop theme wipe | - |
+| [Rimholt](collection/rimholt/) | Source Code | [HTML](collection/rimholt/index.html) | Rimholt CGI and VFX studio glass-spiral portfolio source code powered by Three.js 0.170.0 custom shaders, SVG leader lines, Work/Project/About multi-view navigation, and embedded Geist fonts | - |
 | [Shelf Hero](collection/shelf-hero/) | Prompt | [HTML](collection/shelf-hero/index.html) | Leon Vasari filmography 3D VHS tape shelf full-viewport hero featuring endless looping rack, 3D turning active cover, ink-blot bleed detail transition, and physics spring interactions | - |
+| [Skarvo](collection/skarvo/) | Source Code | [HTML](collection/skarvo/index.html) | Skarvo interactive 3D snowboard portfolio source code bundling Three.js/WebGL2 where scrolling rides a draggable trick board through six web projects, with custom shaders, pricing, and embedded fonts | - |
 | [Talent Collective](collection/talent-collective/) | Prompt | - | Minimalist fullscreen creative studio talent showcase featuring seamlessly transitioning background portraits, subtle gradients, and pure CSS interactions. | - |
 
 #### Brand, Commerce & Lifestyle
@@ -123,6 +126,7 @@ Fintech payment flows, electric mobility, precision manufacturing, and freight l
 
 | Name | Format | Demo | Description | Preview |
 |------|------|------|-------------|---------|
+| [Chirp](collection/chirp/) | Source Code | [HTML](collection/chirp/index.html) | Chirp kids pocket-money card and app fintech hero source code featuring a live WebGL mascot video canvas (green bear with yellow chick), embedded Mona Sans font, and responsive navigation | - |
 | [Cordex](collection/cordex/) | Prompt | - | Single-file zero-dependency industrial cable protection landing page featuring All-Intra video scroll-scrubbing and multi-scene spec card linkage | - |
 | [Freight Scroll Hero](collection/freight-scroll-hero/) | Prompt | [HTML](collection/freight-scroll-hero/index.html) | Full-viewport scroll-driven freight logistics hero featuring sticky keyframe-dense aerial train video scrub, mirrored axis layout, two-part camera climb mapping, and seamless cloud transition to customer trust section | - |
 | [Logistics Freight](collection/logistics-freight/) | Prompt | [HTML](collection/logistics-freight/index.html) | Logistics Freight modern supply chain full-viewport hero landing page featuring aerial freight train video background, @font-face font-metric overrides, train-axis mirrored dual feature layout, and 1.8s single entrance animation | - |
